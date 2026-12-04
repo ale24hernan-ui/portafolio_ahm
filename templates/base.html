@@ -14,6 +14,51 @@
     <!-- ¿Por qué?: Usamos url_for de Flask apuntando a 'static/css/styles.css'. -->
     <!-- ¿Para qué?: Garantizar que la hoja de estilos cargue sin importar en qué ruta esté el usuario. -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+
+    <!-- ========================================================= -->
+    <!-- TELEMETRÍA 1: GOOGLE ANALYTICS 4 (TRÁFICO Y RUTAS)        -->
+    <!-- ========================================================= -->
+    <!-- ¿Por qué?: Cargamos gtag.js directamente con tu ID real G-2Y2DMPPV3E y atributo 'async'. -->
+    <!-- ¿Para qué?: Descargar el motor de analítica en paralelo sin retrasar la carga visual de soymonroy.com. -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2Y2DMPPV3E"></script>
+    <script>
+        // ¿Por qué?: Inicializamos el arreglo global window.dataLayer o conservamos el existente.
+        // ¿Para qué?: Crear la cola segura donde se almacenan vistas de página y eventos antes de enviarse a Google.
+        window.dataLayer = window.dataLayer || [];
+
+        // ¿Por qué?: Declaramos la función gtag() que inserta sus argumentos dentro de dataLayer.
+        // ¿Para qué?: Disponer de una interfaz estándar para registrar sesiones y eventos personalizados (como clics a WhatsApp).
+        function gtag(){ dataLayer.push(arguments); }
+
+        // ¿Por qué?: Ejecutamos gtag con 'js' y la fecha/hora actual del visitante.
+        // ¿Para qué?: Marcar el instante exacto de inicio de sesión para medir tiempos de permanencia reales.
+        gtag('js', new Date());
+
+        // ¿Por qué?: Vinculamos el script con tu propiedad web G-2Y2DMPPV3E.
+        // ¿Para qué?: Medir automáticamente qué rutas (/, /tecnologia, /logistica, /arte, /softskills) se visitan más y menos.
+        gtag('config', 'G-2Y2DMPPV3E');
+    </script>
+
+    <!-- ========================================================= -->
+    <!-- TELEMETRÍA 2: MICROSOFT CLARITY (MAPAS DE CALOR Y CLICS)  -->
+    <!-- ========================================================= -->
+    <script type="text/javascript">
+        // ¿Por qué?: Función autoejecutable (IIFE) oficial de Clarity con tu ID de proyecto 'znle3vqbj4'.
+        // ¿Para qué?: Grabar mapas de calor sobre tu anillo interactivo, profundidad de scroll y clics exactos sin afectar el rendimiento.
+        (function(c, l, a, r, i, t, y){
+            // ¿Por qué?: Creamos una cola temporal en window.clarity antes de que termine de bajar el script externo.
+            // ¿Para qué?: Capturar incluso los primeros movimientos y clics en los primeros segundos de carga.
+            c[a] = c[a] || function(){ (c[a].q = c[a].q || []).push(arguments); };
+
+            // ¿Por qué?: Creamos dinámicamente una etiqueta <script> asíncrona apuntando a tu etiqueta única en clarity.ms.
+            // ¿Para qué?: Conectar soymonroy.com con tu panel visual de Clarity sin bloquear el renderizado de HTML.
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+
+            // ¿Por qué?: Localizamos el primer <script> del documento e insertamos el de Clarity justo antes.
+            // ¿Para qué?: Asegurar compatibilidad universal en navegadores de escritorio y celulares.
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "znle3vqbj4");
+    </script>
 </head>
 <body>
 
@@ -69,7 +114,7 @@
     </main>
 
     <!-- ========================================= -->
-    <!-- PIE DE PÁGINA MAESTRO (5 REDES ACTIVAS)   -->
+    <!-- PIE DE PÁGINA MAESTRO (REDES VERIFICADAS) -->
     <!-- ========================================= -->
     <footer id="contacto" class="main-footer">
         <div class="footer-container">
@@ -90,31 +135,33 @@
             <div class="footer-social">
                 <h4>Conecta Conmigo</h4>
                 <div class="card">
-                    <!-- ¿Por qué?: Integramos LinkedIn usando la clase .containerLinkedin que ya existía en tu styles.css. -->
-                    <!-- ¿Para qué?: Dirigir a reclutadores y contactos corporativos a tu perfil laboral. -->
-                    <a class="socialContainer containerLinkedin" href="https://www.linkedin.com/" target="_blank" title="LinkedIn">
+                    <!-- ¿Por qué?: Enlace real a tu perfil de LinkedIn con rel="noopener noreferrer". -->
+                    <!-- ¿Para qué?: Conectar a reclutadores con tu trayectoria protegiendo la seguridad al abrir nueva pestaña. -->
+                    <a class="socialContainer containerLinkedin" href="https://www.linkedin.com/in/alejandro-hernandez-monroy/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
                         <svg viewBox="0 0 448 512" class="socialSvg">
                             <path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"></path>
                         </svg>
                     </a>
 
-                    <!-- ¿Por qué?: Integramos GitHub usando la clase .containerGithub de tu styles.css. -->
-                    <!-- ¿Para qué?: Mostrar tus repositorios de código y proyectos de TripleTen. -->
-                    <a class="socialContainer containerGithub" href="https://github.com/" target="_blank" title="GitHub">
+                    <!-- ¿Por qué?: Enlace real a tu cuenta de GitHub ale24hernan-ui con rel="noopener noreferrer". -->
+                    <!-- ¿Para qué?: Dar acceso directo a tus repositorios de código, automatizaciones y proyectos de Ciencia de Datos. -->
+                    <a class="socialContainer containerGithub" href="https://github.com/ale24hernan-ui" target="_blank" rel="noopener noreferrer" title="GitHub">
                         <svg viewBox="0 0 496 512" class="socialSvg">
                             <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8z"></path>
                         </svg>
                     </a>
 
-                    <!-- Instagram -->
-                    <a class="socialContainer containerInstagram" href="#" target="_blank" title="Instagram">
+                    <!-- ¿Por qué?: Enlace real a tu perfil de Instagram ahernan24 con rel="noopener noreferrer". -->
+                    <!-- ¿Para qué?: Mostrar tu lado personal y visual eliminando el ancla vacía '#' anterior. -->
+                    <a class="socialContainer containerInstagram" href="https://www.instagram.com/ahernan24/" target="_blank" rel="noopener noreferrer" title="Instagram">
                         <svg viewBox="0 0 448 512" class="socialSvg">
                             <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path>
                         </svg>
                     </a>
 
-                    <!-- WhatsApp Directo -->
-                    <a class="socialContainer containerWhatsapp" href="https://wa.me/5219987671050" target="_blank" title="WhatsApp">
+                    <!-- ¿Por qué?: Enlace directo a tu WhatsApp con rel="noopener noreferrer". -->
+                    <!-- ¿Para qué?: Mantener el canal rápido de contacto comercial y profesional. -->
+                    <a class="socialContainer containerWhatsapp" href="https://wa.me/5219987671050" target="_blank" rel="noopener noreferrer" title="WhatsApp">
                         <svg viewBox="0 0 448 512" class="socialSvg">
                             <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-23.1-115-65-157zM223.9 413.6c-33.1 0-65.5-8.9-94-25.7l-6.7-4-69.8 18.3L72 334.1l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"></path>
                         </svg>
@@ -151,7 +198,7 @@
                 });
             }
 
-            // --- 2. LÓGICA DE BOTONES DE CONTACTO CON EXPLOSIÓN DE CHISPAS ---
+            // --- 2. LÓGICA DE BOTONES DE CONTACTO CON EXPLOSIÓN DE CHISPAS Y TELEMETRÍA ---
             const botonesContacto = document.querySelectorAll('.btn-contacto-animado');
             const elogios = ["¡Buena elección!", "¡Excelente paso!", "¡Conectemos!"];
 
@@ -159,6 +206,17 @@
                 boton.addEventListener('click', function(e) {
                     e.preventDefault();
                     const urlDestino = this.href;
+
+                    // ¿Por qué?: Verificamos que la función global 'gtag' esté cargada antes de invocarla.
+                    // ¿Para qué?: Evitar que un bloqueador de anuncios (AdBlocker) rompa las chispas o impida abrir WhatsApp.
+                    if (typeof gtag === 'function') {
+                        // ¿Por qué?: Enviamos el evento personalizado 'clic_whatsapp' con la ruta actual (window.location.pathname).
+                        // ¿Para qué?: Saber exactamente cuántos visitantes hacen clic en contactar y desde qué sección (ej. / o /softskills).
+                        gtag('event', 'clic_whatsapp', {
+                            'event_category': 'contacto',
+                            'event_label': window.location.pathname
+                        });
+                    }
 
                     // ¿Por qué?: Usamos url_for estático para la ruta del audio.
                     // ¿Para qué?: Evitar errores 404 de ruta relativa cuando el botón se presione desde /logistica o /tecnologia.
