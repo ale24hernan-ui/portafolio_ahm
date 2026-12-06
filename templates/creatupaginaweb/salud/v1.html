@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es">
+<body style="background:#0b0d12;color:#fff;font-family:sans-serif;padding:2rem;">
+    <h1>✅ Motor Etapa 1 Funcionando: {{ nicho_nombre }} ({{ variante_slug }})</h1>
+    <p id="preview-test">Cargando datos desde sessionStorage...</p>
+    <script>
+        // ¿Por qué?: Leemos sessionStorage y usamos textContent.
+        // ¿Para qué?: Confirmar que los datos del formulario viajaron limpios hasta la vista dinámica.
+        const datos = JSON.parse(sessionStorage.getItem("soymonroy_demo_data") || "{}");
+        document.getElementById("preview-test").textContent =
+            `Lead ID: ${datos.lead_id} | Negocio: ${datos.nombre_negocio} | WhatsApp: ${datos.telefono}`;
+    </script>
+</body>
+</html>

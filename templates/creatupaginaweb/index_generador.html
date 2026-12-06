@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- ¿Por qué?: Definimos codificación UTF-8 y viewport responsivo Mobile-First. -->
+    <!-- ¿Para qué?: Garantizar acentos correctos y visualización impecable en celulares (360px-430px), donde llegará +80% del tráfico. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crea tu Página Web en 30 Segundos | Alejandro Monroy</title>
+
+    <!-- ¿Por qué?: Cargamos Phosphor Icons y tu hoja base styles.css. -->
+    <!-- ¿Para qué?: Reutilizar la identidad visual Dark Mode, tipografía y variables de color de soymonroy.com sin duplicar estilos base. -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+
+    <!-- ========================================================= -->
+    <!-- TELEMETRÍA UNIFICADA: GA4 Y MICROSOFT CLARITY             -->
+    <!-- ========================================================= -->
+    <!-- ¿Por qué?: Incluimos exactamente los mismos IDs activos en base.html. -->
+    <!-- ¿Para qué?: Consolidar tráfico, fuentes ?utm_source= y mapas de calor de /creatupaginaweb en tus paneles actuales. -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2Y2DMPPV3E"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){ dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-2Y2DMPPV3E');
+    </script>
+    <script type="text/javascript">
+        (function(c, l, a, r, i, t, y){
+            c[a] = c[a] || function(){ (c[a].q = c[a].q || []).push(arguments); };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "znle3vqbj4");
+    </script>
+
+    <!-- ¿Por qué?: Estilos encapsulados únicamente para la sala de ventas /creatupaginaweb. -->
+    <!-- ¿Para qué?: Diseñar un formulario de alta conversión y tarjetas de precios sin alterar ninguna clase del portafolio principal. -->
+    <style>
+        :root {
+            --cw-bg: #0b0d12;
+            --cw-card: rgba(255, 255, 255, 0.04);
+            --cw-border: rgba(255, 255, 255, 0.12);
+            --cw-yellow: #F5C518;
+            --cw-text: #F3F4F6;
+            --cw-muted: #9CA3AF;
+        }
+        body.cw-body {
+            background: radial-gradient(circle at top right, rgba(245, 197, 24, 0.09), transparent 45%), var(--cw-bg);
+            color: var(--cw-text);
+            margin: 0;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.5;
+        }
+        .cw-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.1rem 1.25rem;
+        }
+        .cw-brand {
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: var(--cw-text);
+            text-decoration: none;
+            font-size: 1.05rem;
+        }
+        .cw-brand span { color: var(--cw-yellow); }
+        .cw-nav-cta {
+            color: var(--cw-yellow);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid rgba(245, 197, 24, 0.4);
+            padding: 0.45rem 0.9rem;
+            border-radius: 999px;
+        }
+        .cw-container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 1rem 1.25rem 4rem;
+        }
+        .cw-hero {
+            text-align: center;
+            max-width: 760px;
+            margin: 0.5rem auto 2rem;
+        }
+        .cw-badge {
+            display: inline-block;
+            background: rgba(245, 197, 24, 0.14);
+            color: var(--cw-yellow);
+            border: 1px solid rgba(245, 197, 24, 0.35);
+            padding: 0.3rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 0.9rem;
+        }
+        .cw-hero h1 {
+            font-size: clamp(1.85rem, 4.5vw, 2.9rem);
+            line-height: 1.15;
+            margin: 0 0 0.85rem;
+        }
+        .cw-hero h1 span { color: var(--cw-yellow); }
+        .cw-hero p {
+            color: var(--cw-muted);
+            font-size: 1.02rem;
+            margin: 0;
+        }
+        .cw-form-card {
+            background: var(--cw-card);
+            border: 1px solid var(--cw-border);
+            backdrop-filter: blur(14px);
+            border-radius: 20px;
+            padding: clamp(1.25rem, 3.5vw, 2.25rem);
+            max-width: 780px;
+            margin: 0 auto 4rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+        .cw-field { margin-bottom: 1.25rem; }
+        .cw-label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.92rem;
+            margin-bottom: 0.45rem;
+        }
+        .cw-input, .cw-select {
+            width: 100%;
+            box-sizing: border-box;
+            background: rgba(15, 18, 26, 0.85);
+            border: 1px solid var(--cw-border);
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            color: var(--cw-text);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+        }
+        .cw-input:focus, .cw-select:focus { border-color: var(--cw-yellow); }
+        .cw-helper {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: var(--cw-muted);
+            margin-top: 0.35rem;
+        }
+        /* Cuadrícula adaptable: 2 columnas en móvil/PC en Fase 1 y 3x2 automático al activar Fase 2 */
+        .cw-nichos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.85rem;
+        }
+        .cw-nicho-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1.5px solid var(--cw-border);
+            border-radius: 14px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            gap: 0.8rem;
+            align-items: flex-start;
+        }
+        .cw-nicho-card:hover { border-color: rgba(245, 197, 24, 0.55); }
+        .cw-nicho-card.selected {
+            border-color: var(--cw-yellow);
+            background: rgba(245, 197, 24, 0.1);
+            box-shadow: 0 0 0 1px var(--cw-yellow);
+        }
+        .cw-nicho-card input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .cw-nicho-icon {
+            font-size: 1.65rem;
+            color: var(--cw-yellow);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .cw-nicho-title {
+            font-weight: 700;
+            font-size: 0.96rem;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+        .cw-nicho-sub {
+            font-size: 0.8rem;
+            color: var(--cw-muted);
+            display: block;
+        }
+        .cw-btn-submit {
+            width: 100%;
+            background: var(--cw-yellow);
+            color: #111318;
+            border: none;
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.15s ease, opacity 0.2s ease;
+        }
+        .cw-btn-submit:hover { transform: translateY(-1px); }
+        .cw-btn-submit:disabled { opacity: 0.65; cursor: wait; }
+        .cw-error-box {
+            display: none;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            color: #FCA5A5;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            margin-bottom: 1rem;
+        }
+        .cw-privacy {
+            font-size: 0.78rem;
+            color: var(--cw-muted);
+            text-align: center;
+            margin-top: 0.9rem;
+        }
+        /* Campo honeypot invisible para humanos pero visible en el DOM para bots simples */
+        .cw-hp-field {
+            position: absolute;
+            left: -9999px;
+            opacity: 0;
+            height: 0;
+            width: 0;
+            pointer-events: none;
+        }
+        /* Sección de precios transparentes */
+        .cw-section-head {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 2rem;
+        }
+        .cw-section-head h2 {
+            font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+            margin-bottom: 0.5rem;
+        }
+        .cw-section-head p { color: var(--cw-muted); margin: 0; }
+        .cw-pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+        .cw-price-card {
+            background: var(--cw-card);
+            border: 1px solid var(--cw-border);
+            border-radius: 18px;
+            padding: 1.6rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .cw-price-card.featured {
+            border-color: var(--cw-yellow);
+            background: linear-gradient(180deg, rgba(245, 197, 24, 0.09), rgba(255, 255, 255, 0.03));
+        }
+        .cw-pill {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            background: var(--cw-yellow);
+            color: #111;
+            margin-bottom: 0.6rem;
+            width: fit-content;
+        }
+        .cw-price-num {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 0.4rem 0 0.15rem;
+            color: var(--cw-text);
+        }
+        .cw-price-iva {
+            font-size: 0.8rem;
+            color: var(--cw-yellow);
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .cw-price-meta {
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 10px;
+            padding: 0.75rem;
+            font-size: 0.83rem;
+            color: var(--cw-muted);
+            margin-bottom: 1rem;
+        }
+        .cw-price-meta strong { color: var(--cw-text); }
+        .cw-price-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.25rem;
+            font-size: 0.88rem;
+            color: #D1D5DB;
+        }
+        .cw-price-list li {
+            margin-bottom: 0.45rem;
+            display: flex;
+            gap: 0.5rem;
+            align-items: flex-start;
+        }
+        .cw-price-list i { color: var(--cw-yellow); margin-top: 3px; }
+        .cw-conditions {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed var(--cw-border);
+            border-radius: 14px;
+            padding: 1.15rem 1.35rem;
+            font-size: 0.86rem;
+            color: var(--cw-muted);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 0.9rem;
+        }
+        .cw-conditions strong { color: var(--cw-text); }
+    </style>
+</head>
+<body class="cw-body">
+
+    <!-- ¿Por qué?: Encabezado minimalista sin enlaces a Logística, Arte o Soft Skills. -->
+    <!-- ¿Para qué?: Mantener el enfoque comercial al 100% en generar la vista previa y revisar precios. -->
+    <header class="cw-topbar">
+        <a href="{{ url_for('creatupaginaweb_index') }}" class="cw-brand">
+            Soy<span>Monroy</span> Web
+        </a>
+        <a href="#paquetes" class="cw-nav-cta">Ver Paquetes MXN</a>
+    </header>
+
+    <main class="cw-container">
+        <!-- ========================================================= -->
+        <!-- BLOQUE 1: PROPUESTA DE VALOR + FORMULARIO ULTRARRÁPIDO    -->
+        <!-- ========================================================= -->
+        <section class="cw-hero">
+            <span class="cw-badge">Vista Previa Interactiva Gratis • 30 Segundos</span>
+            <h1>Mira cómo se vería <span>tu propia página web</span> hoy mismo</h1>
+            <p>
+                Escribe 4 datos de tu negocio y navega un diseño profesional adaptado a tu celular al instante, sin registros ni compromiso.
+            </p>
+        </section>
+
+        <section class="cw-form-card" aria-label="Generador de vista previa web">
+            <!-- ¿Por qué?: novalidate desactiva alertas feas del navegador para usar nuestra propia validación clara en JS. -->
+            <!-- ¿Para qué?: Brindar una experiencia fluida y profesional en celular y escritorio. -->
+            <form id="form-generador-web" novalidate>
+
+                <!-- ¿Por qué?: Campo oculto honeypot anti-bots con tabindex="-1" y autocomplete="off". -->
+                <!-- ¿Para qué?: Atrapar bots automáticos sin afectar jamás a un visitante humano. -->
+                <div class="cw-hp-field" aria-hidden="true">
+                    <label for="sitio_actual_hp">Deja este campo vacío</label>
+                    <input type="text" id="sitio_actual_hp" name="sitio_actual_hp" tabindex="-1" autocomplete="off">
+                </div>
+
+                <!-- CAMPO 1: SELECTOR DINÁMICO DE NICHOS ACTIVOS -->
+                <div class="cw-field">
+                    <label class="cw-label">1. Elige el giro de tu negocio *</label>
+                    <div class="cw-nichos-grid" id="contenedor-nichos">
+                        <!-- ¿Por qué?: Bucle Jinja2 sobre nichos_activos traído desde plantillas_catalogo.py. -->
+                        <!-- ¿Para qué?: Que al prender los nichos 3 al 6 en Fase 2 aparezcan solos aquí sin tocar este HTML. -->
+                        {% for nicho in nichos_activos %}
+                        <label class="cw-nicho-card {{ 'selected' if loop.first else '' }}">
+                            <input
+                                type="radio"
+                                name="giro"
+                                value="{{ nicho.slug }}"
+                                {{ 'checked' if loop.first else '' }}
+                                required
+                            >
+                            <i class="ph {{ nicho.icono }} cw-nicho-icon"></i>
+                            <div>
+                                <span class="cw-nicho-title">{{ nicho.nombre }}</span>
+                                <span class="cw-nicho-sub">{{ nicho.subtitulo }}</span>
+                            </div>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- CAMPO DINÁMICO DE VARIANTE (SOLO SE MUESTRA SI EL NICHO TIENE 2+ DISEÑOS ACTIVOS) -->
+                <!-- ¿Por qué?: Contenedor oculto por defecto mientras solo exista 'v1'. -->
+                <!-- ¿Para qué?: Activarse automáticamente vía JS el día que agregues 'v2' en plantillas_catalogo.py. -->
+                <div class="cw-field" id="bloque-variante" style="display: none;">
+                    <label for="diseno_variante" class="cw-label">Estilo visual del diseño</label>
+                    <select id="diseno_variante" name="diseno_variante" class="cw-select"></select>
+                </div>
+
+                <!-- CAMPO 2: NOMBRE DEL NEGOCIO -->
+                <div class="cw-field">
+                    <label for="nombre_negocio" class="cw-label">2. Nombre de tu negocio *</label>
+                    <input
+                        type="text"
+                        id="nombre_negocio"
+                        name="nombre_negocio"
+                        class="cw-input"
+                        placeholder="Ej. Clínica Dental Sonrisa o Estudio Pulso Fit"
+                        maxlength="120"
+                        required
+                    >
+                </div>
+
+                <!-- CAMPO 3: ESLOGAN / PROPUESTA DE VALOR -->
+                <div class="cw-field">
+                    <label for="eslogan" class="cw-label">3. Eslogan o frase principal (opcional)</label>
+                    <input
+                        type="text"
+                        id="eslogan"
+                        name="eslogan"
+                        class="cw-input"
+                        placeholder="Ej. Cuidamos tu bienestar con atención personalizada y citas rápidas"
+                        maxlength="120"
+                    >
+                    <div class="cw-helper">
+                        <span>Aparecerá como subtítulo en tu portada.</span>
+                        <span id="contador-eslogan">0 / 120</span>
+                    </div>
+                </div>
+
+                <!-- CAMPO 4: TELÉFONO / WHATSAPP (10 DÍGITOS) -->
+                <div class="cw-field">
+                    <label for="telefono" class="cw-label">4. Tu número de WhatsApp (10 dígitos) *</label>
+                    <input
+                        type="tel"
+                        id="telefono"
+                        name="telefono"
+                        class="cw-input"
+                        placeholder="Ej. 9981234567"
+                        inputmode="numeric"
+                        maxlength="14"
+                        required
+                    >
+                    <div class="cw-helper">
+                        <span>Se conecta a los botones de tu muestra para que pruebes cómo te contactarían tus clientes.</span>
+                    </div>
+                </div>
+
+                <!-- CAJA DE ERRORES AMIGABLES -->
+                <div id="form-error" class="cw-error-box" role="alert"></div>
+
+                <!-- BOTÓN DE ENVÍO -->
+                <button type="submit" id="btn-generar" class="cw-btn-submit">
+                    <i class="ph ph-sparkle"></i>
+                    <span>Ver Mi Página Web Ahora</span>
+                </button>
+
+                <!-- ¿Por qué?: Aviso de Privacidad obligatorio al pie del formulario según el Plan de Negocios. -->
+                <!-- ¿Para qué?: Generar confianza y transparencia legal declarando el uso exclusivo de los datos capturados. -->
+                <p class="cw-privacy">
+                    <strong>Aviso de Privacidad:</strong> El nombre de tu negocio, eslogan y número de WhatsApp se recopilan únicamente para generar tu vista previa interactiva y brindarte cotización si así lo solicitas. Tus datos nunca se venden ni se ceden a terceros.
+                </p>
+            </form>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- BLOQUE 2: PRECIOS TRANSPARENTES (MXN + IVA)               -->
+        <!-- ========================================================= -->
+        <section id="paquetes" aria-label="Paquetes y precios oficiales">
+            <div class="cw-section-head">
+                <h2>Inversión Transparente y Sin Sorpresas</h2>
+                <p>Elige el nivel que necesita tu negocio hoy. Todos los sitios están diseñados primero para celular (Mobile-First) y en terreno 100% tuyo.</p>
+            </div>
+
+            <div class="cw-pricing-grid">
+                <!-- PAQUETE 1: PÁGINA ESENCIAL -->
+                <article class="cw-price-card">
+                    <div>
+                        <span class="cw-pill">Equivalente a tu muestra</span>
+                        <h3>1. Página Esencial</h3>
+                        <p class="cw-price-num">$6,500 MXN</p>
+                        <span class="cw-price-iva">+ IVA en caso de requerir factura</span>
+                        <div class="cw-price-meta">
+                            <strong>Esquema 50/50:</strong> $3,250 anticipo / $3,250 entrega<br>
+                            <strong>Entrega oficial:</strong> 2 semanas (10 días hábiles)<br>
+                            <strong>Mantenimiento:</strong> $650/mes o <strong>Promo Anual 10×12: $6,500/año</strong> (ahorras $1,300)
+                        </div>
+                        <ul class="cw-price-list">
+                            <li><i class="ph ph-check-circle"></i> 1 pantalla completa optimizada para celular y PC</li>
+                            <li><i class="ph ph-check-circle"></i> Botón directo a tu WhatsApp y redes sociales</li>
+                            <li><i class="ph ph-check-circle"></i> Certificado SSL (candado seguro) y SEO base</li>
+                            <li><i class="ph ph-check-circle"></i> Hasta 2 rondas de ajustes sobre diseño aprobado</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- PAQUETE 2: SITIO COMPLETO -->
+                <article class="cw-price-card featured">
+                    <div>
+                        <span class="cw-pill">Más Popular</span>
+                        <h3>2. Sitio Completo</h3>
+                        <p class="cw-price-num">$12,500 MXN</p>
+                        <span class="cw-price-iva">+ IVA en caso de requerir factura</span>
+                        <div class="cw-price-meta">
+                            <strong>Esquema 50/50:</strong> $6,250 anticipo / $6,250 entrega<br>
+                            <strong>Entrega oficial:</strong> 3 semanas (15 días hábiles)<br>
+                            <strong>Mantenimiento:</strong> $950/mes o <strong>Promo Anual 10×12: $9,500/año</strong> (ahorras $1,900)
+                        </div>
+                        <ul class="cw-price-list">
+                            <li><i class="ph ph-check-circle"></i> Hasta 5 páginas internas (Inicio, Servicios, Galería, Nosotros, Contacto)</li>
+                            <li><i class="ph ph-check-circle"></i> Diseño exclusivo alineado a tu identidad de marca</li>
+                            <li><i class="ph ph-check-circle"></i> Animaciones modernas y carga ultrarrápida</li>
+                            <li><i class="ph ph-check-circle"></i> Analítica de visitas integrada con Google Analytics 4</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- PAQUETE 3: SISTEMA WEB A LA MEDIDA -->
+                <article class="cw-price-card">
+                    <div>
+                        <span class="cw-pill">Operación y Control</span>
+                        <h3>3. Sistema a la Medida</h3>
+                        <p class="cw-price-num">Desde $24,000 MXN</p>
+                        <span class="cw-price-iva">+ IVA en caso de requerir factura</span>
+                        <div class="cw-price-meta">
+                            <strong>Esquema 50/50:</strong> $12,000+ anticipo / $12,000+ entrega<br>
+                            <strong>Entrega oficial:</strong> 5 a 6 semanas<br>
+                            <strong>Mantenimiento:</strong> $1,800/mes o <strong>Promo Anual 10×12: $18,000/año</strong> (ahorras $3,600)
+                        </div>
+                        <ul class="cw-price-list">
+                            <li><i class="ph ph-check-circle"></i> Sitio web público + panel privado administrativo</li>
+                            <li><i class="ph ph-check-circle"></i> Gestión de citas, reservas o pedidos con base de datos</li>
+                            <li><i class="ph ph-check-circle"></i> Historial de clientes y comprobantes PDF automáticos</li>
+                            <li><i class="ph ph-check-circle"></i> Respaldos y guía operativa de uso diario</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+
+            <!-- CONDICIONES TRANSPARENTES -->
+            <div class="cw-conditions">
+                <div>
+                    <strong>Propiedad del Dominio (.com):</strong> El registro anual ($300–$600 MXN/año aprox.) queda 100% a nombre de tu negocio para darte control total.
+                </div>
+                <div>
+                    <strong>Condiciones de Arranque:</strong> Iniciamos con el 50% de anticipo y entrega de logo, fotos y textos; la publicación en tu dominio se realiza contra liquidación del 50% restante.
+                </div>
+                <div>
+                    <strong>Claridad Fiscal:</strong> Todos los precios están en pesos mexicanos (MXN) y son más 16% de IVA únicamente en caso de requerir factura CFDI.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ¿Por qué?: Inyectamos el mapa de variantes activas como JSON seguro dentro de un tag script no ejecutable. -->
+    <!-- ¿Para qué?: Que generador_form.js lea las variantes disponibles sin mezclar sintaxis Jinja2 dentro de archivos .js. -->
+    <script id="datos-variantes" type="application/json">{{ mapa_variantes | tojson }}</script>
+
+    <!-- ¿Por qué?: Cargamos el archivo JavaScript dedicado de la portada. -->
+    <!-- ¿Para qué?: Mantener el HTML limpio y modular separando estructura de comportamiento. -->
+    <script src="{{ url_for('static', filename='js/generador_form.js') }}"></script>
+</body>
+</html>
