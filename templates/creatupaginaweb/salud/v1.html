@@ -1,14 +1,402 @@
 <!DOCTYPE html>
 <html lang="es">
-<body style="background:#0b0d12;color:#fff;font-family:sans-serif;padding:2rem;">
-    <h1>✅ Motor Etapa 1 Funcionando: {{ nicho_nombre }} ({{ variante_slug }})</h1>
-    <p id="preview-test">Cargando datos desde sessionStorage...</p>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultorio de Salud Integral | Vista Previa Web</title>
+
+    <!-- ¿Por qué?: Cargamos Phosphor Icons para íconos médicos limpios y vectoriales. -->
+    <!-- ¿Para qué?: Dar aspecto clínico profesional sin depender de imágenes pesadas. -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- ¿Por qué?: Telemetría unificada (RNF-06) con tus mismos IDs de soymonroy.com. -->
+    <!-- ¿Para qué?: Medir sesiones, mapas de calor y clics de cotización dentro de la plantilla. -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2Y2DMPPV3E"></script>
     <script>
-        // ¿Por qué?: Leemos sessionStorage y usamos textContent.
-        // ¿Para qué?: Confirmar que los datos del formulario viajaron limpios hasta la vista dinámica.
-        const datos = JSON.parse(sessionStorage.getItem("soymonroy_demo_data") || "{}");
-        document.getElementById("preview-test").textContent =
-            `Lead ID: ${datos.lead_id} | Negocio: ${datos.nombre_negocio} | WhatsApp: ${datos.telefono}`;
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){ dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-2Y2DMPPV3E');
     </script>
+    <script type="text/javascript">
+        (function(c, l, a, r, i, t, y){
+            c[a] = c[a] || function(){ (c[a].q = c[a].q || []).push(arguments); };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "znle3vqbj4");
+    </script>
+
+    <!-- ¿Por qué?: Paleta clínica oficial del Plan de Batalla (Blanco, Azul Petróleo #0F4C5C y Menta #E6F4F1). -->
+    <!-- ¿Para qué?: Transmitir serenidad, higiene y confianza profesional a pacientes de salud. -->
+    <style>
+        :root {
+            --sal-bg: #FFFFFF;
+            --sal-primary: #0F4C5C;
+            --sal-primary-dark: #093540;
+            --sal-mint: #E6F4F1;
+            --sal-text: #1F2937;
+            --sal-muted: #4B5563;
+            --sal-border: #D1E7E2;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--sal-bg);
+            color: var(--sal-text);
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+        }
+        .sal-container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+        /* Header propio del consultorio */
+        .sal-header {
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--sal-border);
+            padding: 1rem 0;
+        }
+        .sal-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+        .sal-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--sal-primary);
+            text-decoration: none;
+        }
+        .sal-logo i { font-size: 1.5rem; }
+        .sal-nav-links {
+            display: flex;
+            gap: 1.25rem;
+            align-items: center;
+        }
+        .sal-nav-links a {
+            text-decoration: none;
+            color: var(--sal-muted);
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+        .sal-nav-links a:hover { color: var(--sal-primary); }
+
+        /* Hero de confianza */
+        .sal-hero {
+            background: linear-gradient(135deg, var(--sal-mint) 0%, #FFFFFF 70%);
+            padding: clamp(3rem, 7vw, 5.5rem) 0;
+        }
+        .sal-hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+        .sal-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #FFFFFF;
+            color: var(--sal-primary);
+            border: 1px solid var(--sal-border);
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .sal-hero h1 {
+            font-size: clamp(2rem, 4.5vw, 3.1rem);
+            line-height: 1.15;
+            color: var(--sal-primary);
+            margin: 0 0 1rem;
+        }
+        .sal-hero p {
+            font-size: 1.08rem;
+            color: var(--sal-muted);
+            margin: 0 0 1.75rem;
+            max-width: 580px;
+        }
+        .sal-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.85rem;
+        }
+        .sal-btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--sal-primary);
+            color: #FFFFFF;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 0.9rem 1.45rem;
+            border-radius: 12px;
+            transition: background 0.2s ease;
+        }
+        .sal-btn-primary:hover { background: var(--sal-primary-dark); }
+        .sal-btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #FFFFFF;
+            color: var(--sal-primary);
+            border: 1.5px solid var(--sal-primary);
+            text-decoration: none;
+            font-weight: 700;
+            padding: 0.9rem 1.35rem;
+            border-radius: 12px;
+        }
+        .sal-hero-card {
+            background: #FFFFFF;
+            border: 1px solid var(--sal-border);
+            border-radius: 20px;
+            padding: 1.75rem;
+            box-shadow: 0 16px 40px rgba(15, 76, 92, 0.08);
+        }
+        .sal-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            padding: 0.85rem 0;
+            border-bottom: 1px solid var(--sal-mint);
+        }
+        .sal-stat:last-child { border-bottom: none; padding-bottom: 0; }
+        .sal-stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--sal-mint);
+            color: var(--sal-primary);
+            display: grid;
+            place-items: center;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+        }
+        .sal-stat strong { display: block; color: var(--sal-primary); font-size: 0.98rem; }
+        .sal-stat span { font-size: 0.84rem; color: var(--sal-muted); }
+
+        /* Secciones */
+        .sal-section { padding: 4rem 0; }
+        .sal-section-alt { background: #F8FCFB; }
+        .sal-section-head {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 2.5rem;
+        }
+        .sal-section-head h2 {
+            color: var(--sal-primary);
+            font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+            margin: 0 0 0.5rem;
+        }
+        .sal-section-head p { color: var(--sal-muted); margin: 0; }
+
+        .sal-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.25rem;
+        }
+        .sal-card {
+            background: #FFFFFF;
+            border: 1px solid var(--sal-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+        .sal-card i {
+            font-size: 1.9rem;
+            color: var(--sal-primary);
+            background: var(--sal-mint);
+            padding: 0.6rem;
+            border-radius: 12px;
+            display: inline-block;
+            margin-bottom: 0.9rem;
+        }
+        .sal-card h3 { margin: 0 0 0.45rem; color: var(--sal-primary); font-size: 1.1rem; }
+        .sal-card p { margin: 0; color: var(--sal-muted); font-size: 0.92rem; }
+
+        /* Especialista y Cédula */
+        .sal-about-box {
+            background: var(--sal-primary);
+            color: #FFFFFF;
+            border-radius: 22px;
+            padding: clamp(1.75rem, 4vw, 3rem);
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        .sal-about-box h2 { margin: 0 0 0.75rem; font-size: clamp(1.5rem, 3vw, 2rem); }
+        .sal-about-box p { margin: 0 0 1rem; color: #D8ECEA; }
+        .sal-cedula {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.14);
+            padding: 0.45rem 0.9rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        .sal-hours-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 1.35rem;
+            font-size: 0.9rem;
+        }
+        .sal-hours-card h4 { margin: 0 0 0.75rem; color: #FFFFFF; }
+        .sal-hours-card p { margin: 0 0 0.45rem; color: #E6F4F1; }
+
+        /* Footer */
+        .sal-footer {
+            border-top: 1px solid var(--sal-border);
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--sal-muted);
+            font-size: 0.88rem;
+        }
+
+        @media (max-width: 768px) {
+            .sal-nav-links { display: none; }
+            .sal-hero-grid, .sal-about-box { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ¿Por qué?: Incluimos la barra flotante reutilizable al principio del body. -->
+    <!-- ¿Para qué?: Mantener visible el botón 'Cotizar mi Página Profesional' y el selector de estilos durante toda la navegación. -->
+    {% include 'creatupaginaweb/_barra_cotizar.html' %}
+
+    <!-- HEADER PROPIO DEL CONSULTORIO -->
+    <header class="sal-header">
+        <div class="sal-container sal-nav">
+            <a href="#" class="sal-logo">
+                <i class="ph ph-heartbeat"></i>
+                <!-- ¿Por qué?: Atributo data-demo="nombre" con texto de respaldo profesional. -->
+                <!-- ¿Para qué?: Mostrar el nombre del cliente si viene del formulario, o un nombre ejemplo impecable si entra directo. -->
+                <span data-demo="nombre">Clínica Bienestar Integral</span>
+            </a>
+            <nav class="sal-nav-links">
+                <a href="#especialidades">Especialidades</a>
+                <a href="#especialista">Sobre Nosotros</a>
+                <a href="#horarios">Horarios</a>
+                <a href="https://wa.me/5219987671050" target="_blank" rel="noopener noreferrer" data-demo-wa class="sal-btn-primary" style="padding: 0.55rem 1rem; font-size: 0.88rem;">
+                    <i class="ph ph-whatsapp-logo"></i> Agendar Cita
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO DE CONFIANZA -->
+    <section class="sal-hero">
+        <div class="sal-container sal-hero-grid">
+            <div>
+                <span class="sal-pill">
+                    <i class="ph ph-shield-check"></i> Atención Profesional Presencial y en Línea
+                </span>
+                <h1 data-demo="nombre">Clínica Bienestar Integral</h1>
+                <p data-demo="eslogan">
+                    Acompañamiento clínico personalizado basado en evidencia, enfocado en tu salud física y emocional con citas ágiles sin filas.
+                </p>
+                <div class="sal-cta-group">
+                    <!-- ¿Por qué?: Enlace marcado con data-demo-wa. -->
+                    <!-- ¿Para qué?: Que demo_loader.js conecte automáticamente el número de WhatsApp de 10 dígitos del prospecto. -->
+                    <a href="https://wa.me/5219987671050" target="_blank" rel="noopener noreferrer" data-demo-wa class="sal-btn-primary">
+                        <i class="ph ph-whatsapp-logo"></i> Agendar Consulta por WhatsApp
+                    </a>
+                    <a href="#especialidades" class="sal-btn-outline">
+                        Ver Especialidades
+                    </a>
+                </div>
+            </div>
+
+            <div class="sal-hero-card">
+                <div class="sal-stat">
+                    <div class="sal-stat-icon"><i class="ph ph-calendar-check"></i></div>
+                    <div>
+                        <strong>Confirmación en minutos</strong>
+                        <span>Agenda directo por WhatsApp sin llamadas largas.</span>
+                    </div>
+                </div>
+                <div class="sal-stat">
+                    <div class="sal-stat-icon"><i class="ph ph-certificate"></i></div>
+                    <div>
+                        <strong>Atención con Cédula Profesional</strong>
+                        <span>Seguimiento ético, confidencial y personalizado.</span>
+                    </div>
+                </div>
+                <div class="sal-stat">
+                    <div class="sal-stat-icon"><i class="ph ph-map-pin"></i></div>
+                    <div>
+                        <strong>Ubicación accesible y teleconsulta</strong>
+                        <span>Atención cómoda en consultorio o videollamada.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOQUE DE ESPECIALIDADES -->
+    <section id="especialidades" class="sal-section sal-section-alt">
+        <div class="sal-container">
+            <div class="sal-section-head">
+                <h2>Servicios y Especialidades</h2>
+                <p>En la versión final personalizamos cada tratamiento, precios de consulta y fotografías reales de tu consultorio.</p>
+            </div>
+            <div class="sal-grid-3">
+                <article class="sal-card">
+                    <i class="ph ph-stethoscope"></i>
+                    <h3>Valoración Inicial Completa</h3>
+                    <p>Diagnóstico detallado, historial clínico y plan de atención diseñado específicamente para tus objetivos de salud.</p>
+                </article>
+                <article class="sal-card">
+                    <i class="ph ph-clipboard-text"></i>
+                    <h3>Seguimiento y Control</h3>
+                    <p>Consultas periódicas para medir avances reales, ajustar tu plan y resolver dudas de forma cercana y continua.</p>
+                </article>
+                <article class="sal-card">
+                    <i class="ph ph-video-camera"></i>
+                    <h3>Consulta en Línea</h3>
+                    <p>Atención profesional por videollamada con la misma calidad y puntualidad desde cualquier ciudad.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN SOBRE EL ESPECIALISTA / CÉDULA Y HORARIOS -->
+    <section id="especialista" class="sal-section">
+        <div class="sal-container">
+            <div class="sal-about-box">
+                <div>
+                    <h2>Cuidado humano con respaldo profesional</h2>
+                    <p>
+                        En <strong data-demo="nombre">Clínica Bienestar Integral</strong> creemos que una buena consulta empieza desde que el paciente encuentra información clara, horarios transparentes y un trato cálido desde el primer mensaje.
+                    </p>
+                    <span class="sal-cedula">Cédula Profesional Verificada • Facturación Disponible</span>
+                </div>
+                <div id="horarios" class="sal-hours-card">
+                    <h4>Horarios de Atención</h4>
+                    <p><strong>Lunes a Viernes:</strong> 9:00 AM – 7:00 PM</p>
+                    <p><strong>Sábados:</strong> 9:00 AM – 2:00 PM</p>
+                    <p><strong>WhatsApp citas:</strong> <span data-demo="telefono">998 123 4567</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER DE LA DEMO -->
+    <footer class="sal-footer">
+        <div class="sal-container">
+            © 2026 <strong data-demo="nombre">Clínica Bienestar Integral</strong>. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <!-- ¿Por qué?: Cargamos demo_loader.js al final del body. -->
+    <!-- ¿Para qué?: Inyectar los textos desde sessionStorage y activar el modal de cotización cuando el DOM ya está listo. -->
+    <script src="{{ url_for('static', filename='js/demo_loader.js') }}"></script>
 </body>
 </html>

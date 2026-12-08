@@ -1,0 +1,295 @@
+<!-- ==============================================================================
+     ARCHIVO: templates/creatupaginaweb/_barra_cotizar.html
+     ¿Por qué?: Creamos un componente parcial (partial) independiente para la barra flotante y el modal.
+     ¿Para qué?: Reutilizar exactamente el mismo cotizador de 3 paquetes y selector v1/v2 en todos los nichos sin duplicar código.
+     ============================================================================== -->
+
+<!-- ¿Por qué?: Guardamos metadatos del nicho y variante en atributos data-* del contenedor raíz. -->
+<!-- ¿Para qué?: Que demo_loader.js lea qué nicho y versión está viendo el cliente sin mezclar Jinja2 dentro de JavaScript. -->
+<div
+    id="cw-demo-bar"
+    class="cw-sticky-bar"
+    data-nicho-slug="{{ nicho_slug }}"
+    data-nicho-nombre="{{ nicho_nombre }}"
+    data-variante-slug="{{ variante_slug }}"
+    data-variante-nombre="{{ variante_nombre }}"
+    data-wa-alejandro="5219987671050"
+>
+    <div class="cw-sticky-inner">
+        <div class="cw-sticky-left">
+            <!-- ¿Por qué?: Enlace de retorno al generador principal. -->
+            <!-- ¿Para qué?: Permitir al usuario corregir sus datos o probar otro giro con un clic. -->
+            <a href="{{ url_for('creatupaginaweb_index') }}" class="cw-back-link" title="Volver al generador">
+                ← Editar datos
+            </a>
+            <!-- ¿Por qué?: Etiqueta obligatoria de expectativa clara según la Matriz de Riesgos. -->
+            <!-- ¿Para qué?: Dejar transparente que es una vista previa interactiva y que la versión final lleva dominio .com y fotos reales. -->
+            <span class="cw-demo-badge">
+                Vista previa interactiva • Tu versión final incluye dominio .com y fotos reales
+            </span>
+        </div>
+
+        <div class="cw-sticky-actions">
+            <!-- ¿Por qué?: Condicional Jinja2 que revisa si el nicho tiene más de 1 variante activa. -->
+            <!-- ¿Para qué?: Mostrar automáticamente el selector [Estilo 1] [Estilo 2] el día que actives un diseño v2, conservando sessionStorage. -->
+            {% if variantes_activas and variantes_activas|length > 1 %}
+            <div class="cw-style-switcher" aria-label="Cambiar estilo visual">
+                {% for v_key, v_val in variantes_activas.items() %}
+                <a
+                    href="{{ url_for('mostrar_demo_web', nicho=nicho_slug, variante=v_key) }}"
+                    class="cw-style-pill {{ 'active' if v_key == variante_slug else '' }}"
+                >
+                    {{ v_val.nombre }}
+                </a>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- ¿Por qué?: Botón principal de conversión en Amarillo Racing de alto contraste. -->
+            <!-- ¿Para qué?: Abrir el modal de tus 3 paquetes transparentes en MXN en cualquier momento del recorrido. -->
+            <button type="button" id="cw-btn-abrir-modal" class="cw-cta-cotizar">
+                Cotizar mi Página Profesional
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================================= -->
+<!-- MODAL DE 3 PAQUETES OFICIALES (MXN + IVA) + WHATSAPP      -->
+<!-- ========================================================= -->
+<div id="cw-modal-overlay" class="cw-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="cw-modal-box">
+        <button type="button" id="cw-btn-cerrar-modal" class="cw-modal-close" aria-label="Cerrar ventana">×</button>
+
+        <span class="cw-modal-tag">SoyMonroy Web • Inversión Transparente</span>
+        <h3 class="cw-modal-title">Elige el paquete para tu negocio</h3>
+        <p class="cw-modal-sub">
+            Todos los paquetes trabajan con <strong>50% anticipo / 50% contra entrega</strong> y precios en MXN (+ IVA únicamente si requieres factura).
+        </p>
+
+        <!-- ¿Por qué?: Radio buttons con los códigos exactos que espera /api/creatupaginaweb/cotizar y tu Consulta SQL #4. -->
+        <!-- ¿Para qué?: Calcular tu pipeline comercial en MXN con precisión en Neon/DBeaver. -->
+        <div class="cw-pkg-list">
+            <label class="cw-pkg-option selected">
+                <input
+                    type="radio"
+                    name="cw_paquete"
+                    value="esencial_6500"
+                    data-label="1. Página Esencial ($6,500 MXN)"
+                    checked
+                >
+                <div class="cw-pkg-info">
+                    <strong>1. Página Esencial — $6,500 MXN</strong>
+                    <span>Equivalente a esta muestra. 1 pantalla Mobile-First, WhatsApp, redes, SSL y SEO base. Entrega: 2 semanas.</span>
+                </div>
+            </label>
+
+            <label class="cw-pkg-option">
+                <input
+                    type="radio"
+                    name="cw_paquete"
+                    value="completo_12500"
+                    data-label="2. Sitio Completo ($12,500 MXN)"
+                >
+                <div class="cw-pkg-info">
+                    <strong>2. Sitio Completo — $12,500 MXN</strong>
+                    <span>Más popular. Hasta 5 páginas internas, diseño exclusivo de marca y analítica GA4. Entrega: 3 semanas.</span>
+                </div>
+            </label>
+
+            <label class="cw-pkg-option">
+                <input
+                    type="radio"
+                    name="cw_paquete"
+                    value="medida_24000"
+                    data-label="3. Sistema a la Medida (Desde $24,000 MXN)"
+                >
+                <div class="cw-pkg-info">
+                    <strong>3. Sistema a la Medida — Desde $24,000 MXN</strong>
+                    <span>Web pública + panel administrativo, citas/reservas, base de datos y PDFs automáticos. Entrega: 5 a 6 semanas.</span>
+                </div>
+            </label>
+        </div>
+
+        <!-- ¿Por qué?: Botón final que dispara el tracking en PostgreSQL + GA4 y abre WhatsApp con mensaje prellenado. -->
+        <!-- ¿Para qué?: Convertir el interés del cliente en una conversación calificada directo a tu celular. -->
+        <button type="button" id="cw-btn-enviar-wa" class="cw-wa-submit">
+            Cotizar por WhatsApp Ahora →
+        </button>
+
+        <p class="cw-modal-foot">
+            El dominio .com ($300–$600 MXN/año aprox.) queda 100% a tu nombre.
+        </p>
+    </div>
+</div>
+
+<!-- ¿Por qué?: Estilos encapsulados con prefijo 'cw-' para la barra y el modal. -->
+<!-- ¿Para qué?: Garantizar que la barra luzca impecable encima de cualquier plantilla (clara u oscura) sin choque de clases CSS. -->
+<style>
+    .cw-sticky-bar {
+        position: sticky;
+        top: 0;
+        z-index: 9990;
+        background: #0b0d12;
+        color: #f3f4f6;
+        border-bottom: 2px solid #F5C518;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+    .cw-sticky-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0.65rem 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem;
+    }
+    .cw-sticky-left {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        flex-wrap: wrap;
+    }
+    .cw-back-link {
+        color: #d1d5db;
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 0.35rem 0.65rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+    }
+    .cw-back-link:hover { color: #F5C518; border-color: #F5C518; }
+    .cw-demo-badge {
+        font-size: 0.78rem;
+        color: #9ca3af;
+    }
+    .cw-sticky-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        flex-wrap: wrap;
+    }
+    .cw-style-switcher {
+        display: flex;
+        gap: 0.35rem;
+    }
+    .cw-style-pill {
+        font-size: 0.78rem;
+        padding: 0.35rem 0.65rem;
+        border-radius: 999px;
+        text-decoration: none;
+        color: #d1d5db;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .cw-style-pill.active {
+        background: rgba(245, 197, 24, 0.18);
+        border-color: #F5C518;
+        color: #F5C518;
+        font-weight: 700;
+    }
+    .cw-cta-cotizar {
+        background: #F5C518;
+        color: #111318;
+        border: none;
+        border-radius: 10px;
+        padding: 0.55rem 1.05rem;
+        font-size: 0.88rem;
+        font-weight: 800;
+        cursor: pointer;
+        transition: transform 0.15s ease;
+    }
+    .cw-cta-cotizar:hover { transform: translateY(-1px); }
+
+    /* Modal */
+    .cw-modal-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: rgba(5, 7, 11, 0.78);
+        backdrop-filter: blur(6px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    .cw-modal-overlay.open { display: flex; }
+    .cw-modal-box {
+        position: relative;
+        width: 100%;
+        max-width: 520px;
+        max-height: 92vh;
+        overflow-y: auto;
+        background: #121620;
+        color: #f3f4f6;
+        border: 1px solid rgba(245, 197, 24, 0.35);
+        border-radius: 18px;
+        padding: 1.5rem;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .cw-modal-close {
+        position: absolute;
+        top: 0.9rem;
+        right: 1rem;
+        background: transparent;
+        border: none;
+        color: #9ca3af;
+        font-size: 1.7rem;
+        cursor: pointer;
+        line-height: 1;
+    }
+    .cw-modal-tag {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        color: #F5C518;
+        margin-bottom: 0.35rem;
+    }
+    .cw-modal-title { margin: 0 0 0.4rem; font-size: 1.35rem; }
+    .cw-modal-sub { margin: 0 0 1.1rem; font-size: 0.85rem; color: #9ca3af; }
+    .cw-pkg-list { display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 1.15rem; }
+    .cw-pkg-option {
+        display: flex;
+        gap: 0.75rem;
+        align-items: flex-start;
+        padding: 0.85rem;
+        border-radius: 12px;
+        border: 1.5px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.03);
+        cursor: pointer;
+    }
+    .cw-pkg-option.selected {
+        border-color: #F5C518;
+        background: rgba(245, 197, 24, 0.1);
+    }
+    .cw-pkg-option input { margin-top: 4px; accent-color: #F5C518; }
+    .cw-pkg-info strong { display: block; font-size: 0.94rem; margin-bottom: 0.2rem; color: #fff; }
+    .cw-pkg-info span { display: block; font-size: 0.8rem; color: #9ca3af; line-height: 1.35; }
+    .cw-wa-submit {
+        width: 100%;
+        background: #25D366;
+        color: #081c10;
+        border: none;
+        border-radius: 12px;
+        padding: 0.9rem 1rem;
+        font-size: 1rem;
+        font-weight: 800;
+        cursor: pointer;
+    }
+    .cw-wa-submit:hover { filter: brightness(1.06); }
+    .cw-modal-foot {
+        text-align: center;
+        font-size: 0.75rem;
+        color: #9ca3af;
+        margin: 0.75rem 0 0;
+    }
+    @media (max-width: 640px) {
+        .cw-demo-badge { display: none; }
+        .cw-cta-cotizar { flex: 1; text-align: center; }
+    }
+</style>
