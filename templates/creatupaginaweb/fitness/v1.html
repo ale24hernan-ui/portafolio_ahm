@@ -1,0 +1,582 @@
+<!-- ==============================================================================
+     ARCHIVO: templates/creatupaginaweb/fitness/v1.html
+     ¿Por qué?: Plantilla MVP #2 (Prioridad 2) para Fitness, Estudios y Deporte.
+     ¿Para qué?: Captar estudios de cycling, yoga, gimnasios y ligas deportivas en la ola de enero,
+                 reutilizando la estética editorial de Brave Power Studio sobre Modo Oscuro + Amarillo Racing.
+     ============================================================================== -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- ¿Por qué?: Definimos codificación UTF-8 y viewport responsivo. -->
+    <!-- ¿Para qué?: Garantizar acentos correctos y adaptación Mobile-First (360px-430px). -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulso Power Studio | Vista Previa Web</title>
+
+    <!-- ¿Por qué?: Reciclamos Google Fonts 'Playfair Display' de tu archivo index_2.html de Brave Power Studio. -->
+    <!-- ¿Para qué?: Aportar elegancia editorial en cursiva sobre la tipografía fuerte del estudio fitness. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+
+    <!-- ¿Por qué?: Cargamos Phosphor Icons vía CDN. -->
+    <!-- ¿Para qué?: Mostrar íconos deportivos y sociales ligeros sin subir imágenes pesadas (RNF-05). -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- ========================================================= -->
+    <!-- TELEMETRÍA UNIFICADA: GA4 Y MICROSOFT CLARITY (RNF-06)    -->
+    <!-- ========================================================= -->
+    <!-- ¿Por qué?: Insertamos los mismos IDs activos de soymonroy.com. -->
+    <!-- ¿Para qué?: Medir sesiones, mapas de calor y clics a WhatsApp dentro de /fitness/v1. -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2Y2DMPPV3E"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){ dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-2Y2DMPPV3E');
+    </script>
+    <script type="text/javascript">
+        (function(c, l, a, r, i, t, y){
+            c[a] = c[a] || function(){ (c[a].q = c[a].q || []).push(arguments); };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "znle3vqbj4");
+    </script>
+
+    <!-- ¿Por qué?: Encapsulamos todos los estilos con prefijo 'fit-' dentro del propio HTML. -->
+    <!-- ¿Para qué?: Evitar colisiones con la barra flotante ('cw-') y no depender de hojas externas de otro proyecto. -->
+    <style>
+        /* ¿Por qué?: Variables CSS centrales con la paleta oficial del Plan de Batalla. */
+        /* ¿Para qué?: Poder crear mañana una variante v2 (ej. lima neón) cambiando solo 2 líneas de color. */
+        :root {
+            --fit-bg: #0F1115;                      /* Fondo principal Modo Oscuro profundo */
+            --fit-surface: #171B22;                 /* Superficie elevada para tarjetas y tabla */
+            --fit-border: rgba(255, 255, 255, 0.1); /* Borde sutil translúcido */
+            --fit-accent: #F5C518;                  /* Amarillo Racing de alta energía */
+            --fit-accent-soft: rgba(245, 197, 24, 0.14);
+            --fit-text: #F9FAFB;                    /* Blanco principal legible */
+            --fit-muted: #9CA3AF;                   /* Gris secundario para descripciones */
+        }
+
+        /* ¿Por qué?: Aplicamos box-sizing border-box universal. */
+        /* ¿Para qué?: Evitar desbordes horizontales en pantallas móviles pequeñas. */
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--fit-bg);
+            color: var(--fit-text);
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.55;
+        }
+
+        /* ¿Por qué?: Contenedor centrado con ancho máximo controlado. */
+        /* ¿Para qué?: Mantener lectura cómoda en monitores grandes y buen margen lateral en celular. */
+        .fit-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        /* --------------------------------------------------------- */
+        /* 1. HEADER PROPIO DEL ESTUDIO / GIMNASIO                   */
+        /* --------------------------------------------------------- */
+        .fit-header {
+            background: rgba(15, 17, 21, 0.92);
+            border-bottom: 1px solid var(--fit-border);
+            padding: 1rem 0;
+        }
+        .fit-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+        .fit-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--fit-text);
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 1.15rem;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+        .fit-logo i { color: var(--fit-accent); font-size: 1.5rem; }
+        .fit-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.35rem;
+        }
+        .fit-nav-links a {
+            color: var(--fit-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+        }
+        .fit-nav-links a:hover { color: var(--fit-accent); }
+
+        /* --------------------------------------------------------- */
+        /* 2. HERO ENÉRGICO (RECICLADO DE BRAVE POWER STUDIO)        */
+        /* --------------------------------------------------------- */
+        /* ¿Por qué?: Degradado radial en amarillo sutil sobre negro profundo. */
+        /* ¿Para qué?: Dar sensación de iluminación de estudio indoor cycling / gimnasio moderno sin imágenes pesadas. */
+        .fit-hero {
+            background:
+                radial-gradient(circle at 80% 15%, rgba(245, 197, 24, 0.16), transparent 45%),
+                radial-gradient(circle at 15% 85%, rgba(245, 197, 24, 0.08), transparent 40%),
+                var(--fit-bg);
+            padding: clamp(3.2rem, 8vw, 6rem) 0;
+            text-align: center;
+            border-bottom: 1px solid var(--fit-border);
+        }
+        .fit-kicker {
+            display: inline-block;
+            font-family: 'Playfair Display', Georgia, serif; /* ¿Por qué?: Tipografía reciclada de Brave Power. ¿Para qué?: Toque boutique aspiracional. */
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--fit-accent);
+            margin-bottom: 0.5rem;
+        }
+        .fit-hero h1 {
+            font-size: clamp(2.2rem, 6vw, 3.8rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1.08;
+            text-transform: uppercase;
+            margin: 0 0 1rem;
+        }
+        .fit-hero-sub {
+            max-width: 640px;
+            margin: 0 auto 2rem;
+            font-size: 1.08rem;
+            color: var(--fit-muted);
+        }
+        .fit-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.85rem;
+            margin-bottom: 2rem;
+        }
+        .fit-btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--fit-accent);
+            color: #111318;
+            text-decoration: none;
+            font-weight: 800;
+            padding: 0.95rem 1.65rem;
+            border-radius: 12px;
+            text-transform: uppercase;
+            font-size: 0.92rem;
+            letter-spacing: 0.5px;
+            transition: transform 0.15s ease, filter 0.2s ease;
+        }
+        .fit-btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
+        .fit-btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            color: var(--fit-text);
+            border: 1.5px solid rgba(255, 255, 255, 0.28);
+            text-decoration: none;
+            font-weight: 700;
+            padding: 0.95rem 1.45rem;
+            border-radius: 12px;
+            font-size: 0.92rem;
+        }
+        .fit-btn-outline:hover { border-color: var(--fit-accent); color: var(--fit-accent); }
+
+        /* ¿Por qué?: Bloque .social-icons reciclado y elevado visualmente desde index_2.html. */
+        /* ¿Para qué?: Ofrecer acceso inmediato a WhatsApp, Instagram y Facebook con botones táctiles cómodos. */
+        .fit-social-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+        }
+        .fit-social-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.45rem 0.95rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--fit-border);
+            color: var(--fit-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .fit-social-pill:hover { color: var(--fit-accent); border-color: var(--fit-accent); }
+
+        /* --------------------------------------------------------- */
+        /* 3. SECCIONES GENERALES, TABLA DE HORARIOS Y 3 PLANES      */
+        /* --------------------------------------------------------- */
+        .fit-section { padding: 4rem 0; }
+        .fit-section-alt {
+            background: #13161C;
+            border-top: 1px solid var(--fit-border);
+            border-bottom: 1px solid var(--fit-border);
+        }
+        .fit-section-head {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+        }
+        .fit-section-head h2 {
+            font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            margin: 0 0 0.5rem;
+        }
+        .fit-section-head h2 span { color: var(--fit-accent); }
+        .fit-section-head p { color: var(--fit-muted); margin: 0; }
+
+        /* ¿Por qué?: Contenedor con overflow-x: auto alrededor de la tabla de horarios. */
+        /* ¿Para qué?: Permitir desplazamiento suave con el dedo en celulares sin romper el ancho de la pantalla. */
+        .fit-table-wrap {
+            overflow-x: auto;
+            border-radius: 16px;
+            border: 1px solid var(--fit-border);
+            background: var(--fit-surface);
+        }
+        .fit-schedule {
+            width: 100%;
+            min-width: 620px;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+        .fit-schedule th {
+            background: rgba(245, 197, 24, 0.12);
+            color: var(--fit-accent);
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.6px;
+            padding: 0.95rem 1rem;
+            border-bottom: 1px solid var(--fit-border);
+        }
+        .fit-schedule td {
+            padding: 0.95rem 1rem;
+            border-bottom: 1px solid var(--fit-border);
+            vertical-align: top;
+        }
+        .fit-schedule tr:last-child td { border-bottom: none; }
+        .fit-hour {
+            font-weight: 800;
+            color: var(--fit-text);
+            white-space: nowrap;
+        }
+        .fit-class-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.06);
+            border-left: 3px solid var(--fit-accent);
+            padding: 0.35rem 0.6rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.84rem;
+            color: var(--fit-text);
+        }
+        .fit-class-meta {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--fit-muted);
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        /* Cuadrícula de 3 tarjetas de planes/inscripciones */
+        .fit-plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.25rem;
+        }
+        .fit-plan-card {
+            background: var(--fit-surface);
+            border: 1px solid var(--fit-border);
+            border-radius: 18px;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .fit-plan-card.popular {
+            border-color: var(--fit-accent);
+            background: linear-gradient(180deg, rgba(245, 197, 24, 0.1), var(--fit-surface));
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+        }
+        .fit-badge-pop {
+            display: inline-block;
+            background: var(--fit-accent);
+            color: #111318;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            width: fit-content;
+            margin-bottom: 0.75rem;
+        }
+        .fit-plan-card h3 { margin: 0 0 0.35rem; font-size: 1.2rem; }
+        .fit-plan-price {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--fit-accent);
+            margin: 0.4rem 0 1rem;
+        }
+        .fit-plan-price span {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--fit-muted);
+        }
+        .fit-plan-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.5rem;
+            font-size: 0.9rem;
+            color: #D1D5DB;
+        }
+        .fit-plan-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.55rem;
+        }
+        .fit-plan-list i { color: var(--fit-accent); }
+
+        /* Banner final de ubicación y WhatsApp */
+        .fit-footer {
+            border-top: 1px solid var(--fit-border);
+            padding: 2.25rem 0;
+            text-align: center;
+            color: var(--fit-muted);
+            font-size: 0.88rem;
+        }
+        .fit-footer strong { color: var(--fit-text); }
+
+        @media (max-width: 768px) {
+            .fit-nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ¿Por qué?: Inyectamos la barra flotante compartida al inicio del body. -->
+    <!-- ¿Para qué?: Mostrar el botón 'Cotizar mi Página Profesional' y el modal de 3 paquetes sin duplicar código. -->
+    {% include 'creatupaginaweb/_barra_cotizar.html' %}
+
+    <!-- HEADER PROPIO DEL ESTUDIO -->
+    <header class="fit-header">
+        <div class="fit-container fit-nav">
+            <a href="#" class="fit-logo">
+                <i class="ph ph-lightning"></i>
+                <!-- ¿Por qué?: Atributo data-demo="nombre" con respaldo genérico profesional. -->
+                <!-- ¿Para qué?: Personalizar el nombre del estudio/gimnasio con .textContent desde sessionStorage. -->
+                <span data-demo="nombre">Pulso Power Studio</span>
+            </a>
+            <nav class="fit-nav-links">
+                <a href="#horarios">Horarios</a>
+                <a href="#planes">Planes</a>
+                <a href="https://wa.me/5219987671050" target="_blank" rel="noopener noreferrer" data-demo-wa class="fit-btn-primary" style="padding: 0.55rem 1rem; font-size: 0.82rem;">
+                    <i class="ph ph-whatsapp-logo"></i> Clase Muestra
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PORTADA ENÉRGICA (HERO RECICLADO DE BRAVE POWER STUDIO) -->
+    <main class="fit-hero">
+        <div class="fit-container">
+            <!-- ¿Por qué?: Separamos el saludo 'Bienvenido a' fuera del span data-demo="nombre". -->
+            <!-- ¿Para qué?: Conservar el saludo boutique intacto cuando demo_loader.js reemplace el nombre del negocio. -->
+            <span class="fit-kicker">Bienvenido a</span>
+            <h1 data-demo="nombre">Pulso Power Studio</h1>
+
+            <!-- ¿Por qué?: Subtítulo con data-demo="eslogan" y respaldo inspirado en tu frase de Brave Power Studio. -->
+            <!-- ¿Para qué?: Mostrar el eslogan que escribió el cliente o lucir impecable si alguien abre la URL directa. -->
+            <p class="fit-hero-sub" data-demo="eslogan">
+                Conecta mente y cuerpo a través del movimiento. Sesiones de alta energía, coaches certificados y comunidad real.
+            </p>
+
+            <!-- BOTONES PRINCIPALES DE CONVERSIÓN -->
+            <div class="fit-cta-group">
+                <!-- ¿Por qué?: Enlace marcado con data-demo-wa. -->
+                <!-- ¿Para qué?: Conectar automáticamente el número de WhatsApp de 10 dígitos del prospecto. -->
+                <a href="https://wa.me/5219987671050" target="_blank" rel="noopener noreferrer" data-demo-wa class="fit-btn-primary">
+                    <i class="ph ph-whatsapp-logo"></i> Reservar Clase Muestra
+                </a>
+                <a href="#horarios" class="fit-btn-outline">
+                    <i class="ph ph-calendar-blank"></i> Ver Horarios
+                </a>
+            </div>
+
+            <!-- BARRA SOCIAL RECICLADA DE index_2.html (WhatsApp, Instagram, Facebook) -->
+            <div class="fit-social-row" aria-label="Redes sociales de ejemplo">
+                <a href="https://wa.me/5219987671050" target="_blank" rel="noopener noreferrer" data-demo-wa class="fit-social-pill">
+                    <i class="ph ph-whatsapp-logo"></i> WhatsApp
+                </a>
+                <a href="#planes" class="fit-social-pill">
+                    <i class="ph ph-instagram-logo"></i> Instagram
+                </a>
+                <a href="#planes" class="fit-social-pill">
+                    <i class="ph ph-facebook-logo"></i> Facebook
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- BLOQUE 1: TABLA VISUAL DE HORARIOS DE CLASES / PARTIDOS -->
+    <section id="horarios" class="fit-section fit-section-alt">
+        <div class="fit-container">
+            <div class="fit-section-head">
+                <h2>Horarios de <span>Clases y Sesiones</span></h2>
+                <p>En tu sitio final personalizamos tus disciplinas, horarios exactos, coaches o rol de partidos semanales.</p>
+            </div>
+
+            <div class="fit-table-wrap">
+                <table class="fit-schedule">
+                    <thead>
+                        <tr>
+                            <th>Horario</th>
+                            <th>Lunes / Mié / Vie</th>
+                            <th>Martes / Jueves</th>
+                            <th>Sábado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fit-hour">07:00 AM</td>
+                            <td>
+                                <span class="fit-class-tag">Indoor Cycling Power</span>
+                                <span class="fit-class-meta">45 min • Nivel abierto</span>
+                            </td>
+                            <td>
+                                <span class="fit-class-tag">Entrenamiento Funcional</span>
+                                <span class="fit-class-meta">50 min • Fuerza y core</span>
+                            </td>
+                            <td>
+                                <span class="fit-class-tag">Ride Especial Fin de Semana</span>
+                                <span class="fit-class-meta">60 min • Cupo limitado</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fit-hour">09:00 AM</td>
+                            <td>
+                                <span class="fit-class-tag">Movilidad & Yoga Flow</span>
+                                <span class="fit-class-meta">50 min • Recuperación activa</span>
+                            </td>
+                            <td>
+                                <span class="fit-class-tag">Indoor Cycling Ritmo</span>
+                                <span class="fit-class-meta">45 min • Cardio intenso</span>
+                            </td>
+                            <td>
+                                <span class="fit-class-tag">Full Body / Liga Abierta</span>
+                                <span class="fit-class-meta">60 min • Todos los niveles</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fit-hour">07:00 PM</td>
+                            <td>
+                                <span class="fit-class-tag">Night Ride / HIIT</span>
+                                <span class="fit-class-meta">45 min • Alta energía</span>
+                            </td>
+                            <td>
+                                <span class="fit-class-tag">Fuerza & Acondicionamiento</span>
+                                <span class="fit-class-meta">50 min • Coach en vivo</span>
+                            </td>
+                            <td>
+                                <span class="fit-class-meta">Descanso activo</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOQUE 2: 3 TARJETAS DE PLANES / INSCRIPCIONES -->
+    <section id="planes" class="fit-section">
+        <div class="fit-container">
+            <div class="fit-section-head">
+                <h2>Planes y <span>Membresías</span></h2>
+                <p>Precios ilustrativos de muestra. Elige cómo quieres entrenar y aparta tu lugar directo por WhatsApp.</p>
+            </div>
+
+            <div class="fit-plans-grid">
+                <!-- PLAN 1 -->
+                <article class="fit-plan-card">
+                    <div>
+                        <h3>Clase Muestra / Visita</h3>
+                        <p class="fit-plan-price">$180 <span>/ sesión</span></p>
+                        <ul class="fit-plan-list">
+                            <li><i class="ph ph-check-circle"></i> Acceso a cualquier clase del horario</li>
+                            <li><i class="ph ph-check-circle"></i> Préstamo de equipo incluido</li>
+                            <li><i class="ph ph-check-circle"></i> Inducción personalizada con coach</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/5219987671050" target="_blank" rel="noopener noreferrer" data-demo-wa class="fit-btn-outline" style="justify-content: center;">
+                        Reservar Clase Muestra
+                    </a>
+                </article>
+
+                <!-- PLAN 2 (DESTACADO) -->
+                <article class="fit-plan-card popular">
+                    <div>
+                        <span class="fit-badge-pop">Más Elegido</span>
+                        <h3>Plan Ilimitado Mensual</h3>
+                        <p class="fit-plan-price">$1,450 <span>/ mes</span></p>
+                        <ul class="fit-plan-list">
+                            <li><i class="ph ph-check-circle"></i> Clases ilimitadas lunes a sábado</li>
+                            <li><i class="ph ph-check-circle"></i> Reserva prioritaria de lugar o bici</li>
+                            <li><i class="ph ph-check-circle"></i> 1 pase de invitado gratis al mes</li>
+                            <li><i class="ph ph-check-circle"></i> Seguimiento mensual de objetivos</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/5219987671050" target="_blank" rel="noopener noreferrer" data-demo-wa class="fit-btn-primary" style="justify-content: center;">
+                        Inscribirme Ahora
+                    </a>
+                </article>
+
+                <!-- PLAN 3 -->
+                <article class="fit-plan-card">
+                    <div>
+                        <h3>Paquete 10 Clases</h3>
+                        <p class="fit-plan-price">$1,250 <span>/ vigencia 60 días</span></p>
+                        <ul class="fit-plan-list">
+                            <li><i class="ph ph-check-circle"></i> Flexibilidad total para tu agenda</li>
+                            <li><i class="ph ph-check-circle"></i> Válido en todas las disciplinas</li>
+                            <li><i class="ph ph-check-circle"></i> Confirmación rápida por WhatsApp</li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/5219987671050" target="_blank" rel="noopener noreferrer" data-demo-wa class="fit-btn-outline" style="justify-content: center;">
+                        Apartar Paquete
+                    </a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER DE LA DEMO -->
+    <footer class="fit-footer">
+        <div class="fit-container">
+            <p style="margin: 0 0 0.35rem;">
+                WhatsApp de reservas: <strong data-demo="telefono">998 123 4567</strong>
+            </p>
+            <p style="margin: 0;">
+                © 2026 <strong data-demo="nombre">Pulso Power Studio</strong>. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ¿Por qué?: Conectamos demo_loader.js al final del documento. -->
+    <!-- ¿Para qué?: Inyectar textos desde sessionStorage, activar el modal de cotización y registrar clics en Neon + GA4. -->
+    <script src="{{ url_for('static', filename='js/demo_loader.js') }}"></script>
+</body>
+</html>
