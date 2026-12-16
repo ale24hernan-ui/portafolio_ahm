@@ -110,6 +110,30 @@
                 </div>
             </label>
         </div>
+        <!-- ================================================================== -->
+        <!-- BLOQUE DALE CARNEGIE: ESCUCHA ACTIVA DE PROBLEMÁTICAS (OPCIONAL)   -->
+        <!-- ¿Por qué?: Permite que el cliente hable de sus dolores reales.     -->
+        <!-- ¿Para qué?: Calificar oportunidades de Sistema a la Medida ($24k+) -->
+        <!--             y llegar a WhatsApp con contexto real desde el minuto 1. -->
+        <!-- ================================================================== -->
+        <div class="cw-carnegie-box">
+            <!-- ¿Por qué?: Etiqueta empática y directa en segunda persona ("tu negocio"). -->
+            <!-- ¿Para qué?: Invitar al dueño a expresarse sin sentirse presionado (por eso indica "Opcional"). -->
+            <label for="cw-problematicas" class="cw-carnegie-label">
+                Cuéntame con confianza (opcional): ¿Cuáles serían las 3 primeras problemáticas que tiene tu negocio hoy y te gustaría solucionar?
+            </label>
+
+            <!-- ¿Por qué?: Usamos <textarea> con 3 filas y límite de 500 caracteres. -->
+            <!-- ¿Para qué?: Dar espacio suficiente para escribir libremente sin saturar el mensaje de WhatsApp ni la base de datos. -->
+            <textarea
+                id="cw-problematicas"
+                name="problematicas"
+                class="cw-carnegie-textarea"
+                rows="3"
+                maxlength="500"
+                placeholder="Escribe libremente... Ej. 1) Pierdo tiempo agendando citas por mensaje, 2) Mis clientes no encuentran mis precios, 3) Llevo mis cobros en libreta..."
+            ></textarea>
+        </div>
 
         <!-- ¿Por qué?: Botón final que dispara el tracking en PostgreSQL + GA4 y abre WhatsApp con mensaje prellenado. -->
         <!-- ¿Para qué?: Convertir el interés del cliente en una conversación calificada directo a tu celular. -->
@@ -291,5 +315,45 @@
     @media (max-width: 640px) {
         .cw-demo-badge { display: none; }
         .cw-cta-cotizar { flex: 1; text-align: center; }
+    }
+    /* ¿Por qué?: Contenedor con margen inferior para separar la pregunta del botón de WhatsApp. */
+    /* ¿Para qué?: Mantener respiro visual y orden limpio dentro del modal en celulares. */
+    .cw-carnegie-box {
+        margin-bottom: 1.15rem;
+    }
+
+    /* ¿Por qué?: Tipografía clara en tono amarillo suave para destacar la invitación a escuchar. */
+    /* ¿Para qué?: Diferenciar esta pregunta consultiva de las opciones técnicas de los paquetes. */
+    .cw-carnegie-label {
+        display: block;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: #F5C518;
+        margin-bottom: 0.45rem;
+        line-height: 1.35;
+    }
+
+    /* ¿Por qué?: Campo oscuro translúcido con borde sutil y redimensionamiento vertical únicamente. */
+    /* ¿Para qué?: Mantener la estética Dark Mode de SoyMonroy y evitar que el usuario rompa el ancho del modal. */
+    .cw-carnegie-textarea {
+        width: 100%;
+        box-sizing: border-box;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1.5px solid rgba(255, 255, 255, 0.16);
+        border-radius: 10px;
+        padding: 0.75rem;
+        color: #f3f4f6;
+        font-family: inherit;
+        font-size: 0.85rem;
+        line-height: 1.4;
+        resize: vertical;
+        outline: none;
+        transition: border-color 0.2s ease;
+    }
+
+    /* ¿Por qué?: Iluminamos el borde en Amarillo Racing al hacer clic para escribir. */
+    /* ¿Para qué?: Dar retroalimentación visual inmediata de que el sistema está listo para escucharlo. */
+    .cw-carnegie-textarea:focus {
+        border-color: #F5C518;
     }
 </style>
