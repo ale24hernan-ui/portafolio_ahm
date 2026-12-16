@@ -84,25 +84,37 @@ def registrar_lead(nombre_negocio, giro, diseno_variante, eslogan, telefono_raw,
     return lead_id
 
 
-def registrar_cotizacion(lead_id, paquete_elegido, diseno_variante_cotizacion):
+# ¿Por qué?: Agregamos problematicas_negocio=None como parámetro opcional al final de la firma.
+# ¿Para qué?: Recibir el texto del cliente sin romper la función si alguna llamada anterior no envía ese campo.
+def registrar_cotizacion(lead_id, paquete_elegido, diseno_variante_cotizacion, problematicas_negocio=None):
     """
     ¿Por qué?: Actualiza la fila existente del prospecto cuando hace clic en 'Cotizar por WhatsApp'.
-    ¿Para qué?: Medir tasa de conversión real, paquete elegido y qué variante visual (v1 vs v2) cerró el clic.
+    ¿Para qué?: Medir tasa de conversión real, paquete elegido, variante visual (v1 vs v2) y dolores del negocio.
     """
+    # ¿Por qué?: Limpiamos espacios sobrantes, recortamos a 500 caracteres y convertimos cadenas vacías en None.
+    # ¿Para qué?: Evitar textos basura y guardar NULL limpio en PostgreSQL cuando el cliente deje el campo vacío.
+    problematicas_limpias = (problematicas_negocio or "").strip()[:500] or None
+
+    # ¿Por qué?: Agregamos la columna problematicas_negocio = %s dentro de la sentencia UPDATE.
+    # ¿Para qué?: Persistir en la base de datos exactamente lo que el dueño escribió en el modal.
     sql = """
         UPDATE leads_demo_web
         SET
             hizo_clic_cotizar = TRUE,
             paquete_elegido = %s,
             diseno_variante_cotizacion = %s,
+            problematicas_negocio = %s,
             fecha_clic_cotizar = CURRENT_TIMESTAMP
         WHERE id = %s;
     """
 
+    # ¿Por qué?: Usamos bloque 'with' doble para conexión y cursor pasando los valores en tupla separada.
+    # ¿Para qué?: Garantizar commit automático, cierre seguro de recursos y protección total contra SQL Injection.
     with obtener_conexion() as conn:
         with conn.cursor() as cur:
             cur.execute(sql, (
-                paquete_elegido.strip()[:40],
-                (diseno_variante_cotizacion or "v1").strip()[:30],
-                int(lead_id)
+                paquete_elegido.strip()[:40],                     # ¿Por qué?: Recorte al límite VARCHAR(40). ¿Para qué?: Guardar el código del paquete sin errores.
+                (diseno_variante_cotizacion or "v1").strip()[:30],# ¿Por qué?: Valor por defecto 'v1'. ¿Para qué?: Asegurar que el A/B testing nunca quede vacío.
+                problematicas_limpias,                            # ¿Por qué?: Pasamos el texto limpio o None. ¿Para qué?: Llenar la nueva columna problematicas_negocio.
+                int(lead_id)                                      # ¿Por qué?: Conversión explícita a entero. ¿Para qué?: Coincidir con el tipo SERIAL PRIMARY KEY del WHERE.
             ))

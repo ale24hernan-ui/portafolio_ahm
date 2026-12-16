@@ -143,12 +143,23 @@ def api_registrar_lead():
 
 # ¿Por qué?: Endpoint API para registrar la intención real de compra al dar clic en 'Cotizar por WhatsApp'.
 # ¿Para qué?: Dejar listo el backend de tracking para la Etapa 2 y alimentar tus consultas de pipeline MXN en DBeaver.
+# ¿Por qué?: Endpoint API para registrar la intención real de compra al dar clic en 'Cotizar por WhatsApp'.
+# ¿Para qué?: Guardar el paquete, la variante visual y las 3 problemáticas del negocio en PostgreSQL.
 @app.route('/api/creatupaginaweb/cotizar', methods=['POST'])
 def api_registrar_cotizacion():
+    # ¿Por qué?: Leemos el JSON enviado por demo_loader.js con respaldo {} si viene vacío.
+    # ¿Para qué?: Evitar errores 400 inesperados si la petición llega sin cuerpo válido.
     datos = request.get_json(silent=True) or {}
+
+    # ¿Por qué?: Extraemos cada campo del diccionario JSON y limpiamos espacios sobrantes.
+    # ¿Para qué?: Asegurar que los datos entren ordenados y sin basura antes de validarlos.
     lead_id = datos.get("lead_id")
     paquete = str(datos.get("paquete_elegido", "")).strip()
     variante_final = str(datos.get("diseno_variante_cotizacion", "v1")).strip()
+
+    # ¿Por qué?: Extraemos el nuevo campo 'problematicas' y lo recortamos a 500 caracteres máximo.
+    # ¿Para qué?: Recibir el texto libre del bloque Dale Carnegie protegiendo la base de datos de textos gigantes.
+    problematicas = str(datos.get("problematicas", "")).strip()[:500]
 
     # ¿Por qué?: Lista blanca exacta de los 3 códigos oficiales de paquete.
     # ¿Para qué?: Proteger la integridad de la Consulta SQL #4 (Valor potencial en MXN).
@@ -156,13 +167,21 @@ def api_registrar_cotizacion():
     if not lead_id or paquete not in paquetes_validos:
         return jsonify({"ok": False, "error": "Datos de cotización incompletos."}), 400
 
+    # ¿Por qué?: Llamamos a registrar_cotizacion pasando ahora los 4 argumentos (incluyendo problematicas).
+    # ¿Para qué?: Ejecutar el UPDATE en PostgreSQL para que las problemáticas aparezcan en DBeaver.
     try:
-        registrar_cotizacion(lead_id, paquete, variante_final)
+        registrar_cotizacion(
+            lead_id=lead_id,
+            paquete_elegido=paquete,
+            diseno_variante_cotizacion=variante_final,
+            problematicas_negocio=problematicas
+        )
         return jsonify({"ok": True}), 200
     except Exception as error:
+        # ¿Por qué?: Registramos el error real en consola/Render pero respondemos limpio al navegador.
+        # ¿Para qué?: Facilitar tu depuración sin exponer detalles técnicos de PostgreSQL al cliente.
         app.logger.error(f"Error al actualizar cotización: {error}")
         return jsonify({"ok": False}), 500
-
 
 # ¿Por qué?: Doble decorador apuntando a una sola función controladora.
 # ¿Para qué?: Atender tanto atajos cortos (/creatupaginaweb/salud) como variantes exactas (/creatupaginaweb/salud/v2).

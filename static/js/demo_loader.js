@@ -106,6 +106,13 @@ document.addEventListener("DOMContentLoaded", () => {
             const paqueteCodigo = radioSel ? radioSel.value : "esencial_6500";
             const paqueteLabel = radioSel ? radioSel.dataset.label : "1. Página Esencial ($6,500 MXN)";
 
+            // ¿Por qué?: Leemos el textarea de problemáticas y limpiamos espacios sobrantes.
+            // ¿Para qué?: Capturar el texto libre del bloque Dale Carnegie (limitado a 500 caracteres).
+            const inputProblematicas = document.getElementById("cw-problematicas");
+            const problematicasTexto = inputProblematicas
+                ? inputProblematicas.value.trim().slice(0, 500)
+                : "";
+
             const nichoNombre = barra.dataset.nichoNombre || "Página Web";
             const varianteSlug = barra.dataset.varianteSlug || "v1";
             const varianteNombre = barra.dataset.varianteNombre || "Diseño v1";
@@ -119,9 +126,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
             }
 
-            // 2. Registramos la intención de compra en PostgreSQL (Neon) si existe lead_id
-            // ¿Por qué?: Usamos keepalive: true en fetch().
-            // ¿Para qué?: Asegurar que el UPDATE a PostgreSQL se complete aunque el navegador cambie rápido a la app de WhatsApp.
+            // 2. Registramos la intención de compra + problemáticas en PostgreSQL (Neon)
+            // ¿Por qué?: Agregamos la clave 'problematicas' al JSON enviado a /api/creatupaginaweb/cotizar.
+            // ¿Para qué?: Que app.py y db_leads.py guarden el texto en la columna problematicas_negocio.
             if (leadId) {
                 try {
                     fetch("/api/creatupaginaweb/cotizar", {
@@ -131,7 +138,8 @@ document.addEventListener("DOMContentLoaded", () => {
                         body: JSON.stringify({
                             lead_id: leadId,
                             paquete_elegido: paqueteCodigo,
-                            diseno_variante_cotizacion: varianteSlug
+                            diseno_variante_cotizacion: varianteSlug,
+                            problematicas: problematicasTexto
                         })
                     });
                 } catch (err) {
@@ -140,16 +148,23 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             // 3. Armamos el mensaje oficial prellenado del Plan de Batalla
-            const mensaje = [
+            const lineasMensaje = [
                 "Hola Alejandro, acabo de crear la muestra de mi página web en soymonroy.com/creatupaginaweb y me interesa cotizar:",
                 `• Negocio: ${nombreNegocio || "Mi negocio"}`,
                 `• Nicho y diseño probado: ${nichoNombre} — ${varianteNombre} (${varianteSlug})`,
                 `• Eslogan: ${eslogan || "Por definir"}`,
-                `• Paquete elegido: ${paqueteLabel}`,
-                "¿Cuáles son los siguientes pasos para arrancar?"
-            ].join("\n");
+                `• Paquete elegido: ${paqueteLabel}`
+            ];
 
-            const urlWhatsApp = `https://wa.me/${waAlejandro}?text=${encodeURIComponent(mensaje)}`;
+            // ¿Por qué?: Insertamos la línea de problemáticas solo si el cliente escribió algo.
+            // ¿Para qué?: Evitar que aparezca una línea vacía en WhatsApp cuando decidan dejar el campo opcional en blanco.
+            if (problematicasTexto) {
+                lineasMensaje.push(`• Problemáticas a solucionar: ${problematicasTexto}`);
+            }
+
+            lineasMensaje.push("¿Cuáles son los siguientes pasos para arrancar?");
+
+            const urlWhatsApp = `https://wa.me/${waAlejandro}?text=${encodeURIComponent(lineasMensaje.join("\n"))}`;
             window.open(urlWhatsApp, "_blank", "noopener,noreferrer");
             cerrarModal();
         });
