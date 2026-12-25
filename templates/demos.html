@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<!-- Declaramos el tipo de documento HTML5 para garantizar renderizado moderno en todos los navegadores -->
+<html lang="es">
+<head>
+  <!-- Codificación UTF-8 para soportar acentos, eñes y símbolos matemáticos (ᵀ, ⁻¹, ², ≥) sin errores -->
+  <meta charset="UTF-8" />
+  <!-- Viewport responsivo para que la demo se vea impecable desde el navegador móvil de LinkedIn -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Título de la pestaña del navegador alineado con tu marca personal -->
+  <title>ML & Data Science Labs | Alejandro Monroy (soymonroy.com)</title>
+  <!-- Metadescripción útil para SEO y vista previa al compartir el enlace en LinkedIn -->
+  <meta name="description" content="Hub interactivo de demos de Ciencia de Datos y Machine Learning por Alejandro Monroy. Prueba en vivo ofuscación matricial y escalado k-NN." />
+
+  <style>
+    /* =========================================================================
+       1. VARIABLES DE DISEÑO (IDENTIDAD VISUAL SOYMONROY.COM)
+       ¿Por qué usar :root? Centraliza colores y bordes para mantener consistencia
+       entre el modo oscuro, el efecto glassmorphism y el amarillo carreras.
+       ========================================================================= */
+    :root {
+      --bg-base: #060913;                 /* Fondo nocturno profundo */
+      --bg-grid: rgba(255, 255, 255, 0.03); /* Cuadrícula técnica sutil */
+      --glass-bg: rgba(15, 23, 42, 0.72); /* Fondo translúcido para tarjetas */
+      --glass-border: rgba(148, 163, 184, 0.16); /* Borde fino estilo cristal */
+      --accent-yellow: #FACC15;           /* Amarillo carreras (color insignia) */
+      --accent-yellow-hover: #EAB308;     /* Amarillo más intenso al pasar el cursor */
+      --accent-cyan: #22D3EE;             /* Cian técnico para métricas y fórmulas */
+      --accent-green: #10B981;            /* Verde éxito para validaciones matemáticas */
+      --accent-red: #F43F5E;              /* Rojo alerta para caída sin escalado */
+      --text-main: #F8FAFC;               /* Blanco limpio para títulos y datos */
+      --text-muted: #94A3B8;              /* Gris azulado para subtítulos y notas */
+      --code-bg: #0B1120;                 /* Fondo oscuro para bloques de código */
+      --radius-lg: 16px;                  /* Radio de tarjetas principales */
+      --radius-md: 10px;                  /* Radio de botones e inputs */
+    }
+
+    /* Reset universal: asegura que padding y borde no rompan el ancho de las cajas */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Estilo global del cuerpo con cuadrícula matemática de fondo */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-base);
+      /* Combinamos un degradado radial superior con líneas de cuadrícula de 32px */
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.09), transparent 45%),
+        linear-gradient(var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Contenedor central con ancho máximo cómodo para lectura en escritorio y móvil */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    /* =========================================================================
+       2. BARRA SUPERIOR DE MARCA Y ENLACES EXTERNOS
+       ========================================================================= */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 20px;
+      margin-bottom: 28px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px); /* Efecto cristal esmerilado */
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      font-size: 1.05rem;
+    }
+
+    /* Punto luminoso amarillo junto a la marca */
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent-yellow);
+      box-shadow: 0 0 12px var(--accent-yellow);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Botones reutilizables (primario amarillo y secundario cristal) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98); /* Micro-interacción táctil al presionar */
+    }
+
+    .btn-primary {
+      background: var(--accent-yellow);
+      color: #090D16;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-yellow-hover);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      border-color: var(--glass-border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent-yellow);
+      color: var(--accent-yellow);
+    }
+
+    /* =========================================================================
+       3. CABECERA DEL HUB Y SISTEMA DE PESTAÑAS (ESCALABLE POR SPRINT)
+       ========================================================================= */
+    .hero {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--accent-yellow);
+      background: rgba(250, 204, 21, 0.1);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.6rem);
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 span {
+      color: var(--accent-yellow);
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Barra de pestañas horizontales con soporte para scroll táctil en móvil */
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+      padding: 8px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Estado visual de la pestaña activa */
+    .tab-btn.active {
+      background: rgba(250, 204, 21, 0.14);
+      border-color: rgba(250, 204, 21, 0.55);
+      color: var(--accent-yellow);
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.12);
+    }
+
+    .badge {
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .badge-live {
+      background: rgba(16, 185, 129, 0.18);
+      color: var(--accent-green);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .badge-soon {
+      background: rgba(148, 163, 184, 0.15);
+      color: var(--text-muted);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    /* Los paneles inactivos se ocultan; solo el panel con .active se muestra */
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================================
+       4. TARJETAS GLASSMORPHISM, MÉTRICAS Y FORMULARIOS
+       ========================================================================= */
+    .card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .card-highlight {
+      border-color: rgba(250, 204, 21, 0.42);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .card-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Cuadrícula de KPIs principales */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--accent-yellow);
+    }
+
+    .kpi-value.green { color: var(--accent-green); }
+    .kpi-value.cyan  { color: var(--accent-cyan); }
+
+    .kpi-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Controles editables para el cliente #0 */
+    .input-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--code-bg);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--accent-yellow);
+    }
+
+    /* Tablas responsivas para comparar Original -> Ofuscado -> Recuperado */
+    .tables-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .table-box {
+      background: rgba(11, 17, 32, 0.85);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 14px;
+      overflow-x: auto; /* Evita desbordamiento horizontal en pantallas pequeñas */
+    }
+
+    .table-box h4 {
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    }
+
+    th, td {
+      padding: 8px 10px;
+      text-align: right;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      white-space: nowrap;
+    }
+
+    th:first-child, td:first-child {
+      text-align: left;
+      color: var(--text-muted);
+    }
+
+    th {
+      color: var(--accent-cyan);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    tr.row-edited td {
+      background: rgba(250, 204, 21, 0.08);
+    }
+
+    /* Caja de verificación en vivo de predicción lineal */
+    .proof-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.09);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .proof-item strong {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--accent-green);
+      text-transform: uppercase;
+    }
+
+    .proof-item span {
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    /* =========================================================================
+       5. SIMULADOR INTERACTIVO DE k-NN (BARRAS ANIMADAS Y SLIDER)
+       ========================================================================= */
+    .slider-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      background: rgba(11, 17, 32, 0.85);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    .slider-wrap input[type="range"] {
+      flex: 1;
+      min-width: 180px;
+      accent-color: var(--accent-yellow);
+      cursor: pointer;
+    }
+
+    .k-badge {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--accent-yellow);
+      min-width: 72px;
+      text-align: center;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+    }
+
+    .bar-row {
+      margin-bottom: 16px;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .bar-track {
+      position: relative;
+      height: 22px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bar-scaled { background: linear-gradient(90deg, #10B981, #34D399); }
+    .bar-orig   { background: linear-gradient(90deg, #F59E0B, #FACC15); }
+    .bar-danger { background: linear-gradient(90deg, #E11D48, #FB7185); }
+    .bar-dummy  { background: linear-gradient(90deg, #64748B, #94A3B8); }
+
+    .insight-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .insight-box.alert {
+      border-color: rgba(244, 63, 94, 0.5);
+      background: rgba(244, 63, 94, 0.1);
+      color: #FFE4E6;
+    }
+
+    /* =========================================================================
+       6. BLOQUE DE CÓDIGO PYTHON Y PRUEBA ANALÍTICA
+       ========================================================================= */
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 16px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      font-size: 0.84rem;
+      color: #E2E8F0;
+      line-height: 1.55;
+    }
+
+    .math-steps {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .math-steps li {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(11, 17, 32, 0.85);
+      border-left: 3px solid var(--accent-yellow);
+      font-size: 0.9rem;
+    }
+
+    .math-eq {
+      display: block;
+      margin-top: 6px;
+      font-family: 'JetBrains Mono', Consolas, monospace;
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    /* Pie de página minimalista */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--glass-border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--accent-yellow);
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- =======================================================================
+         BARRA DE NAVEGACIÓN SUPERIOR (MARCA + ENLACES DIRECTOS)
+         ======================================================================= -->
+    <header class="topbar">
+      <!-- Enlace principal hacia tu sitio web personal -->
+      <a class="brand" href="https://soymonroy.com" target="_blank" rel="noopener">
+        <span class="brand-dot"></span>
+        soymonroy.com · ML &amp; Data Labs
+      </a>
+      <div class="topbar-actions">
+        <!-- Botón que se actualiza dinámicamente con tu constante GITHUB_REPO_URL -->
+        <a id="githubTopLink" class="btn btn-ghost" href="https://github.com/" target="_blank" rel="noopener">
+          💻 Ver Código en GitHub
+        </a>
+        <a class="btn btn-primary" href="https://soymonroy.com" target="_blank" rel="noopener">
+          🌐 Portafolio Completo
+        </a>
+      </div>
+    </header>
+
+    <!-- =======================================================================
+         TITULAR DEL HUB DE DEMOS
+         ======================================================================= -->
+    <section class="hero">
+      <div class="pill">Laboratorio Interactivo · Ciencia de Datos &amp; Álgebra Lineal</div>
+      <h1>Prueba los modelos <span>en vivo</span> desde tu navegador</h1>
+      <p>
+        En lugar de capturas estáticas, este hub reúne demostraciones interactivas de mis proyectos de Machine Learning.
+        Cambia entre pestañas para explorar cada sprint y auditar la matemática detrás de los resultados.
+      </p>
+    </section>
+
+    <!-- =======================================================================
+         NAVEGACIÓN POR PESTAÑAS (ARQUITECTURA ESCALABLE PARA FUTUROS SPRINTS)
+         ¿Por qué usar data-tab? Permite agregar Sprint 15, 16, etc. duplicando
+         solo un botón aquí y su <section id="tab-..."> abajo, sin tocar el JS.
+         ======================================================================= -->
+    <nav class="tabs-nav" aria-label="Selector de demostraciones por Sprint">
+      <button class="tab-btn active" data-tab="sprint14">
+        🧮 Sprint 14 · Álgebra Lineal &amp; Privacidad ML
+        <span class="badge badge-live">Activo</span>
+      </button>
+
+      <button class="tab-btn" data-tab="codigo">
+        📐 Código Python &amp; Prueba Analítica
+      </button>
+
+      <!-- Pestaña preparada para tu publicación del martes 5 de enero -->
+      <button class="tab-btn" data-tab="sprint15">
+        🚀 Sprint 15 · Próximo Lab (5 Ene)
+        <span class="badge badge-soon">Pronto</span>
+      </button>
+    </nav>
+
+    <!-- =======================================================================
+         PESTAÑA 1: SPRINT 14 — DEMO INTERACTIVA COMPLETA
+         ======================================================================= -->
+    <section id="tab-sprint14" class="tab-panel active">
+
+      <!-- Resumen ejecutivo de KPIs reales obtenidos en tu notebook -->
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">Registros Analizados</div>
+          <div class="kpi-value">5,000</div>
+          <div class="kpi-note">Perfiles asegurados (0 nulos)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Mejora F1 en k-NN</div>
+          <div class="kpi-value green">0.00 → 0.9583</div>
+          <div class="kpi-note">Impacto real de MaxAbsScaler</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Regresión Matricial</div>
+          <div class="kpi-value cyan">RMSE 0.34 | R² 0.43</div>
+          <div class="kpi-note">Ecuación Normal desde cero</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Pérdida al Ofuscar</div>
+          <div class="kpi-value green">0.00%</div>
+          <div class="kpi-note">Privacidad con X' = X · P</div>
+        </div>
+      </div>
+
+      <!-- MÓDULO A: SIMULADOR EN VIVO DE OFUSCACIÓN MATRICIAL (TAREA 4) -->
+      <article class="card card-highlight">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">1. Simulador en Vivo: Ofuscación de Datos Personales (X' = X · P)</h2>
+            <p class="card-subtitle">
+              Edita el perfil del <strong>Cliente #0</strong> o genera una nueva matriz cuadrada aleatoria invertible <strong>P</strong>.
+              Observa cómo se enmascaran los datos sensibles mientras la predicción de Regresión Lineal permanece intacta.
+            </p>
+          </div>
+          <button id="btnObfuscate" class="btn btn-primary" type="button">
+            🎲 Generar Nueva Matriz P y Ofuscar
+          </button>
+        </div>
+
+        <!-- Entradas editables para probar con cualquier perfil en vivo -->
+        <div class="input-grid">
+          <div class="field">
+            <label for="inGender">Género (0 o 1)</label>
+            <select id="inGender">
+              <option value="1" selected>1 (Masculino / Cat. 1)</option>
+              <option value="0">0 (Femenino / Cat. 0)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="inAge">Edad (años)</label>
+            <input id="inAge" type="number" min="18" max="90" value="41" />
+          </div>
+          <div class="field">
+            <label for="inIncome">Salario anual ($)</label>
+            <input id="inIncome" type="number" min="1000" max="250000" step="100" value="49600" />
+          </div>
+          <div class="field">
+            <label for="inFamily">Familiares</label>
+            <input id="inFamily" type="number" min="0" max="15" value="1" />
+          </div>
+        </div>
+
+        <!-- Indicadores en tiempo real de la matriz P y la equivalencia predictiva -->
+        <div class="proof-banner">
+          <div class="proof-item">
+            <strong>Determinante det(P) ≠ 0</strong>
+            <span id="outDetP">0.243391</span>
+          </div>
+          <div class="proof-item">
+            <strong>Predicción Original (ŷ = w₀ + Xw)</strong>
+            <span id="outPredOrig">0.51400</span>
+          </div>
+          <div class="proof-item">
+            <strong>Predicción Ofuscada (ŷₚ = w₀ + X'wₚ)</strong>
+            <span id="outPredObf">0.51400</span>
+          </div>
+          <div class="proof-item">
+            <strong>Diferencia Absoluta |ŷ − ŷₚ|</strong>
+            <span id="outPredDiff">0.00e+0</span>
+          </div>
+        </div>
+
+        <!-- Tres tablas sincronizadas: Original, Ofuscada y Recuperada -->
+        <div class="tables-stack">
+          <div class="table-box">
+            <h4>
+              <span>🔓 A) Matriz Original X (Datos sensibles visibles)</span>
+              <span class="badge badge-soon">Cliente #0 editable</span>
+            </h4>
+            <table id="tblOriginal"></table>
+          </div>
+
+          <div class="table-box">
+            <h4>
+              <span>🔐 B) Matriz Ofuscada X' = X · P (Irreconocible ante filtraciones)</span>
+              <span class="badge badge-live">Protegido</span>
+            </h4>
+            <table id="tblObfuscated"></table>
+          </div>
+
+          <div class="table-box">
+            <h4>
+              <span>🔄 C) Matriz Recuperada X' · P⁻¹ (Solo con la llave P⁻¹)</span>
+              <span class="badge badge-soon">Nota micro-residuos IEEE 754 (~10⁻¹²)</span>
+            </h4>
+            <table id="tblRecovered"></table>
+          </div>
+        </div>
+      </article>
+
+      <!-- MÓDULO B: SIMULADOR INTERACTIVO DE k-NN (TAREA 2) -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">2. El Costo Real de No Escalar Variables (Clasificador k-NN)</h2>
+            <p class="card-subtitle">
+              Dataset desbalanceado (88.72% clase 0 vs. 11.28% clase 1). Mueve el deslizador de <strong>k</strong>
+              para comparar el puntaje <strong>F1</strong> real obtenido en el conjunto de prueba (30%).
+            </p>
+          </div>
+        </div>
+
+        <!-- Deslizador interactivo para cambiar el número de vecinos k de 1 a 10 -->
+        <div class="slider-wrap">
+          <label for="kSlider" style="font-weight: 700;">Número de vecinos (k):</label>
+          <input id="kSlider" type="range" min="1" max="10" value="10" />
+          <div class="k-badge">k = <span id="kValueLabel">10</span></div>
+        </div>
+
+        <!-- Barra 1: k-NN Escalado -->
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span>✅ k-NN con MaxAbsScaler (Datos normalizados [0, 1])</span>
+            <span id="f1ScaledText" style="color: var(--accent-green);">F1 = 0.9051</span>
+          </div>
+          <div class="bar-track">
+            <div id="barScaled" class="bar-fill bar-scaled" style="width: 90.51%;"></div>
+          </div>
+        </div>
+
+        <!-- Barra 2: k-NN Sin Escalar -->
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span>⚠️ k-NN Sin Escalar (El salario domina la distancia)</span>
+            <span id="f1OrigText" style="color: var(--accent-red);">F1 = 0.0000</span>
+          </div>
+          <div class="bar-track">
+            <div id="barOrig" class="bar-fill bar-danger" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Barra 3: Modelo Dummy Aleatorio (Referencia) -->
+        <div class="bar-row">
+          <div class="bar-meta">
+            <span>🎲 Modelo Dummy Aleatorio (Mejor línea base: P = 0.50 / 1.00)</span>
+            <span style="color: var(--text-muted);">F1 = 0.2000</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill bar-dummy" style="width: 20%;"></div>
+          </div>
+        </div>
+
+        <!-- Diagnóstico dinámico que cambia según el valor seleccionado de k -->
+        <div id="knnInsight" class="insight-box alert"></div>
+      </article>
+
+    </section>
+
+    <!-- =======================================================================
+         PESTAÑA 2: CÓDIGO PYTHON Y PRUEBA ANALÍTICA
+         ======================================================================= -->
+    <section id="tab-codigo" class="tab-panel">
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Implementación Propia en Python (Ecuación Normal)</h2>
+            <p class="card-subtitle">
+              Clase orientada a objetos construida desde cero con NumPy, logrando RMSE = 0.34 y R² = 0.43.
+            </p>
+          </div>
+          <a id="githubCodeLink" class="btn btn-primary" href="https://github.com/" target="_blank" rel="noopener">
+            📂 Abrir Notebook en GitHub
+          </a>
+        </div>
+
+        <pre><code>class MyLinearRegression:
+    def __init__(self):
+        # Almacena el vector de pesos [w0, w1, ..., wn] tras entrenar
+        self.weights = None
+
+    def fit(self, X, y):
+        # Añadimos columna de unos para absorber el sesgo w0 en la misma multiplicación
+        X2 = np.append(np.ones([len(X), 1]), X, axis=1)
+        # Ecuación Normal: w = (X^T @ X)^(-1) @ X^T @ y
+        self.weights = np.linalg.inv(X2.T @ X2) @ X2.T @ y
+
+    def predict(self, X):
+        # Alineamos dimensiones añadiendo la misma columna de unos a X de prueba
+        X2 = np.append(np.ones([len(X), 1]), X, axis=1)
+        return X2 @ self.weights</code></pre>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Demostración Analítica: ¿Por qué X' = X · P no altera la RECM?</h2>
+            <p class="card-subtitle">
+              Prueba paso a paso aplicando propiedades de matrices transpuestas, inversas e identidad.
+            </p>
+          </div>
+        </div>
+
+        <ul class="math-steps">
+          <li>
+            <strong>1. Definición de pesos con datos ofuscados (X' = XP):</strong>
+            <span class="math-eq">wₚ = [ (XP)ᵀ (XP) ]⁻¹ (XP)ᵀ y</span>
+          </li>
+          <li>
+            <strong>2. Reversibilidad de la transposición (AB)ᵀ = BᵀAᵀ:</strong>
+            <span class="math-eq">wₚ = [ Pᵀ Xᵀ X P ]⁻¹ Pᵀ Xᵀ y</span>
+          </li>
+          <li>
+            <strong>3. Inversa de un producto de matrices cuadradas invertibles (ABC)⁻¹ = C⁻¹B⁻¹A⁻¹:</strong>
+            <span class="math-eq">wₚ = P⁻¹ (Xᵀ X)⁻¹ (Pᵀ)⁻¹ Pᵀ Xᵀ y</span>
+          </li>
+          <li>
+            <strong>4. Cancelación mediante matriz identidad (Pᵀ)⁻¹ Pᵀ = I e IA = A:</strong>
+            <span class="math-eq">wₚ = P⁻¹ (Xᵀ X)⁻¹ Xᵀ y  ⇒  wₚ = P⁻¹ w</span>
+          </li>
+          <li>
+            <strong>5. Predicciones finales invariantes:</strong>
+            <span class="math-eq">ŷₚ = X' wₚ = (XP)(P⁻¹ w) = X (P P⁻¹) w = X I w = X w = ŷ</span>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- =======================================================================
+         PESTAÑA 3: PLANTILLA LISTA PARA SPRINT 15 (PUBLICACIÓN MARTES 5 ENE)
+         Para agregar el Sprint 15, simplemente reemplaza el contenido de esta
+         sección y cambia el badge superior de "Pronto" a "Activo".
+         ======================================================================= -->
+    <section id="tab-sprint15" class="tab-panel">
+      <article class="card" style="text-align: center; padding: 48px 24px;">
+        <div class="pill">Próxima Publicación · Martes 5 de Enero</div>
+        <h2 class="card-title" style="font-size: 1.6rem; margin-bottom: 10px;">
+          Sprint 15 en Desarrollo Activo 🚀
+        </h2>
+        <p style="max-width: 580px; margin: 0 auto 24px; color: var(--text-muted);">
+          Este espacio está reservado para el siguiente laboratorio interactivo de Machine Learning.
+          Cada semana sumo una nueva demostración práctica al ecosistema de <strong>soymonroy.com</strong>.
+        </p>
+        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+          <button class="btn btn-primary" type="button" onclick="activarPestana('sprint14')">
+            ← Volver a Demo Sprint 14
+          </button>
+          <a class="btn btn-ghost" href="https://soymonroy.com" target="_blank" rel="noopener">
+            Conectar en soymonroy.com
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      Desarrollado por <strong>Alejandro Monroy</strong> ·
+      <a href="https://soymonroy.com" target="_blank" rel="noopener">soymonroy.com</a> ·
+      "Conectando el mundo físico con el lógico: resolviendo cuellos de botella reales con código, datos y matemáticas."
+    </footer>
+
+  </div>
+
+  <!-- =========================================================================
+       LÓGICA EN VANILLA JAVASCRIPT (100% EN EL NAVEGADOR, SIN DEPENDENCIAS)
+       ========================================================================= -->
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN RÁPIDA: REEMPLAZA ESTA URL POR TU REPOSITORIO REAL DE GITHUB
+    // =========================================================================
+    const GITHUB_REPO_URL = "https://github.com/"; // Ej: "https://github.com/tu-usuario/data-science-portfolio"
+
+    // Actualizamos automáticamente los enlaces de GitHub en toda la página
+    document.getElementById("githubTopLink").href = GITHUB_REPO_URL;
+    document.getElementById("githubCodeLink").href = GITHUB_REPO_URL;
+
+    // =========================================================================
+    // 1. GESTOR DE PESTAÑAS CON SOPORTE PARA ENLACES DIRECTOS (#sprint14, #codigo)
+    // ¿Por qué usar window.location.hash? Así en LinkedIn puedes compartir
+    // "soymonroy.com/demos#sprint14" y el visitante entra directo a esa pestaña.
+    // =========================================================================
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabPanels  = document.querySelectorAll(".tab-panel");
+
+    function activarPestana(tabId) {
+      // Quitamos la clase 'active' de todos los botones y paneles
+      tabButtons.forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tabId));
+      tabPanels.forEach(panel => panel.classList.toggle("active", panel.id === `tab-${tabId}`));
+      // Actualizamos el hash de la URL sin provocar saltos bruscos de scroll
+      history.replaceState(null, "", `#${tabId}`);
+    }
+
+    // Conectamos el evento click a cada botón de pestaña
+    tabButtons.forEach(btn => {
+      btn.addEventListener("click", () => activarPestana(btn.dataset.tab));
+    });
+
+    // Al cargar la página, revisamos si la URL trae un hash válido (ej. #sprint15)
+    const initialHash = window.location.hash.replace("#", "");
+    if (initialHash && document.getElementById(`tab-${initialHash}`)) {
+      activarPestana(initialHash);
+    }
+
+    // =========================================================================
+    // 2. DATOS REALES Y PESOS APRENDIDOS EN TU NOTEBOOK DEL SPRINT 14
+    // =========================================================================
+
+    // Pesos de MyLinearRegression entrenada sobre insurance_us.csv (orden: gender, age, income, family_members)
+    const W0 = -0.943539012;
+    const W_VEC = [1.64272726e-2, 3.57495491e-2, -2.60743659e-7, -1.16902127e-2];
+
+    // Primeros 5 clientes reales del dataset (el cliente #0 se actualiza desde los inputs)
+    const BASE_CLIENTS = [
+      [1, 41, 49600, 1],
+      [0, 46, 38000, 1],
+      [0, 29, 21000, 0],
+      [0, 21, 41700, 2],
+      [1, 28, 26100, 0]
+    ];
+
+    // Matriz P inicial idéntica a np.random.default_rng(seed=42).random((4, 4)) de tu notebook
+    let currentP = [
+      [0.7739560485559633, 0.4388784397520523, 0.8585979199113825, 0.6973680290593639],
+      [0.09417734788764953, 0.9756223516367559, 0.761139701990353,  0.7860643052769538],
+      [0.12811363267554587, 0.45038593789556713, 0.37079802423258124, 0.9267649888486018],
+      [0.6438651200806645, 0.82276161327083,   0.44341419882733113, 0.2272387217847769]
+    ];
+
+    // =========================================================================
+    // 3. MOTOR DE ÁLGEBRA LINEAL EN JAVASCRIPT PURO (MULTIPLICACIÓN E INVERSA)
+    // =========================================================================
+
+    /**
+     * Multiplica dos matrices A (m x n) y B (n x p), equivalente a A @ B en NumPy.
+     * ¿Para qué? Calcular X' = X @ P y X_recovered = X' @ P_inv directamente en el navegador.
+     */
+    function matMul(A, B) {
+      const m = A.length;
+      const n = A[0].length;
+      const p = B[0].length;
+      const C = Array.from({ length: m }, () => Array(p).fill(0));
+
+      for (let i = 0; i < m; i++) {
+        for (let j = 0; j < p; j++) {
+          let sum = 0;
+          for (let k = 0; k < n; k++) {
+            sum += A[i][k] * B[k][j];
+          }
+          C[i][j] = sum;
+        }
+      }
+      return C;
+    }
+
+    /**
+     * Multiplica una matriz A (m x n) por un vector v (n), equivalente a A @ v.
+     * ¿Para qué? Calcular w_P = P_inv @ w y las predicciones lineales.
+     */
+    function matVecMul(A, v) {
+      return A.map(row => row.reduce((acc, val, idx) => acc + val * v[idx], 0));
+    }
+
+    /**
+     * Calcula simultáneamente el determinante y la matriz inversa P^(-1) usando
+     * eliminación de Gauss-Jordan con pivoteo parcial (equivalente a np.linalg.inv).
+     * Devuelve null si la matriz es singular (no invertible).
+     */
+    function invertAndDet(matrix) {
+      const n = matrix.length;
+      // Construimos la matriz aumentada [P | I] de dimensión n x 2n
+      const aug = matrix.map((row, i) => [
+        ...row,
+        ...Array.from({ length: n }, (_, j) => (i === j ? 1 : 0))
+      ]);
+
+      let det = 1;
+
+      for (let col = 0; col < n; col++) {
+        // Pivoteo parcial: buscamos la fila con mayor valor absoluto en la columna actual
+        // ¿Por qué? Evita divisiones entre números cercanos a cero y mejora estabilidad numérica.
+        let maxRow = col;
+        for (let r = col + 1; r < n; r++) {
+          if (Math.abs(aug[r][col]) > Math.abs(aug[maxRow][col])) {
+            maxRow = r;
+          }
+        }
+
+        // Si el pivote es prácticamente cero, la matriz no es invertible
+        if (Math.abs(aug[maxRow][col]) < 1e-10) return null;
+
+        // Si intercambiamos filas, el determinante cambia de signo
+        if (maxRow !== col) {
+          [aug[col], aug[maxRow]] = [aug[maxRow], aug[col]];
+          det *= -1;
+        }
+
+        const pivot = aug[col][col];
+        det *= pivot;
+
+        // Normalizamos la fila pivote dividiendo entre el elemento diagonal
+        for (let c = 0; c < 2 * n; c++) {
+          aug[col][c] /= pivot;
+        }
+
+        // Hacemos cero el resto de elementos en la columna actual
+        for (let r = 0; r < n; r++) {
+          if (r !== col) {
+            const factor = aug[r][col];
+            for (let c = 0; c < 2 * n; c++) {
+              aug[r][c] -= factor * aug[col][c];
+            }
+          }
+        }
+      }
+
+      // Extraemos la mitad derecha de [I | P^(-1)], que contiene la matriz inversa
+      const inv = aug.map(row => row.slice(n));
+      return { det, inv };
+    }
+
+    /**
+     * Genera una matriz cuadrada 4x4 aleatoria garantizando que |det(P)| > 0.05
+     * para asegurar invertibilidad y estabilidad numérica.
+     */
+    function generateInvertibleP() {
+      while (true) {
+        const candidate = Array.from({ length: 4 }, () =>
+          Array.from({ length: 4 }, () => Math.random())
+        );
+        const result = invertAndDet(candidate);
+        if (result && Math.abs(result.det) > 0.05) {
+          return candidate;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. RENDERIZADO EN TIEMPO REAL DEL SIMULADOR DE OFUSCACIÓN
+    // =========================================================================
+
+    function formatCell(val, mode) {
+      if (mode === "orig") {
+        // Formato limpio para valores originales (ej. 49,600)
+        return Number.isInteger(val) ? val.toLocaleString("en-US") : val.toFixed(1);
+      }
+      if (mode === "obf") {
+        // Dos decimales para mostrar las cifras transformadas e irreconocibles
+        return val.toFixed(2);
+      }
+      // En modo recuperado, exponemos la notación científica si hay residuo flotante cerca de 0
+      if (Math.abs(val) < 1e-6 && Math.abs(val) > 0) {
+        return val.toExponential(2);
+      }
+      return val.toFixed(2);
+    }
+
+    function renderMatrixTable(tableId, matrix, mode) {
+      const cols = ["Cliente", "gender", "age", "income", "family_members"];
+      let html = `<thead><tr>${cols.map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>`;
+
+      matrix.forEach((row, idx) => {
+        // Resaltamos la fila #0 porque es el perfil editable por el usuario
+        const rowClass = idx === 0 ? ' class="row-edited"' : "";
+        html += `<tr${rowClass}><td>#${idx}${idx === 0 ? " (Tú)" : ""}</td>`;
+        row.forEach(val => {
+          html += `<td>${formatCell(val, mode)}</td>`;
+        });
+        html += `</tr>`;
+      });
+
+      html += `</tbody>`;
+      document.getElementById(tableId).innerHTML = html;
+    }
+
+    function actualizarOfuscacion() {
+      // Leemos los valores actuales editados para el Cliente #0
+      const clients = BASE_CLIENTS.map(row => [...row]);
+      clients[0] = [
+        Number(document.getElementById("inGender").value) || 0,
+        Number(document.getElementById("inAge").value) || 0,
+        Number(document.getElementById("inIncome").value) || 0,
+        Number(document.getElementById("inFamily").value) || 0
+      ];
+
+      // Calculamos determinante e inversa de la matriz P actual
+      const { det, inv: P_inv } = invertAndDet(currentP);
+
+      // Aplicamos ofuscación X' = X @ P y recuperación X_rec = X' @ P^(-1)
+      const X_obf = matMul(clients, currentP);
+      const X_rec = matMul(X_obf, P_inv);
+
+      // Calculamos predicción lineal original vs. ofuscada para el Cliente #0
+      // Demostración en vivo: w_P = P^(-1) @ w  =>  ŷ_P = w0 + (X' @ w_P)
+      const wP = matVecMul(P_inv, W_VEC);
+      const predOrig = W0 + clients[0].reduce((acc, x, i) => acc + x * W_VEC[i], 0);
+      const predObf  = W0 + X_obf[0].reduce((acc, x, i) => acc + x * wP[i], 0);
+      const predDiff = Math.abs(predOrig - predObf);
+
+      // Actualizamos los indicadores de la franja verde
+      document.getElementById("outDetP").textContent = det.toFixed(6);
+      document.getElementById("outPredOrig").textContent = predOrig.toFixed(5);
+      document.getElementById("outPredObf").textContent  = predObf.toFixed(5);
+      document.getElementById("outPredDiff").textContent = predDiff.toExponential(2);
+
+      // Renderizamos las 3 tablas comparativas
+      renderMatrixTable("tblOriginal", clients, "orig");
+      renderMatrixTable("tblObfuscated", X_obf, "obf");
+      renderMatrixTable("tblRecovered", X_rec, "rec");
+    }
+
+    // Conectamos el botón para generar una nueva matriz P invertible al vuelo
+    document.getElementById("btnObfuscate").addEventListener("click", () => {
+      currentP = generateInvertibleP();
+      actualizarOfuscacion();
+    });
+
+    // Recalculamos instantáneamente si el usuario edita cualquier campo del Cliente #0
+    ["inGender", "inAge", "inIncome", "inFamily"].forEach(id => {
+      document.getElementById(id).addEventListener("input", actualizarOfuscacion);
+    });
+
+    // =========================================================================
+    // 5. SIMULADOR INTERACTIVO DE k-NN (RESULTADOS EXACTOS DEL SPRINT 14)
+    // =========================================================================
+
+    // Tabla de puntajes F1 reales obtenidos en tu ejecución de Jupyter Notebook
+    const KNN_RESULTS = {
+      1:  { orig: 0.5852, scaled: 0.9583 },
+      2:  { orig: 0.3927, scaled: 0.9312 },
+      3:  { orig: 0.3966, scaled: 0.9521 },
+      4:  { orig: 0.1579, scaled: 0.9010 },
+      5:  { orig: 0.1538, scaled: 0.9113 },
+      6:  { orig: 0.0575, scaled: 0.9003 },
+      7:  { orig: 0.0682, scaled: 0.9091 },
+      8:  { orig: 0.0462, scaled: 0.8939 },
+      9:  { orig: 0.0462, scaled: 0.9063 },
+      10: { orig: 0.0000, scaled: 0.9051 }
+    };
+
+    const DUMMY_F1 = 0.2000; // Mejor resultado del modelo aleatorio (P = 0.50 y P = 1.00)
+
+    function actualizarKNN() {
+      const k = Number(document.getElementById("kSlider").value);
+      const { orig, scaled } = KNN_RESULTS[k];
+      const ganancia = (scaled - orig).toFixed(4);
+
+      // Actualizamos etiquetas y anchos porcentuales de las barras animadas
+      document.getElementById("kValueLabel").textContent = k;
+      document.getElementById("f1ScaledText").textContent = `F1 = ${scaled.toFixed(4)}`;
+      document.getElementById("f1OrigText").textContent   = `F1 = ${orig.toFixed(4)}`;
+
+      document.getElementById("barScaled").style.width = `${(scaled * 100).toFixed(2)}%`;
+
+      const barOrig = document.getElementById("barOrig");
+      barOrig.style.width = `${(orig * 100).toFixed(2)}%`;
+
+      const insightBox = document.getElementById("knnInsight");
+
+      // Si k-NN sin escalar cae por debajo del modelo dummy (0.20), activamos alerta visual roja
+      if (orig < DUMMY_F1) {
+        barOrig.className = "bar-fill bar-danger";
+        document.getElementById("f1OrigText").style.color = "var(--accent-red)";
+        insightBox.className = "insight-box alert";
+        insightBox.innerHTML =
+          `<strong>🚨 Hallazgo clave con k = ${k}:</strong> El modelo k-NN <em>sin escalar</em> (` +
+          `<strong>F1 = ${orig.toFixed(4)}</strong>) rinde <strong>peor que el azar (Dummy F1 = 0.20)</strong> ` +
+          `porque el salario domina las distancias y el desbalance (88.7% clase 0) arrastra el voto mayoritario a cero. ` +
+          `Escalar con <code>MaxAbsScaler</code> recupera <strong>+${ganancia} puntos de F1</strong>.`;
+      } else {
+        barOrig.className = "bar-fill bar-orig";
+        document.getElementById("f1OrigText").style.color = "var(--accent-yellow)";
+        insightBox.className = "insight-box";
+        insightBox.innerHTML =
+          `<strong>📊 Diagnóstico con k = ${k}:</strong> Aunque k-NN sin escalar aún supera al modelo dummy ` +
+          `(<strong>${orig.toFixed(4)}</strong> vs. 0.20), normalizar las variables con <code>MaxAbsScaler</code> ` +
+          `dispara el rendimiento hasta <strong>F1 = ${scaled.toFixed(4)}</strong> (ganancia de <strong>+${ganancia}</strong>).`;
+      }
+    }
+
+    // Conectamos el evento input del deslizador para respuesta fluida al arrastrar
+    document.getElementById("kSlider").addEventListener("input", actualizarKNN);
+
+    // =========================================================================
+    // 6. INICIALIZACIÓN AL CARGAR EL DOCUMENTO
+    // =========================================================================
+    actualizarOfuscacion();
+    actualizarKNN();
+  </script>
+</body>
+</html>
