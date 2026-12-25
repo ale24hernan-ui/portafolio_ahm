@@ -218,3 +218,11 @@ def mostrar_demo_web(nicho, variante="v1"):
 
 if __name__ == '__main__':
     app.run(debug=True)
+
+# Definimos la ruta única /demos dentro de tu dominio (soymonroy.com/demos)
+# ¿Por qué una sola ruta? Centraliza todas tus demos de Machine Learning y facilita el mantenimiento.
+@app.route("/demos")
+def ml_demos_hub():
+    # Renderizamos y devolvemos el archivo HTML del Hub interactivo al navegador del visitante
+    # ¿Para qué? Permitir que el usuario interactúe con Sprint 14, Sprint 15 y futuros sprints desde una sola URL.
+    return render_template("demos_ml_soymonroy.html")
