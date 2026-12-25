@@ -225,4 +225,4 @@ if __name__ == '__main__':
 def ml_demos_hub():
     # Renderizamos y devolvemos el archivo HTML del Hub interactivo al navegador del visitante
     # ¿Para qué? Permitir que el usuario interactúe con Sprint 14, Sprint 15 y futuros sprints desde una sola URL.
-    return render_template("demos_ml_soymonroy.html")
+    return render_template("demos.html")
