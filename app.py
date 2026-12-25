@@ -216,13 +216,29 @@ def mostrar_demo_web(nicho, variante="v1"):
     )
 
 
+# =========================================================
+# CASOS DE ESTUDIO INTERACTIVOS Y LABORATORIOS EN VIVO
+# =========================================================
+
+# ¿Por qué?: Definimos una ruta dedicada exclusivamente a los resultados auditados de APEX.
+# ¿Para qué?: Permitir que desde /tecnologia (o un enlace en LinkedIn) el visitante audite el ROI en vivo sin saturar la página principal.
+@app.route('/apex-resultados')
+def apex_resultados():
+    # ¿Por qué?: Renderizamos la plantilla pública sanitizada desde la carpeta templates/.
+    # ¿Para qué?: Mostrar KPIs reales, gráficas interactivas y simulador protegiendo al 100% la confidencialidad corporativa.
+    return render_template('apex_resultados.html')
+
+
+# ¿Por qué?: Movemos la ruta /demos ARRIBA de 'if __name__ == "__main__":'.
+# ¿Para qué?: Garantizar que Flask registre la URL tanto en tu entorno local (VS Code) como en producción (Gunicorn/Render).
+@app.route('/demos')
+def ml_demos_hub():
+    # ¿Por qué?: Renderizamos el archivo HTML del Hub interactivo de Machine Learning.
+    # ¿Para qué?: Centralizar Sprint 14 y futuros laboratorios en soymonroy.com/demos.
+    return render_template('demos.html')
+
+
+# ¿Por qué?: Este bloque SIEMPRE debe ir al final absoluto del archivo app.py.
+# ¿Para qué?: Arrancar el servidor de desarrollo local solo cuando todas las rutas de arriba ya fueron registradas en memoria.
 if __name__ == '__main__':
     app.run(debug=True)
-
-# Definimos la ruta única /demos dentro de tu dominio (soymonroy.com/demos)
-# ¿Por qué una sola ruta? Centraliza todas tus demos de Machine Learning y facilita el mantenimiento.
-@app.route("/demos")
-def ml_demos_hub():
-    # Renderizamos y devolvemos el archivo HTML del Hub interactivo al navegador del visitante
-    # ¿Para qué? Permitir que el usuario interactúe con Sprint 14, Sprint 15 y futuros sprints desde una sola URL.
-    return render_template("demos.html")

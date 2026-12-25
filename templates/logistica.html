@@ -1,78 +1,262 @@
-<!-- ¿Por qué?: Extendemos la plantilla maestra 'base.html'. -->
-<!-- ¿Para qué?: Conservar la barra de navegación con la pestaña 'Logística' activa y el pie de página global. -->
+<!-- ¿Por qué?: Heredamos la estructura maestra desde 'base.html'. -->
+<!-- ¿Para qué?: Mantener automáticamente el menú fijo superior, el pie de página y el script de chispas sin duplicar código. -->
 {% extends 'base.html' %}
 
-<!-- ¿Por qué?: Definimos el título de la pestaña enfocándolo en estrategia operativa y liderazgo. -->
-<!-- ¿Para qué?: Proyectar autoridad logística universal sin encasillarte en una sola empresa. -->
-{% block title %}Alejandro Monroy | 30% Logística, Estrategia & Panorama Amplio{% endblock %}
+<!-- ¿Por qué?: Personalizamos el bloque 'title' de Jinja2 destacando tecnología con propósito humano. -->
+<!-- ¿Para qué?: Mostrar que tu ingeniería tiene un impacto directo en la vida de las personas. -->
+{% block title %}Alejandro Monroy | 40% Tecnología con Propósito, Software & Datos{% endblock %}
 
 {% block content %}
+<!-- ¿Por qué?: Declaramos estilos locales únicamente para los botones de acción dentro de las tarjetas de proyectos. -->
+<!-- ¿Para qué?: Alinear visualmente las tarjetas (botones siempre al fondo) y agregar interactividad sin alterar styles.css global. -->
+<style>
+    /* ¿Por qué?: Convertimos cada tarjeta de proyecto en contenedor flexbox vertical. */
+    /* ¿Para qué?: Empujar los botones de acción siempre al borde inferior y mantener todas las tarjetas simétricas. */
+    .project-card-flex {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    /* ¿Por qué?: Contenedor flexible para los botones de enlace de cada proyecto. */
+    /* ¿Para qué?: Separar visualmente los tags tecnológicos del botón principal de acción. */
+    .project-actions {
+        margin-top: 1.4rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    /* ¿Por qué?: Estilo base del botón principal en Amarillo Carreras. */
+    /* ¿Para qué?: Guiar la vista del reclutador o cliente hacia la prueba en vivo (conversión directa). */
+    .btn-project-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.65rem 1.15rem;
+        border-radius: 10px;
+        background: var(--accent-yellow);
+        color: #0b0d12;
+        font-weight: 700;
+        font-size: 0.88rem;
+        text-decoration: none;
+        transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    /* ¿Por qué?: Micro-animación de elevación y brillo amarillo al pasar el cursor. */
+    /* ¿Para qué?: Reforzar la sensación táctil e interactiva de tu marca personal. */
+    .btn-project-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(245, 197, 24, 0.28);
+    }
+
+    /* ¿Por qué?: Variante cristal/contorno para enlaces externos de proyectos clientes. */
+    /* ¿Para qué?: Diferenciar visualmente tus plataformas insignia propias de los despliegues de clientes. */
+    .btn-project-outline {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.65rem 1.15rem;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(245, 197, 24, 0.45);
+        color: var(--accent-yellow);
+        font-weight: 700;
+        font-size: 0.88rem;
+        text-decoration: none;
+        transition: transform 0.18s ease, background 0.2s ease;
+    }
+
+    .btn-project-outline:hover {
+        transform: translateY(-2px);
+        background: rgba(245, 197, 24, 0.12);
+    }
+
+    /* ¿Por qué?: Etiqueta sutil de estado en vivo junto al encabezado del proyecto. */
+    /* ¿Para qué?: Comunicar de inmediato que no son conceptos en papel, sino sistemas en producción. */
+    .live-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        padding: 0.2rem 0.65rem;
+        border-radius: 999px;
+        background: rgba(16, 185, 129, 0.14);
+        color: #34D399;
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        margin-bottom: 0.6rem;
+        width: fit-content;
+    }
+</style>
+
 <!-- ========================================= -->
-<!-- ENCABEZADO DE LA SECCIÓN LOGÍSTICA (30%)  -->
+<!-- ENCABEZADO DE LA SECCIÓN TECNOLOGÍA (40%) -->
 <!-- ========================================= -->
 <section class="hero-section" style="min-height: 60vh; padding-top: 130px;">
     <div class="glass-panel" style="max-width: 950px;">
-        <!-- ¿Por qué?: Mantenemos el color cian (#00E5FF) que corresponde al 30% de tu anillo en el inicio. -->
-        <!-- ¿Para qué?: Conservar la coherencia cromática entre el gráfico circular y esta vista. -->
-        <p style="color: #00E5FF; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.5rem;">
-            Pilar 02 • 30% del Perfil Integral
+        <!-- ¿Por qué?: Etiqueta superior con el porcentaje y el color amarillo de acento. -->
+        <!-- ¿Para qué?: Conectar visualmente esta página con el segmento del 40% del anillo de la página principal. -->
+        <p style="color: var(--accent-yellow); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.5rem;">
+            Pilar 01 • 40% del Perfil Integral
         </p>
-        <h1>Logística Operativa & <span>Panorama Amplio</span></h1>
-        <h2>De la Estructura Rígida a la Flexibilidad Inteligente y el Desarrollo de Equipos</h2>
-        <!-- ¿Por qué?: Redactamos el párrafo introductorio en primera persona sobre tu evolución real. -->
-        <!-- ¿Para qué?: Conectar con el lector mostrando cómo la logística forjó tu carácter resolutivo. -->
+        <h1>Ingeniería de Software & <span>Empatía Digital</span></h1>
+        <h2>Reducir la Fricción Tecnológica para Facilitarle la Vida a las Personas</h2>
+        <!-- ¿Por qué?: Incorporamos tu reflexión sobre el privilegio tecnológico directamente en el manifiesto de esta vista. -->
+        <!-- ¿Para qué?: Diferenciarte mostrando que construyes software para derribar barreras humanas. -->
         <p style="margin-bottom: 0;">
-            Mi camino en la logística comenzó por la necesidad de un empleo, pero mi negativa a dar solo el mínimo me llevó a asumir la dirección operativa. En el piso de trabajo aprendí que liderar no es imponer estructuras inflexibles, sino desarrollar el panorama amplio para resolver imprevistos, controlar costos y enseñar a otros a crecer.
+            Para quien creció entre código y pantallas, leer un correo, estructurar un archivo o usar un sistema es tan natural como respirar; pero comprendí que esa facilidad es un privilegio que no todos tuvieron. Aplico todo lo que aprendo en ingeniería de software y ciencia de datos para acortar la distancia entre el punto A y el punto B, haciendo que la tecnología trabaje a favor de las personas y no al revés.
         </p>
     </div>
 </section>
 
 <!-- ========================================= -->
-<!-- BLOQUE 1: EVOLUCIÓN Y FILOSOFÍA OPERATIVA -->
+<!-- BLOQUE 1: SISTEMAS EN PRODUCCIÓN (4 CASOS) -->
 <!-- ========================================= -->
 <section class="skills-section bg-alt">
     <div class="section-container">
-        <h2 class="section-title">Lo que la Operación Real me Enseñó</h2>
+        <h2 class="section-title">Sistemas Creados para Ayudar a Personas Reales</h2>
 
-        <div class="detailed-cards-grid">
+        <!-- ¿Por qué?: Cuadrícula de 2 columnas en escritorio (auto-fit) para que los 4 proyectos luzcan balanceados 2x2. -->
+        <!-- ¿Para qué?: Evitar que una tarjeta quede "huérfana" al pasar de 3 a 4 casos de estudio. -->
+        <div class="detailed-cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));">
 
-            <!-- TARJETA 1: DEL ESFUERZO INICIAL AL PANORAMA AMPLIO -->
-            <!-- ¿Por qué?: Presentamos tu historia de ascenso por mérito y visión global del almacén. -->
-            <!-- ¿Para qué?: Demostrar tu ética de trabajo y capacidad de gestión sin exponer datos confidenciales. -->
-            <article class="skill-category glass-panel-alt">
-                <h3>Del Piso Operativo al Panorama Amplio</h3>
-                <p class="project-date">Crecimiento por Mérito • Gestión y Dirección</p>
-                <p class="project-description">
-                    Fui promovido a la jefatura de almacén gracias a una convicción personal: nunca conformarme con entregar el mínimo. Pasar de ejecutar tareas a dirigir la operación completa transformó mi visión del trabajo.
-                </p>
-                <ul class="project-impact">
-                    <li><strong>Capacidad Resolutiva:</strong> Gestión integral de costos logísticos, tiempos de entrega y coordinación estratégica con paqueterías y transporte.</li>
-                    <li><strong>Saber Delegar y Dirigir:</strong> Transición de querer hacerlo todo personalmente a estructurar flujos donde cada integrante conoce su impacto en la cadena completa.</li>
-                </ul>
-                <div class="tech-stack-tags">
-                    <span class="tag">Panorama Amplio</span>
-                    <span class="tag">Costos Logísticos</span>
-                    <span class="tag">Coordinación de Transporte</span>
+            <!-- PROYECTO 1: PROYECTO GRAN BLANCO (APEX) + REDIRECCIÓN A RESULTADOS AUDITADOS -->
+            <!-- ¿Por qué?: Presentamos Gran Blanco con sus métricas públicas reales y un botón directo al dashboard interactivo. -->
+            <!-- ¿Para qué?: Demostrar ROI auditado (+115.7% neto y 87.2% menos tiempo) sin exponer datos confidenciales de tu empleador. -->
+            <article class="skill-category glass-panel-alt project-card-flex">
+                <div>
+                    <span class="live-pill"><i class="ph ph-chart-line-up"></i> Caso Auditado en Producción</span>
+                    <h3>Proyecto Gran Blanco (Asistente Operativo Híbrido APEX)</h3>
+                    <p class="project-date">Iniciativa Personal de Automatización • Arquitectura ERP/CRM</p>
+                    <p class="project-description">
+                        Proyecto personal nacido al observar la brecha digital en la operación mayorista B2B: diseñé a <strong>APEX</strong> sobre infraestructura propia ($0 CAPEX) para reducir al mínimo los pasos entre el punto A y el punto B mediante WhatsApp y correo, logrando <strong>+115.7% de ROI neto auditado</strong> y <strong>87.2% de reducción real de tiempo</strong>.
+                    </p>
+                    <ul class="project-impact">
+                        <li><strong>Puente Accesible por WhatsApp:</strong> Orquestación autohospedada en Docker y n8n conectada a WhatsApp Business Cloud API oficial con entrada por notas de voz y listas.</li>
+                        <li><strong>Inteligencia Invisible y Auditada:</strong> Clasificador de IA en JSON puro, generación de documentos con Gotenberg y telemetría real en PostgreSQL (+41 horas liberadas al equipo).</li>
+                    </ul>
+                    <div class="tech-stack-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">n8n</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">WhatsApp Cloud API</span>
+                        <span class="tag">Gotenberg</span>
+                    </div>
+                </div>
+                <!-- ¿Por qué?: Usamos url_for('apex_resultados') de Jinja2 en lugar de escribir la URL a mano. -->
+                <!-- ¿Para qué?: Asegurar que el enlace jamás se rompa si en el futuro cambias la ruta en app.py. -->
+                <div class="project-actions">
+                    <a href="{{ url_for('apex_resultados') }}" class="btn-project-primary">
+                        <i class="ph ph-presentation-chart"></i>
+                        <span>Ver Resultados y ROI de APEX</span>
+                    </a>
                 </div>
             </article>
 
-            <!-- TARJETA 2: FLEXIBILIDAD Y CULTURA DE APRENDER A APRENDER -->
-            <!-- ¿Por qué?: Explicamos tu transición de una planeación rígida a una flexibilidad controlada y enseñanza en equipo. -->
-            <!-- ¿Para qué?: Mostrar cómo lideras personas reales y multiplicas el conocimiento en piso. -->
-            <article class="skill-category glass-panel-alt">
-                <h3>Flexibilidad Operativa y "Aprender a Aprender"</h3>
-                <p class="project-date">Cultura de Mejora Continua en Equipo</p>
-                <p class="project-description">
-                    Inicié como líder con una idea de planeación estricta y rígida, pero la realidad operativa me enseñó el valor de la flexibilidad: saber adaptar el plan en tiempo real hasta el punto exacto en que la operación jamás falle.
-                </p>
-                <ul class="project-impact">
-                    <li><strong>Aprendizaje desde la Incidencia:</strong> Transformo cada error operativo en una sesión de análisis constructivo para que el equipo comprenda la raíz del problema.</li>
-                    <li><strong>Cadena de Enseñanza:</strong> Formo a mis colaboradores bajo el espíritu de <em>aprender a aprender</em>, impulsándolos a que ellos mismos enseñen y guíen a sus compañeros.</li>
-                </ul>
-                <div class="tech-stack-tags">
-                    <span class="tag">Adaptabilidad</span>
-                    <span class="tag">Mentoría en Piso</span>
-                    <span class="tag">Delegación Efectiva</span>
+            <!-- PROYECTO 2: SOYMONROY.COM/CREATUPAGINAWEB (MOTOR INTERACTIVO) -->
+            <!-- ¿Por qué?: Integramos tu propio producto SaaS de generación de vistas previas web como caso de arquitectura full-stack. -->
+            <!-- ¿Para qué?: Demostrar diseño orientado a conversión, captura segura de leads en PostgreSQL y arquitectura escalable por catálogo. -->
+            <article class="skill-category glass-panel-alt project-card-flex">
+                <div>
+                    <span class="live-pill"><i class="ph ph-sparkle"></i> Demo Interactiva en Vivo</span>
+                    <h3>SoyMonroy Web — Generador de Sitios en 30 Segundos</h3>
+                    <p class="project-date">2026 | Producto Digital Propio (/creatupaginaweb)</p>
+                    <p class="project-description">
+                        Motor escalable que permite a dueños de negocios visualizar al instante una muestra real y personalizada de su propia página web ingresando únicamente 4 datos, sin fricción técnica y con enfoque Mobile-First.
+                    </p>
+                    <ul class="project-impact">
+                        <li><strong>Arquitectura Basada en Catálogo:</strong> Rutas dinámicas en Flask (`/creatupaginaweb/<nicho>/<variante>`) listas para escalar nichos y pruebas A/B sin duplicar código.</li>
+                        <li><strong>Ingeniería de Datos y Seguridad:</strong> Persistencia en PostgreSQL (Neon) con protección anti-bots (honeypot), blindaje contra SQL Injection, extracción de LADA y analítica GA4 + Clarity.</li>
+                    </ul>
+                    <div class="tech-stack-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Flask</span>
+                        <span class="tag">PostgreSQL (Neon)</span>
+                        <span class="tag">Vanilla JS</span>
+                        <span class="tag">GA4 & Clarity</span>
+                    </div>
+                </div>
+                <!-- ¿Por qué?: Enlace interno dinámico hacia la ruta creatupaginaweb_index definida en app.py. -->
+                <!-- ¿Para qué?: Permitir que cualquier visitante pruebe el generador de inmediato. -->
+                <div class="project-actions">
+                    <a href="{{ url_for('creatupaginaweb_index') }}" class="btn-project-primary">
+                        <i class="ph ph-magic-wand"></i>
+                        <span>Probar Generador en Vivo</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- PROYECTO 3: ART-TOURS TRANSFER (ATT) + ENLACE EN PRODUCCIÓN -->
+            <!-- ¿Por qué?: Vinculamos la tarjeta con la plataforma real desplegada en Render. -->
+            <!-- ¿Para qué?: Ofrecer evidencia tangible de tu trabajo en sistemas logísticos B2B con PostgreSQL. -->
+            <article class="skill-category glass-panel-alt project-card-flex">
+                <div>
+                    <span class="live-pill"><i class="ph ph-globe"></i> En Producción</span>
+                    <h3>Art-Tours Transfer (SaaS Logístico B2B)</h3>
+                    <p class="project-date">2026 | Plataforma de Gestión y Transporte Turístico</p>
+                    <p class="project-description">
+                        Plataforma web y sistema SaaS de reservas y logística de transporte turístico e interurbano en Cancún y la Riviera Maya, creado para simplificar el control de unidades en ruta y automatizar confirmaciones sin papeleo manual.
+                    </p>
+                    <ul class="project-impact">
+                        <li>Arquitectura backend construida con Python y Flask servida mediante Gunicorn en Render.</li>
+                        <li>Generación instantánea de comprobantes y disparo de eventos hacia flujos automatizados.</li>
+                        <li>Base de datos relacional migrada a PostgreSQL (Neon) e interfaz ágil en Vanilla JavaScript.</li>
+                    </ul>
+                    <div class="tech-stack-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Flask</span>
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">Gunicorn</span>
+                        <span class="tag">Render</span>
+                        <span class="tag">Vanilla JS</span>
+                    </div>
+                </div>
+                <!-- ¿Por qué?: target="_blank" y rel="noopener noreferrer" para abrir el sitio externo de forma segura. -->
+                <!-- ¿Para qué?: Que el visitante explore Art-Tours Transfer sin cerrar la pestaña de tu portafolio. -->
+                <div class="project-actions">
+                    <a href="https://art-tours-transfer.onrender.com" target="_blank" rel="noopener noreferrer" class="btn-project-outline">
+                        <i class="ph ph-arrow-square-out"></i>
+                        <span>Visitar Art-Tours Transfer</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- PROYECTO 4: BRAVE POWER STUDIO + ENLACE EN PRODUCCIÓN -->
+            <!-- ¿Por qué?: Destacamos el proyecto real de cliente en Xalapa con su propio acceso directo. -->
+            <!-- ¿Para qué?: Mostrar versatilidad entre software logístico B2B y plataformas de experiencia de usuario/reservas. -->
+            <article class="skill-category glass-panel-alt project-card-flex">
+                <div>
+                    <span class="live-pill"><i class="ph ph-globe"></i> Cliente Privado</span>
+                    <h3>Brave Power Studio & Soluciones Digitales</h3>
+                    <p class="project-date">2026 | Estudio de Indoor Cycling & Wellness (Xalapa)</p>
+                    <p class="project-description">
+                        Desarrollo de plataforma web y experiencia de reservas para estudio de entrenamiento y sound healing en Xalapa, Veracruz, ahorrando horas de gestión manual a su fundadora y mejorando la conversión desde dispositivos móviles.
+                    </p>
+                    <ul class="project-impact">
+                        <li>Flujos de agendamiento intuitivos integrados con avisos y seguimiento por WhatsApp.</li>
+                        <li>Diseño responsivo enfocado en velocidad de carga para reservar en segundos desde el teléfono.</li>
+                    </ul>
+                    <div class="tech-stack-tags">
+                        <span class="tag">HTML5</span>
+                        <span class="tag">CSS3</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Flask</span>
+                        <span class="tag">WhatsApp Workflows</span>
+                    </div>
+                </div>
+                <!-- ¿Por qué?: Reemplaza el href="#" con la URL exacta en vivo de Brave Power Studio antes de subir a GitHub. -->
+                <!-- ¿Para qué?: Llevar al visitante directamente al sitio publicado del cliente en una nueva pestaña. -->
+                <div class="project-actions">
+                    <a href="https://TU-URL-DE-BRAVE-POWER-STUDIO.com" target="_blank" rel="noopener noreferrer" class="btn-project-outline">
+                        <i class="ph ph-arrow-square-out"></i>
+                        <span>Visitar Brave Power Studio</span>
+                    </a>
                 </div>
             </article>
 
@@ -81,59 +265,172 @@
 </section>
 
 <!-- ========================================= -->
-<!-- BLOQUE 2: AUDITORÍAS, SEGURIDAD Y KPIs    -->
+<!-- BLOQUE 2: CIENCIA DE DATOS & ML           -->
 <!-- ========================================= -->
 <section class="skills-section">
     <div class="section-container">
-        <h2 class="section-title">Resultados Medibles, Seguridad & Estrategia</h2>
+        <h2 class="section-title">Ciencia de Datos & Machine Learning</h2>
+
+        <!-- ¿Por qué?: Agregamos una barra de acceso directo hacia tu Hub interactivo /demos. -->
+        <!-- ¿Para qué?: Permitir que reclutadores prueben tus modelos en vivo (ofuscación matricial y k-NN) sin salir de soymonroy.com. -->
+        <div style="text-align: center; margin-bottom: 2.2rem;">
+            <a href="{{ url_for('ml_demos_hub') }}" class="btn-project-primary">
+                <i class="ph ph-flask"></i>
+                <span>Abrir Laboratorio Interactivo de ML (/demos)</span>
+            </a>
+        </div>
 
         <div class="detailed-cards-grid">
 
-            <!-- LOGRO ACTUALIZADO: 99% DE CONFIABILIDAD EN AUDITORÍA Y BONO POR RESULTADOS -->
-            <!-- ¿Por qué?: Eliminamos la palabra exagerada "Excelencia" y la cambiamos por tu métrica real del 99% y la obtención del bono por auditoría aprobada. -->
-            <!-- ¿Para qué?: Hablar con honestidad y precisión numérica; un 99% de confiabilidad y un bono ganado por resultados demuestran control real sin sonar arrogante. -->
+            <!-- SPRINT 12: POZOS PETROLEROS -->
             <article class="skill-category glass-panel-alt">
-                <h3>99% de Confiabilidad en Auditoría</h3>
-                <p class="project-date">Control de Inventario • Resultados Comprobables</p>
+                <h3>Evaluación de Ganancias y Riesgo Petrolero</h3>
+                <p class="project-date">Noviembre 2026 | TripleTen Sprint 12</p>
                 <p class="project-description">
-                    Más allá de palabras o reconocimientos subjetivos, mido mi trabajo con resultados tangibles: he alcanzado un <strong>99% de confiabilidad en el inventario</strong>, aprobando las auditorías operativas y obteniendo los bonos por desempeño ligados a mantener el almacén cuadrado y en orden.
+                    Modelado predictivo para seleccionar la región óptima de perforación de 200 nuevos pozos petroleros maximizando el rendimiento financiero y acotando la probabilidad de pérdidas.
                 </p>
                 <ul class="project-impact">
-                    <li>Conciliación constante entre las existencias físicas en piso y los registros del sistema para evitar desviaciones.</li>
-                    <li>Orden estructural y conteos preventivos que aseguran pasar cada revisión con certeza numérica.</li>
+                    <li>Entrenamiento de modelos de Regresión Lineal para estimar reservas de crudo por región.</li>
+                    <li>Aplicación de técnica de Bootstrapping (1,000 muestras) e intervalos de confianza del 95%.</li>
                 </ul>
+                <div class="tech-stack-tags">
+                    <span class="tag">Scikit-learn</span>
+                    <span class="tag">Bootstrapping</span>
+                    <span class="tag">Pandas</span>
+                    <span class="tag">NumPy</span>
+                </div>
             </article>
 
-            <!-- CERTIFICACIÓN INDUSTRIAL DC-3 -->
-            <!-- ¿Por qué?: Enfocamos la certificación DC-3 en tu compromiso con la seguridad del equipo. -->
-            <!-- ¿Para qué?: Reforzar que lideras con el ejemplo y priorizas la integridad física en maniobras pesadas. -->
+            <!-- SPRINT 11: BETA BANK -->
             <article class="skill-category glass-panel-alt">
-                <h3>Cultura de Seguridad y Operación (DC-3)</h3>
-                <p class="project-date">Seguridad Industrial del Sureste</p>
+                <h3>Predicción de Abandono de Clientes (Beta Bank)</h3>
+                <p class="project-date">Noviembre 2026 | TripleTen Sprint 11</p>
                 <p class="project-description">
-                    Certificación oficial de competencias laborales (Formato DC-3) en operación segura de montacargas. Para exigir normas de seguridad, primero domino la técnica y el riesgo en piso.
+                    Sistema de clasificación supervisada para anticipar la fuga de clientes bancarios (Churn) corrigiendo el fuerte desequilibrio de clases del conjunto de datos original.
                 </p>
                 <ul class="project-impact">
-                    <li>Priorización absoluta de la integridad física, el respeto a las normas preventivas y el orden en maniobras pesadas.</li>
-                    <li>Supervisión con criterio práctico que respalda y protege al personal operativo.</li>
+                    <li>Comparativa de Árboles de Decisión, Bosques Aleatorios y Regresión Logística.</li>
+                    <li>Optimización de métricas F1-Score y área bajo la curva (AUC-ROC) mediante sobremuestreo (Upsampling).</li>
                 </ul>
+                <div class="tech-stack-tags">
+                    <span class="tag">Random Forest</span>
+                    <span class="tag">Upsampling</span>
+                    <span class="tag">AUC-ROC</span>
+                    <span class="tag">F1-Score</span>
+                </div>
             </article>
 
-            <!-- FORMACIÓN EN SUPPLY CHAIN -->
-            <!-- ¿Por qué?: Mantenemos tus cursos de planeación y KPIs vinculados a tu habilidad de resolver problemas. -->
-            <!-- ¿Para qué?: Sustentar con capacitación formal lo que ejecutas en la operación diaria. -->
+            <!-- SPRINTS 10, 8 Y 7: MEGALINE, ZUBER Y VEHÍCULOS -->
             <article class="skill-category glass-panel-alt">
-                <h3>Planeación de la Demanda & Viabilidad</h3>
-                <p class="project-date">Formación Continua Especializada</p>
+                <h3>Clasificación Megaline, SQL Zuber & App EDA</h3>
+                <p class="project-date">Septiembre - Noviembre 2026 | Sprints 7, 8 y 10</p>
                 <p class="project-description">
-                    Capacitación enfocada en conectar el orden diario del almacén con la planeación de inventario y la eficiencia de costos.
+                    Trilogía de proyectos fundacionales abarcando desde el despliegue de aplicaciones interactivas hasta pruebas de hipótesis estadísticas y clasificación multiclase.
                 </p>
                 <ul class="project-impact">
-                    <li>Acreditaciones en <strong>Gestión de Almacenes e Inventarios</strong> y <strong>Planeación de la Demanda</strong>.</li>
-                    <li>Especialización en <strong>KPIs y Viabilidad en Cadena de Suministro</strong> para decisiones basadas en datos.</li>
+                    <li><strong>Sprint 10 (Megaline):</strong> Recomendación de planes móviles Smart/Ultra con Machine Learning.</li>
+                    <li><strong>Sprint 8 (Zuber Chicago):</strong> Extracción web, consultas SQL relacionales y pruebas de hipótesis climáticas.</li>
+                    <li><strong>Sprint 7 (Vehicles AHM):</strong> Análisis exploratorio (EDA) desplegado como web app en Streamlit y Render.</li>
                 </ul>
+                <div class="tech-stack-tags">
+                    <span class="tag">SQL</span>
+                    <span class="tag">SciPy</span>
+                    <span class="tag">Streamlit</span>
+                    <span class="tag">Git / GitHub</span>
+                </div>
             </article>
 
+        </div>
+    </div>
+</section>
+
+<!-- ========================================= -->
+<!-- BLOQUE 3: STACK TECNOLÓGICO & FLIP CARDS  -->
+<!-- ========================================= -->
+<section class="skills-section bg-alt">
+    <div class="section-container">
+        <h2 class="section-title">Stack Tecnológico & Capacidades</h2>
+        
+        <div class="skills-icons-grid">
+            <a href="#detalles-backend" class="chart-anchor">
+                <div class="icon-card"><i class="ph ph-database"></i><span class="chart-label">Backend & DBs</span></div>
+            </a>
+            <a href="#detalles-infra" class="chart-anchor">
+                <div class="icon-card"><i class="ph ph-graph"></i><span class="chart-label">Infraestructura</span></div>
+            </a>
+            <a href="#detalles-frontend" class="chart-anchor">
+                <div class="icon-card"><i class="ph ph-cpu"></i><span class="chart-label">Data Science & IA</span></div>
+            </a>
+        </div>
+
+        <div class="detailed-cards-grid">
+            <div id="detalles-backend" class="skill-category glass-panel-alt">
+                <h3>Backend, Datos & DBs</h3>
+                <ul class="skill-list">
+                    <li><strong>Lenguajes:</strong> Python, SQL, JavaScript (Vanilla), VBA</li>
+                    <li><strong>Frameworks Web:</strong> Flask, Gunicorn, Streamlit</li>
+                    <li><strong>Bases de Datos:</strong> PostgreSQL, modelado relacional en DBeaver</li>
+                </ul>
+            </div>
+            <div id="detalles-infra" class="skill-category glass-panel-alt">
+                <h3>Infraestructura Autohospedada</h3>
+                <ul class="skill-list">
+                    <li><strong>Contenedores & Red:</strong> Docker, Docker Compose, Cloudflare Tunnels, Nginx</li>
+                    <li><strong>Orquestación & Docs:</strong> n8n, Gotenberg (Open-Source)</li>
+                    <li><strong>Cloud & VPS:</strong> Render, evaluación de entornos Linux en Hetzner</li>
+                </ul>
+            </div>
+            <div id="detalles-frontend" class="skill-category glass-panel-alt">
+                <h3>Ciencia de Datos, APIs & IA</h3>
+                <ul class="skill-list">
+                    <li><strong>Librerías ML/Data:</strong> Pandas, NumPy, SciPy, Scikit-learn</li>
+                    <li><strong>APIs e Integraciones:</strong> Meta WhatsApp Cloud API, ERP REST APIs, Gemini API</li>
+                    <li><strong>Entorno Ingenieril:</strong> VS Code, WSL2, Git, GitHub, Postman</li>
+                </ul>
+            </div>
+        </div>
+
+        <h3 class="section-title" style="margin-top: 4rem; font-size: 1.8rem;">Áreas de Impacto</h3>
+        <div class="flip-cards-container">
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <i class="ph ph-terminal-window" style="font-size: 2.5rem; color: var(--accent-yellow); margin-bottom: 1rem;"></i>
+                        <p class="title">Data & Backend</p>
+                        <p>Python, SQL, PostgreSQL, Pandas</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <p class="title">Impacto</p>
+                        <p>Sistemas que simplifican la operación diaria y modelos predictivos.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <i class="ph ph-hard-drives" style="font-size: 2.5rem; color: var(--accent-yellow); margin-bottom: 1rem;"></i>
+                        <p class="title">Infraestructura</p>
+                        <p>Docker, n8n, Gotenberg, Render</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <p class="title">Impacto</p>
+                        <p>Ecosistemas open-source autohospedados sin costos de licencias.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <i class="ph ph-robot" style="font-size: 2.5rem; color: var(--accent-yellow); margin-bottom: 1rem;"></i>
+                        <p class="title">Empatía & IA</p>
+                        <p>WhatsApp Cloud, REST APIs, Gemini</p>
+                    </div>
+                    <div class="flip-card-back">
+                        <p class="title">Impacto</p>
+                        <p>Menos pasos entre el punto A y el punto B para cada usuario.</p>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </section>

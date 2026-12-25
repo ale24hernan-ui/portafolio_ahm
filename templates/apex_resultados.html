@@ -1,0 +1,691 @@
+<!doctype html>
+<!-- ¿Por qué?: Definimos el idioma español y arrancamos por defecto en data-theme="dark". -->
+<!-- ¿Para qué?: Mantener coherencia visual inmediata con el modo oscuro de soymonroy.com. -->
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- ¿Por qué?: Título profesional enfocado en tu marca personal y en el impacto B2B (sin mencionar empleador). -->
+<!-- ¿Para qué?: Posicionarte como Arquitecto de Soluciones en Google y al compartir el link en LinkedIn. -->
+<title>Proyecto Gran Blanco (APEX) — Resultados y ROI Auditados | Alejandro Monroy</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+
+<!-- ========================================================= -->
+<!-- TELEMETRÍA UNIFICADA: GA4 Y MICROSOFT CLARITY             -->
+<!-- ¿Por qué?: Reutilizamos tus IDs activos de soymonroy.com. -->
+<!-- ¿Para qué?: Medir cuánto tiempo pasan reclutadores y clientes explorando tu dashboard de APEX. -->
+<!-- ========================================================= -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2Y2DMPPV3E"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-2Y2DMPPV3E');
+</script>
+<script type="text/javascript">
+  (function(c, l, a, r, i, t, y){
+    c[a] = c[a] || function(){ (c[a].q = c[a].q || []).push(arguments); };
+    t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+    y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+  })(window, document, "clarity", "script", "znle3vqbj4");
+</script>
+
+<style>
+/* ¿Por qué?: Definimos paleta clara y paleta oscura controlada por data-theme. */
+/* ¿Para qué?: Adaptar el dashboard al estilo Amarillo Carreras de soymonroy.com y permitir cambio de tema en 1 clic. */
+:root{
+  --brand-blue:#0f70b5;
+  --brand-blue-soft:#e8f3fb;
+  --brand-red:#e11d48;
+  --brand-red-soft:#fdebed;
+  --accent-yellow:#f5c400;
+  --accent-yellow-hover:#e0b200;
+  --accent-yellow-soft:#fff9db;
+  --accent-yellow-ink:#0b0d12;
+  --ok:#0d9468;
+  --ok-soft:#e6f7f1;
+  --bg:#f4f6f9;
+  --surface:#ffffff;
+  --ink:#141e28;
+  --muted:#566575;
+  --line:#dce3eb;
+  --soft:#edf2f7;
+  --shadow:0 4px 16px rgba(15, 35, 60, .06);
+  --f-head:'Space Grotesk','Inter',system-ui,sans-serif;
+  --f-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --brand-blue:#38bdf8;
+  --brand-blue-soft:rgba(56,189,248,.12);
+  --brand-red:#f43f5e;
+  --brand-red-soft:rgba(244,63,94,.12);
+  --accent-yellow:#facc15;
+  --accent-yellow-hover:#eab308;
+  --accent-yellow-soft:rgba(250,204,21,.11);
+  --accent-yellow-ink:#090d16;
+  --ok:#10b981;
+  --ok-soft:rgba(16,185,129,.12);
+  --bg:#060913;
+  --surface:rgba(15, 23, 42, 0.84);
+  --ink:#f8fafc;
+  --muted:#94a3b8;
+  --line:rgba(148,163,184,.18);
+  --soft:rgba(30,41,59,.65);
+  --shadow:0 8px 28px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:14px;
+  line-height:1.55;
+  padding-bottom:56px;
+}
+:root[data-theme="dark"] body{
+  background-image:radial-gradient(circle at top right, rgba(250,204,21,0.08), transparent 45%);
+}
+
+/* Barra superior fija con navegación de regreso al portafolio */
+.topbar{
+  position:sticky;top:0;z-index:200;
+  background:var(--surface);
+  backdrop-filter:blur(12px);
+  border-bottom:2px solid var(--accent-yellow);
+  box-shadow:var(--shadow);
+}
+.topbar-inner{
+  max-width:1200px;margin:0 auto;padding:10px 16px;
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+}
+.brand-mini{display:flex;align-items:center;gap:10px}
+.brand-dot{
+  width:12px;height:12px;border-radius:50%;
+  background:var(--accent-yellow);box-shadow:0 0 12px var(--accent-yellow);
+}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15}
+.brand-txt strong{font-family:var(--f-head);font-size:14.5px;color:var(--ink)}
+.brand-txt span{font-size:11.5px;color:var(--muted)}
+
+.nav-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{
+  font-family:var(--f-head);font-size:12.5px;font-weight:700;
+  border-radius:8px;padding:7px 12px;border:1px solid var(--line);
+  background:var(--soft);color:var(--ink);cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;gap:6px;transition:all .15s ease;
+}
+.btn:hover{border-color:var(--accent-yellow);color:var(--accent-yellow)}
+.btn-yellow{
+  background:var(--accent-yellow);color:var(--accent-yellow-ink);border-color:transparent;
+}
+.btn-yellow:hover{background:var(--accent-yellow-hover);color:var(--accent-yellow-ink)}
+
+.wrap{max-width:1200px;margin:0 auto;padding:22px 16px 0;display:flex;flex-direction:column;gap:20px}
+.hero{
+  background:var(--surface);border:1px solid var(--line);
+  border-top:4px solid var(--accent-yellow);border-radius:14px;
+  padding:22px 24px;box-shadow:var(--shadow);
+  display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;
+}
+h1,h2,h3{font-family:var(--f-head);margin:0;letter-spacing:-.015em}
+h1{font-size:clamp(22px,3.2vw,28px);line-height:1.15}
+h2{font-size:18px;line-height:1.25}
+h3{font-size:14.5px;font-weight:700}
+.kicker{
+  font-family:var(--f-head);font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.08em;color:var(--accent-yellow);margin-bottom:5px;
+}
+.sub{color:var(--muted);margin:8px 0 0;max-width:760px;font-size:14px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.badge{
+  font-size:12px;padding:4px 11px;border-radius:999px;
+  background:var(--soft);color:var(--muted);border:1px solid var(--line);
+}
+.badge b{color:var(--ink)}
+.badge-yellow{background:var(--accent-yellow);color:var(--accent-yellow-ink);border-color:transparent;font-weight:700}
+.badge-yellow b{color:var(--accent-yellow-ink)}
+
+.panel{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);
+}
+.panel-head{
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-start;margin-bottom:12px;
+}
+.sec-tag{
+  font-family:var(--f-head);font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.07em;color:var(--brand-blue);margin-bottom:2px;
+}
+.cap{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+
+/* Filtros y Simulador */
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:5px;min-width:210px;flex:1}
+.field label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+select{
+  font:inherit;color:var(--ink);background:var(--soft);
+  border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;
+}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
+.kpi{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden;
+}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--brand-blue)}
+.kpi.kpi-impact{background:var(--accent-yellow-soft);border-color:rgba(250,204,21,.45)}
+.kpi.kpi-impact::before{background:var(--accent-yellow)}
+.kpi.kpi-red::before{background:var(--brand-red)}
+.kpi.kpi-ok::before{background:var(--ok)}
+.kpi .l{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kpi .v{font-family:var(--f-head);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+.kpi .d{font-size:12px;color:var(--muted)}
+.tag-mini{
+  display:inline-block;margin-top:4px;align-self:flex-start;
+  font-family:var(--f-head);font-size:11px;font-weight:700;
+  padding:2px 8px;border-radius:6px;background:var(--accent-yellow);color:var(--accent-yellow-ink);
+}
+
+.insight{
+  background:var(--brand-blue-soft);border:1px solid rgba(56,189,248,.28);
+  border-left:4px solid var(--brand-blue);border-radius:10px;padding:14px 16px;font-size:13.8px;
+}
+.callout-ok{
+  background:var(--ok-soft);border:1px solid rgba(16,185,129,.3);
+  border-left:4px solid var(--ok);border-radius:10px;padding:13px 16px;font-size:13.5px;
+}
+.callout-yellow{
+  background:var(--accent-yellow-soft);border:1px solid rgba(250,204,21,.4);
+  border-left:4px solid var(--accent-yellow);border-radius:10px;padding:13px 16px;font-size:13.5px;
+}
+
+.charts-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+.cards-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.card-box{
+  background:var(--soft);border:1px solid var(--line);border-radius:10px;
+  padding:14px 16px;display:flex;flex-direction:column;gap:6px;
+}
+.card-box.yellow-top{border-top:3px solid var(--accent-yellow)}
+.card-box.blue-top{border-top:3px solid var(--brand-blue)}
+.card-box.ok-top{border-top:3px solid var(--ok)}
+.chartbox{position:relative;height:290px;margin-top:10px}
+
+.sim-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:12px}
+.rng{
+  background:var(--soft);border:1px solid var(--line);border-radius:10px;
+  padding:12px 14px;display:flex;flex-direction:column;gap:6px;
+}
+.rng label{font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.rng output{
+  font-family:var(--f-head);font-weight:700;font-size:13.5px;
+  color:var(--accent-yellow-ink);background:var(--accent-yellow);padding:1px 8px;border-radius:6px;
+}
+input[type=range]{width:100%;accent-color:var(--accent-yellow);cursor:pointer}
+.sim-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.gauge-pe{position:relative;height:12px;background:var(--soft);border-radius:999px;overflow:hidden;border:1px solid var(--line);margin:8px 0 4px}
+.gauge-pe .fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,var(--brand-blue),var(--accent-yellow))}
+
+.tablewrap{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13px}
+th,td{padding:9px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:170px}
+th{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700;background:var(--soft)}
+tr.row-total td{font-weight:700;background:var(--brand-blue-soft);border-top:2px solid var(--brand-blue)}
+.chip{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700}
+.chip-ok{background:var(--ok-soft);color:var(--ok)}
+.chip-yellow{background:var(--accent-yellow);color:var(--accent-yellow-ink)}
+.chip-blue{background:var(--brand-blue-soft);color:var(--brand-blue)}
+.small{font-size:12px;color:var(--muted)}
+footer{text-align:center;margin-top:16px;color:var(--muted);font-size:12.5px}
+footer a{color:var(--accent-yellow);text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- ¿Por qué?: Barra superior fija con botón de retorno hacia /tecnologia y selector de tema. -->
+<!-- ¿Para qué?: Mantener una navegación fluida dentro de soymonroy.com. -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-mini">
+      <span class="brand-dot"></span>
+      <div class="brand-txt">
+        <strong>Proyecto Gran Blanco · APEX</strong>
+        <span>Caso de Estudio Auditado · Automatización B2B & IA</span>
+      </div>
+    </div>
+    <div class="nav-controls">
+      <!-- ¿Por qué?: Enlace Jinja2 que regresa al pilar de Tecnología. -->
+      <!-- ¿Para qué?: Evitar que el visitante quede atrapado en una ruta sin salida. -->
+      <a href="{{ url_for('tecnologia') }}" class="btn">← Volver a Tecnología</a>
+      <a href="{{ url_for('creatupaginaweb_index') }}" class="btn btn-yellow">Ver Servicios Web</a>
+      <button type="button" class="btn" id="btnTheme">Cambiar Tema</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ENCABEZADO DEL CASO DE ESTUDIO (100% ANONIMIZADO) -->
+  <section class="hero">
+    <div>
+      <div class="kicker">Caso de Estudio Real · Distribución Mayorista B2B (Datos Anonimizados)</div>
+      <h1>Resultados Auditados: Asistente Operativo APEX</h1>
+      <p class="sub">
+        Evidencia real registrada en <b>PostgreSQL</b> sobre cómo una arquitectura autohospedada en <b>Docker + n8n + WhatsApp Cloud API + Gotenberg</b> eliminó barreras tecnológicas para <b>14 colaboradores activos</b>, logrando retorno financiero desde la primera semana con <b>$0 MXN en inversión de servidor (CAPEX)</b>.
+      </p>
+    </div>
+    <div class="badges">
+      <span class="badge">Corte auditado: <b>14 Oct – 23 Dic 2026</b></span>
+      <span class="badge">Muestra: <b>100% Uso del Equipo</b> (sin pruebas)</span>
+      <span class="badge badge-yellow">CAPEX Servidor: <b>$0 MXN</b></span>
+    </div>
+  </section>
+
+  <!-- CONTROLES INTERACTIVOS DE AUDITORÍA -->
+  <section class="panel" aria-label="Filtros de auditoría">
+    <div class="controls">
+      <div class="field">
+        <label for="fPeriod">Periodo Auditado</label>
+        <select id="fPeriod">
+          <option value="ALL">Acumulado Real (14 Oct – 23 Dic 2026)</option>
+          <option value="CLOSED">Solo Meses Cerrados (Oct + Nov)</option>
+          <option value="2026-10">Octubre 2026 (Parcial desde 14/10)</option>
+          <option value="2026-11">Noviembre 2026 (1er Mes Completo)</option>
+          <option value="2026-12">Diciembre 2026 (Corte día 23)</option>
+          <option value="2026-12-PROJ">Proyección Cierre Diciembre (31 días)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fCriterion">Criterio Contable</label>
+        <select id="fCriterion">
+          <option value="STRICT">Estricto (OPEX fijo mensual completo)</option>
+          <option value="ACCRUED">Devengado (Dic prorrateado 23/31 días)</option>
+          <option value="STRESS">Prueba de Estrés (Solo horas NETAS ganadas)</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARJETAS KPI DINÁMICAS -->
+  <section class="kpis" id="kpiGrid"></section>
+  <div class="insight" id="quickInsight"></div>
+
+  <!-- PILARES DE ARQUITECTURA -->
+  <section class="cards-3">
+    <div class="card-box blue-top">
+      <h3>Cero Curva de Aprendizaje</h3>
+      <p class="small" style="margin:0">El equipo no instala apps nuevas ni llena formularios complejos: interactúa con APEX desde el <b>WhatsApp (texto, notas de voz y listas)</b> y el correo que ya usa a diario.</p>
+    </div>
+    <div class="card-box yellow-top">
+      <h3>Autofinanciado en la 1ra Semana</h3>
+      <p class="small" style="margin:0">Con apenas <b>6.24 horas/mes</b> se cubre el gasto operativo fijo. Al corte del 23 de diciembre (<b>19.17 h</b> puras del equipo) el beneficio supera por <b>3.04x</b> su costo mensual.</p>
+    </div>
+    <div class="card-box ok-top">
+      <h3>Infraestructura Open-Source ($0 CAPEX)</h3>
+      <p class="small" style="margin:0">Autohospedado en Docker sin licencias SaaS recurrentes: evitó compras de hardware ($25k–$55k MXN) y el consumo real de API de IA representa solo <b>~2.4% del OPEX</b> ($0.14 MXN/unidad).</p>
+    </div>
+  </section>
+
+  <!-- GRÁFICAS FINANCIERAS Y PARETO -->
+  <section class="charts-2">
+    <div class="panel">
+      <div class="sec-tag">Rentabilidad Auditada</div>
+      <h2>Beneficio Operativo vs. OPEX Total y Neto</h2>
+      <p class="cap">Comparativo mensual estricto incluyendo proyección lineal de cierre de diciembre.</p>
+      <div class="chartbox"><canvas id="cFinanzas"></canvas></div>
+    </div>
+    <div class="panel">
+      <div class="sec-tag">Principio de Pareto (80/20)</div>
+      <h2>3 Flujos Concentran el 96.5% del Valor</h2>
+      <p class="cap">Cotizaciones (51.0%), Facturas Logísticas (26.8%) y Promocionales (18.7%) lideran el retorno.</p>
+      <div class="chartbox"><canvas id="cPareto"></canvas></div>
+    </div>
+  </section>
+
+  <!-- EFICIENCIA DE TIEMPOS Y PRUEBA DE ESTRÉS -->
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <div class="sec-tag">Eficiencia Medida en Segundos</div>
+        <h2>Tiempo Manual Anterior vs. Mediana Real con APEX</h2>
+        <p class="cap">Se utiliza <b>mediana estadística</b> y promedio limpio (≤900s) para evitar sesgos por sesiones dejadas en pausa.</p>
+      </div>
+      <span class="chip chip-yellow">87.2% Reducción Global de Tiempo</span>
+    </div>
+    <div class="chartbox"><canvas id="cTiempos"></canvas></div>
+    <div class="tablewrap" style="margin-top:14px"><table id="tblTimes"></table></div>
+    <div class="callout-ok" style="margin-top:14px">
+      <b>Prueba de Estrés Contable:</b> Incluso descontando las <b>5.65 horas</b> que el equipo invirtió chateando con el asistente (incluidos los 13 casos atípicos ajustados), permanecen <b>35.72 horas estrictamente netas ganadas</b> (86.3% de reducción), sosteniendo un <b>ROI neto estricto de +86.2%</b>.
+    </div>
+  </section>
+
+  <!-- DEPARTAMENTOS Y OPERACIÓN 24/7 -->
+  <section class="charts-2">
+    <div class="panel">
+      <div class="sec-tag">Adopción Transversal</div>
+      <h2>Impacto por Área Funcional (14 Usuarios Activos)</h2>
+      <p class="cap">Distribución del beneficio operativo acumulado entre las áreas beneficiadas.</p>
+      <div class="chartbox"><canvas id="cDeptos"></canvas></div>
+    </div>
+    <div class="panel">
+      <div class="sec-tag">Operación 24/7 Sin Horas Extra</div>
+      <h2>Volumen por Día de la Semana</h2>
+      <p class="cap"><b>14.1%</b> de las corridas (44) ocurren fuera de horario laboral y <b>9.6%</b> en sábado; martes concentra los lotes logísticos (35.2%).</p>
+      <div class="chartbox"><canvas id="cSemana"></canvas></div>
+    </div>
+  </section>
+
+  <!-- SIMULADOR DE ESCALABILIDAD 2027 -->
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <div class="sec-tag">Simulador Interactivo en Vivo</div>
+        <h2>Escalamiento con Costo Fijo Congelado ($0 CAPEX Adicional)</h2>
+        <p class="cap">Partiendo del ritmo real proyectado de diciembre (<b>25.84 h/mes</b>), ajusta las palancas de adopción para evaluar el apalancamiento operativo de esta arquitectura.</p>
+      </div>
+      <button type="button" class="btn btn-yellow" id="btnResetSim">Restablecer Base Real</button>
+    </div>
+
+    <div class="sim-grid">
+      <div class="rng">
+        <label for="sVol">Crecimiento de adopción actual (%) <output id="oVol">0%</output></label>
+        <input type="range" id="sVol" min="-20" max="60" step="5" value="0">
+        <span class="small">Escala el volumen mensual de flujos activos sobre el mismo servidor.</span>
+      </div>
+      <div class="rng">
+        <label for="sWf5">Conteos cíclicos ERP (corridas/mes) <output id="oWf5">0 / mes</output></label>
+        <input type="range" id="sWf5" min="0" max="16" step="1" value="0">
+        <span class="small">Reducción de 20 min a 3 seg por corrida en modo solo lectura.</span>
+      </div>
+      <div class="rng">
+        <label for="sHidden">Nuevos flujos automatizados (horas/mes) <output id="oHidden">0 h/mes</output></label>
+        <input type="range" id="sHidden" min="0" max="25" step="1" value="0">
+        <span class="small">Ej. extracción ampliada de facturas, carritos B2B y reportes PDF en 1 clic.</span>
+      </div>
+    </div>
+
+    <div class="sim-out" id="simOutputs"></div>
+
+    <div style="margin-top:14px">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700">
+        <span>Avance frente a Meta Objetivo de Capacidad (68.0 h/mes)</span>
+        <span id="simMetaLabel">38.0%</span>
+      </div>
+      <div class="gauge-pe"><div class="fill" id="simMetaBar" style="width:38%"></div></div>
+      <p class="small" id="simNarrative" style="margin:6px 0 0"></p>
+    </div>
+  </section>
+
+  <!-- NOTA DE TRANSPARENCIA METODOLÓGICA -->
+  <div class="callout-yellow">
+    <b>Nota Metodológica y Privacidad:</b> Los indicadores provienen de telemetría real en PostgreSQL (313 ejecuciones / 494 unidades procesadas por el equipo, excluyendo al 100% las 45 pruebas de desarrollo). El beneficio representa <b>capacidad operativa liberada</b> valuada con una tarifa estándar B2B ($151.56 MXN/h) frente al flujo real de OPEX. Por acuerdos de confidencialidad, nombres comerciales, colaboradores y esquemas internos han sido anonimizados.
+  </div>
+
+  <footer>
+    Arquitectura, orquestación y análisis de datos por <strong>Alejandro Monroy</strong> ·
+    <a href="{{ url_for('tecnologia') }}">Regresar al Portafolio (soymonroy.com)</a>
+  </footer>
+</main>
+
+<!-- ¿Por qué?: Cargamos Chart.js 4.4.1 desde CDN oficial. -->
+<!-- ¿Para qué?: Dibujar gráficas interactivas y responsivas sin librerías pesadas en el servidor Flask. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+// ¿Por qué?: Objeto de datos 100% sanitizado (sin nombres propios, teléfonos ni cifras de nómina interna).
+// ¿Para qué?: Alimentar todas las gráficas, tablas y filtros en tiempo real directamente en el navegador.
+const D = {
+  params: { tarifa_hora: 151.5625, opex_fijo: 946.0, meta_horas: 68.0 },
+  monthly: [
+    { key:'2026-10', label:'Oct 2026 (14-31)', full:'Octubre 2026 (Parcial 18d)', ejec:60, unid:83, horas:6.77, ahorro:1025.57, dias:18, opex_ia:38.00, opex_fijo:946.0, opex_fijo_dev:946.0, is_proj:false },
+    { key:'2026-11', label:'Nov 2026', full:'Noviembre 2026 (1er Mes Completo)', ejec:122, unid:194, horas:15.43, ahorro:2339.11, dias:30, opex_ia:23.00, opex_fijo:946.0, opex_fijo_dev:946.0, is_proj:false },
+    { key:'2026-12', label:'Dic 2026 (1-23)', full:'Diciembre 2026 (Corte día 23)', ejec:131, unid:217, horas:19.17, ahorro:2904.95, dias:23, opex_ia:8.32, opex_fijo:946.0, opex_fijo_dev:701.87, is_proj:false },
+    { key:'2026-12-PROJ', label:'Dic 2026 (Proy. 31d)', full:'Proyección Cierre Diciembre (31d)', ejec:177, unid:292, horas:25.84, ahorro:3915.37, dias:31, opex_ia:11.21, opex_fijo:946.0, opex_fijo_dev:946.0, is_proj:true }
+  ],
+  workflows: [
+    { code:'WF 2', corto:'Cotizaciones (Correo)', ejec:246, unid:253, ahorro:3195.44, pct:51.0 },
+    { code:'WF 3', corto:'Facturas Logística (Lotes)', ejec:16, unid:190, ahorro:1679.82, pct:26.8 },
+    { code:'WF 1', corto:'Promocionales (WhatsApp)', ejec:31, unid:31, ahorro:1174.61, pct:18.7 },
+    { code:'WF 7', corto:'Direcciones CRM (Ruta)', ejec:14, unid:14, ahorro:106.09, pct:1.7 },
+    { code:'WF 6', corto:'Prospección B2B', ejec:5, unid:5, ahorro:63.15, pct:1.0 },
+    { code:'WF 5', corto:'Inventarios Cíclicos ERP', ejec:1, unid:1, ahorro:50.52, pct:0.8 }
+  ],
+  times: [
+    { code:'WF 2', nombre:'Cotizaciones Comerciales', ejec:246, min_manual:5.14, med_min:0.80, med_seg:48.0, pct_red:84.4, h_brutas:21.08, h_netas:17.83 },
+    { code:'WF 3', nombre:'Facturas Logística (Lotes)', ejec:16, min_manual:41.56, med_min:0.74, med_seg:44.5, pct_red:98.2, h_brutas:11.08, h_netas:10.86 },
+    { code:'WF 1', nombre:'Solicitud de Promocionales', ejec:31, min_manual:15.00, med_min:2.62, med_seg:157.0, pct_red:82.6, h_brutas:7.75, h_netas:6.32 },
+    { code:'WF 7', nombre:'Direcciones CRM (Choferes)', ejec:14, min_manual:3.00, med_min:0.62, med_seg:37.0, pct_red:79.4, h_brutas:0.70, h_netas:0.59 },
+    { code:'WF 6', nombre:'Prospección de Clientes', ejec:5, min_manual:5.00, med_min:0.37, med_seg:22.0, pct_red:92.7, h_brutas:0.42, h_netas:0.16 },
+    { code:'WF 5', nombre:'Inventarios Cíclicos ERP', ejec:1, min_manual:20.00, med_min:0.05, med_seg:3.0, pct_red:99.8, h_brutas:0.33, h_netas:0.33 }
+  ],
+  stress: { h_brutas:41.37, h_netas_ajust:35.72, ahorro_neto_ajust:5413.31 },
+  deptos: [
+    { nombre:'Comercial / Ventas', ahorro:3705.21, pct:59.1 },
+    { nombre:'Administración / Gerencia', ahorro:1851.59, pct:29.5 },
+    { nombre:'Marketing / Promocionales', ahorro:341.02, pct:5.4 },
+    { nombre:'Operaciones y Logística', ahorro:308.67, pct:4.9 },
+    { nombre:'Prospección / Externos', ahorro:63.15, pct:1.0 }
+  ],
+  weekdays: [
+    { dia:'Dom', ejec:0, ahorro:0.0 },
+    { dia:'Lun', ejec:49, ahorro:727.50 },
+    { dia:'Mar', ejec:61, ahorro:2209.02 },
+    { dia:'Mié', ejec:64, ahorro:1103.88 },
+    { dia:'Jue', ejec:54, ahorro:889.17 },
+    { dia:'Vie', ejec:55, ahorro:865.17 },
+    { dia:'Sáb', ejec:30, ahorro:474.90 }
+  ]
+};
+
+// Estado interactivo de filtros y simulador
+const S = { period:'ALL', criterion:'STRICT', simVol:0, simWf5:0, simHidden:0 };
+const $ = id => document.getElementById(id);
+const nf0 = new Intl.NumberFormat('es-MX', { maximumFractionDigits:0 });
+const nf2 = new Intl.NumberFormat('es-MX', { minimumFractionDigits:2, maximumFractionDigits:2 });
+const money = v => '$' + nf2.format(v);
+const money0 = v => '$' + nf0.format(Math.round(v));
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+// ¿Por qué?: Función centralizada que recalcula KPIs según periodo y criterio contable.
+// ¿Para qué?: Garantizar consistencia matemática en todos los escenarios que pruebe el visitante.
+function getMetrics(){
+  const real = D.monthly.filter(m => !m.is_proj);
+  let ejec=0, unid=0, horas=0, ahorro=0, opexFijo=0, opexIa=0, dias=0, label='';
+
+  if(S.period === 'ALL'){
+    label = 'Acumulado Real (14 Oct – 23 Dic 2026)';
+    real.forEach(m => {
+      ejec += m.ejec; unid += m.unid; horas += m.horas; ahorro += m.ahorro;
+      opexFijo += (S.criterion === 'ACCRUED' ? m.opex_fijo_dev : m.opex_fijo);
+      opexIa += m.opex_ia; dias += m.dias;
+    });
+  } else if(S.period === 'CLOSED'){
+    label = 'Meses Cerrados (Oct + Nov 2026)';
+    real.filter(m => m.key !== '2026-12').forEach(m => {
+      ejec += m.ejec; unid += m.unid; horas += m.horas; ahorro += m.ahorro;
+      opexFijo += m.opex_fijo; opexIa += m.opex_ia; dias += m.dias;
+    });
+  } else {
+    const m = D.monthly.find(x => x.key === S.period);
+    label = m.full; ejec = m.ejec; unid = m.unid; horas = m.horas; ahorro = m.ahorro;
+    opexFijo = (S.criterion === 'ACCRUED' && !m.is_proj) ? m.opex_fijo_dev : m.opex_fijo;
+    opexIa = m.opex_ia; dias = m.dias;
+  }
+
+  const factor = D.stress.h_netas_ajust / D.stress.h_brutas;
+  if(S.criterion === 'STRESS'){
+    ahorro = (S.period === 'ALL') ? D.stress.ahorro_neto_ajust : horas * factor * D.params.tarifa_hora;
+    horas = (S.period === 'ALL') ? D.stress.h_netas_ajust : horas * factor;
+  }
+
+  const opexTotal = opexFijo + opexIa;
+  const neto = ahorro - opexTotal;
+  const roi = opexTotal > 0 ? (neto / opexTotal) * 100 : 0;
+  const mult = opexTotal > 0 ? ahorro / opexTotal : 0;
+  const diario = dias > 0 ? ahorro / dias : 0;
+  return { label, ejec, unid, horas, ahorro, opexFijo, opexIa, opexTotal, neto, roi, mult, diario };
+}
+
+function renderKPIs(){
+  const m = getMetrics();
+  $('kpiGrid').innerHTML = [
+    { cls:'', l:'Capacidad Liberada (Bruta)', v:money(m.ahorro), d:`${nf0.format(m.ejec)} corridas · ${nf0.format(m.unid)} unidades`, tag:'' },
+    { cls:'kpi-red', l:'OPEX Total Real', v:money(m.opexTotal), d:`Fijo ${money(m.opexFijo)} + API IA ${money(m.opexIa)}`, tag:'' },
+    { cls:'kpi-ok', l:'Beneficio Neto Operativo', v:(m.neto>=0?'+':'')+money(m.neto), d:`Retorno bruto: ${m.mult.toFixed(2)}x sobre OPEX`, tag:'' },
+    { cls:'kpi-impact', l:'ROI Neto Auditado', v:(m.roi>=0?'+':'')+m.roi.toFixed(1)+'%', d:m.label, tag:m.roi>=100?'Alto Retorno':'Rentable > P.E.' },
+    { cls:'', l:'Horas Liberadas', v:m.horas.toFixed(2)+' h', d:'Punto de equilibrio desde 6.24 h/mes', tag:'' },
+    { cls:'kpi-impact', l:'Ritmo Diario & CAPEX', v:money(m.diario)+'/día', d:'Servidor propio ($0 CAPEX)', tag:'+62.0% Nov → Dic' }
+  ].map(k => `<div class="kpi ${k.cls}"><span class="l">${k.l}</span><span class="v">${k.v}</span><span class="d">${k.d}</span>${k.tag?`<span class="tag-mini">${k.tag}</span>`:''}</div>`).join('');
+
+  $('quickInsight').innerHTML = `<b>Lectura Ejecutiva (${m.label}):</b> Con un gasto operativo real de <b>${money(m.opexTotal)}</b> (donde la API de IA representa solo <b>${money(m.opexIa)}</b>), APEX generó <b>${money(m.ahorro)}</b> en capacidad operativa recuperada (<b>${m.horas.toFixed(2)} horas</b>), entregando un beneficio neto de <b>${money(m.neto)}</b> y un <b>ROI de +${m.roi.toFixed(1)}%</b> con $0 inversión en servidores.`;
+}
+
+function renderTimesTable(){
+  $('tblTimes').innerHTML = `
+    <thead>
+      <tr>
+        <th>Workflow Automatizado</th><th>Ejec.</th><th>Manual / Corrida</th><th>Mediana APEX</th><th>Reducción</th><th>H. Evitadas</th><th>H. Netas</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${D.times.map(r => `
+        <tr>
+          <td><b>${r.code} · ${r.nombre}</b></td>
+          <td>${r.ejec}</td>
+          <td>${r.min_manual.toFixed(2)} min</td>
+          <td><b>${r.med_min.toFixed(2)} min</b> <span class="small">(${r.med_seg}s)</span></td>
+          <td><span class="chip chip-ok">-${r.pct_red.toFixed(1)}%</span></td>
+          <td>${r.h_brutas.toFixed(2)} h</td>
+          <td><b>${r.h_netas.toFixed(2)} h</b></td>
+        </tr>
+      `).join('')}
+      <tr class="row-total">
+        <td>Total Auditado (100% Equipo)</td><td>313</td><td>—</td><td>—</td><td>-87.2% limpio</td><td>41.37 h</td><td>35.72 h aj.</td>
+      </tr>
+    </tbody>
+  `;
+}
+
+function renderSim(){
+  const factor = 1 + (S.simVol / 100);
+  const ahorroBase = 3915.37 * factor;
+  const horasBase = 25.84 * factor;
+  const ahorroWf5 = S.simWf5 * 50.52;
+  const horasWf5 = S.simWf5 * (20 / 60);
+  const ahorroHid = S.simHidden * D.params.tarifa_hora;
+
+  const totalAhorro = ahorroBase + ahorroWf5 + ahorroHid;
+  const totalHoras = horasBase + horasWf5 + S.simHidden;
+  const opexTotal = D.params.opex_fijo + (11.21 * factor) + (S.simWf5 * 0.15) + (S.simHidden * 0.60);
+  const neto = totalAhorro - opexTotal;
+  const roi = (neto / opexTotal) * 100;
+  const pctMeta = (totalHoras / D.params.meta_horas) * 100;
+
+  $('simOutputs').innerHTML = [
+    { cls:'kpi-impact', l:'Valor Mensual Simulado', v:money(totalAhorro), d:'Operando sobre el mismo servidor ($0 CAPEX)' },
+    { cls:'kpi-ok', l:'Beneficio Neto & ROI', v:money(neto), d:`ROI Neto: +${roi.toFixed(1)}% sobre OPEX ${money(opexTotal)}` },
+    { cls:'', l:'Capacidad Liberada / Mes', v:totalHoras.toFixed(1)+' h', d:`${pctMeta.toFixed(1)}% de la meta objetivo (68 h/mes)` },
+    { cls:'kpi-impact', l:'Potencial Anualizado', v:money0(totalAhorro * 12), d:'Capacidad recuperada estimada en 12 meses' }
+  ].map(k => `<div class="kpi ${k.cls}"><span class="l">${k.l}</span><span class="v">${k.v}</span><span class="d">${k.d}</span></div>`).join('');
+
+  $('simMetaLabel').textContent = `${pctMeta.toFixed(1)}% (${totalHoras.toFixed(1)} h / 68.0 h)`;
+  $('simMetaBar').style.width = Math.min(100, pctMeta) + '%';
+  $('simNarrative').innerHTML = `Con esta configuración, APEX alcanzaría <b>${money(totalAhorro)}/mes</b> (<b>${money0(totalAhorro * 12)}/año</b>) manteniendo el costo fijo congelado en $946 MXN/mes.`;
+}
+
+const charts = {};
+function mk(id, cfg){
+  if(charts[id]) charts[id].destroy();
+  charts[id] = new Chart($(id), cfg);
+}
+
+function renderCharts(){
+  Chart.defaults.font.family = css('--f-body');
+  Chart.defaults.color = css('--muted');
+  const cBlue = css('--brand-blue'), cYellow = css('--accent-yellow'), cRed = css('--brand-red'), cOk = css('--ok'), cLine = css('--line'), cInk = css('--ink'), cSurf = css('--surface');
+  const opt = { responsive:true, maintainAspectRatio:false, animation:false, plugins:{ legend:{ position:'bottom', labels:{ color:cInk, boxWidth:11, usePointStyle:true } } } };
+
+  mk('cFinanzas', {
+    type:'bar',
+    data:{
+      labels: D.monthly.map(m => m.label),
+      datasets:[
+        { label:'Capacidad Liberada', data:D.monthly.map(m => m.ahorro), backgroundColor:D.monthly.map(m => m.is_proj ? cYellow : cBlue), borderRadius:5 },
+        { label:'OPEX Total', data:D.monthly.map(m => +(m.opex_fijo + m.opex_ia).toFixed(2)), backgroundColor:cRed, borderRadius:5 },
+        { label:'Beneficio Neto', data:D.monthly.map(m => +(m.ahorro - (m.opex_fijo + m.opex_ia)).toFixed(2)), backgroundColor:cOk, borderRadius:5 }
+      ]
+    },
+    options:{ ...opt, scales:{ y:{ beginAtZero:true, grid:{ color:cLine }, ticks:{ callback:v => '$'+nf0.format(v) } }, x:{ grid:{ display:false } } } }
+  });
+
+  mk('cPareto', {
+    type:'bar',
+    data:{
+      labels: D.workflows.map(w => `${w.corto} (${w.pct}%)`),
+      datasets:[{ label:'Beneficio (MXN)', data:D.workflows.map(w => w.ahorro), backgroundColor:[cBlue, cYellow, cOk, '#818cf8', '#94a3b8', cRed], borderRadius:6 }]
+    },
+    options:{ ...opt, indexAxis:'y', plugins:{ legend:{ display:false } }, scales:{ x:{ beginAtZero:true, grid:{ color:cLine }, ticks:{ callback:v => '$'+nf0.format(v) } }, y:{ grid:{ display:false } } } }
+  });
+
+  mk('cTiempos', {
+    type:'bar',
+    data:{
+      labels: D.times.map(t => `${t.code} · ${t.nombre}`),
+      datasets:[
+        { label:'Manual Anterior (min)', data:D.times.map(t => t.min_manual), backgroundColor:cRed, borderRadius:5 },
+        { label:'Mediana Real APEX (min)', data:D.times.map(t => t.med_min), backgroundColor:cOk, borderRadius:5 }
+      ]
+    },
+    options:{ ...opt, indexAxis:'y', scales:{ x:{ beginAtZero:true, grid:{ color:cLine } }, y:{ grid:{ display:false } } } }
+  });
+
+  mk('cDeptos', {
+    type:'doughnut',
+    data:{
+      labels: D.deptos.map(d => `${d.nombre} (${d.pct}%)`),
+      datasets:[{ data:D.deptos.map(d => d.ahorro), backgroundColor:[cBlue, cYellow, cOk, cRed, '#94a3b8'], borderColor:cSurf, borderWidth:3 }]
+    },
+    options:{ ...opt, cutout:'56%' }
+  });
+
+  mk('cSemana', {
+    type:'bar',
+    data:{
+      labels: D.weekdays.map(w => w.dia),
+      datasets:[{ label:'Beneficio (MXN)', data:D.weekdays.map(w => w.ahorro), backgroundColor:D.weekdays.map(w => w.dia==='Mar'?cYellow:(w.dia==='Sáb'?cRed:cBlue)), borderRadius:6 }]
+    },
+    options:{ ...opt, plugins:{ legend:{ display:false } }, scales:{ y:{ beginAtZero:true, grid:{ color:cLine }, ticks:{ callback:v => '$'+nf0.format(v) } }, x:{ grid:{ display:false } } } }
+  });
+}
+
+// Eventos interactivos
+$('fPeriod').onchange = e => { S.period = e.target.value; renderKPIs(); };
+$('fCriterion').onchange = e => { S.criterion = e.target.value; renderKPIs(); };
+$('sVol').oninput = e => { S.simVol = Number(e.target.value); $('oVol').textContent = (S.simVol>0?'+':'')+S.simVol+'%'; renderSim(); };
+$('sWf5').oninput = e => { S.simWf5 = Number(e.target.value); $('oWf5').textContent = S.simWf5+' / mes'; renderSim(); };
+$('sHidden').oninput = e => { S.simHidden = Number(e.target.value); $('oHidden').textContent = S.simHidden+' h/mes'; renderSim(); };
+$('btnResetSim').onclick = () => {
+  S.simVol = 0; S.simWf5 = 0; S.simHidden = 0;
+  $('sVol').value = 0; $('oVol').textContent = '0%';
+  $('sWf5').value = 0; $('oWf5').textContent = '0 / mes';
+  $('sHidden').value = 0; $('oHidden').textContent = '0 h/mes';
+  renderSim();
+};
+$('btnTheme').onclick = () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  document.documentElement.setAttribute('data-theme', cur === 'dark' ? 'light' : 'dark');
+  setTimeout(renderCharts, 30);
+};
+
+// Renderizado inicial
+renderKPIs();
+renderTimesTable();
+renderSim();
+renderCharts();
+</script>
+</body>
+</html>
