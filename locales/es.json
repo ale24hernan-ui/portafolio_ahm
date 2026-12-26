@@ -1,0 +1,24 @@
+{
+  "base": {
+    "title_default": "Alejandro Monroy | Perfil Integral",
+    "nav_inicio": "Inicio",
+    "nav_tecnologia": "Tecnología",
+    "nav_logistica": "Logística",
+    "nav_arte": "Arte",
+    "nav_softskills": "Soft Skills",
+    "nav_contacto": "Contacto",
+    "footer_tagline": "Ingeniería de Software, Ciencia de Datos, Operaciones Logísticas B2B y Síntesis Visual.",
+    "footer_ecosistema": "Ecosistema",
+    "footer_hub": "Hub Integral (100%)",
+    "footer_tec": "Tecnología & Datos (40%)",
+    "footer_log": "Logística & Ops (30%)",
+    "footer_arte": "Síntesis Visual (20%)",
+    "footer_soft": "Soft Skills & Cultura (10%)",
+    "footer_conecta": "Conecta Conmigo",
+    "footer_derechos": "© 2026 Alejandro Monroy. Todos los derechos reservados.",
+    "elogios": ["¡Buena elección!", "¡Excelente paso!", "¡Conectemos!"]
+  },
+  "common": {
+    "aria_selector_idioma": "Selector de idioma"
+  }
+}

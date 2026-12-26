@@ -1,7 +1,9 @@
 <!doctype html>
 <!-- ¿Por qué?: Definimos el idioma español y arrancamos por defecto en data-theme="dark". -->
 <!-- ¿Para qué?: Mantener coherencia visual inmediata con el modo oscuro de soymonroy.com. -->
-<html lang="es" data-theme="dark">
+<!-- ¿Por qué?: Incluimos el selector global en la barra superior de APEX. -->
+<!-- ¿Para qué?: Permitir cambiar de idioma directamente desde el dashboard de resultados. -->
+{% include 'partials/_selector_idioma.html' %}
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">

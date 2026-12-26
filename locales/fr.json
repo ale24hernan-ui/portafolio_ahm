@@ -1,0 +1,24 @@
+{
+  "base": {
+    "title_default": "Alejandro Monroy | Profil Intégral",
+    "nav_inicio": "Accueil",
+    "nav_tecnologia": "Technologie",
+    "nav_logistica": "Logistique",
+    "nav_arte": "Art",
+    "nav_softskills": "Savoir-être",
+    "nav_contacto": "Contact",
+    "footer_tagline": "Génie Logiciel, Science des Données, Opérations Logistiques B2B et Synthèse Visuelle.",
+    "footer_ecosistema": "Écosystème",
+    "footer_hub": "Hub Intégral (100%)",
+    "footer_tec": "Technologie & Données (40%)",
+    "footer_log": "Logistique & Ops (30%)",
+    "footer_arte": "Synthèse Visuelle (20%)",
+    "footer_soft": "Savoir-être & Culture (10%)",
+    "footer_conecta": "Restons en Contact",
+    "footer_derechos": "© 2026 Alejandro Monroy. Tous droits réservés.",
+    "elogios": ["Excellent choix !", "Belle initiative !", "Connectons-nous !"]
+  },
+  "common": {
+    "aria_selector_idioma": "Sélecteur de langue"
+  }
+}

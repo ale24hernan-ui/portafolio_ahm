@@ -1,5 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<!-- ¿Por qué?: Agrupamos el enlace de paquetes y el selector de idioma en un contenedor flex. -->
+<!-- ¿Para qué?: Mantener alineada la barra superior de /creatupaginaweb en móvil y escritorio. -->
+<div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+    <a href="#paquetes" class="cw-nav-cta">Ver Paquetes MXN</a>
+    {% include 'partials/_selector_idioma.html' %}
+</div>
 <head>
     <!-- ¿Por qué?: Definimos codificación UTF-8 y viewport responsivo Mobile-First. -->
     <!-- ¿Para qué?: Garantizar acentos correctos y visualización impecable en celulares (360px-430px), donde llegará +80% del tráfico. -->

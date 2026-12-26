@@ -20,10 +20,11 @@
     <!-- ¿Por qué?: Agregamos estilos encapsulados únicamente para el selector de idioma ES | EN | FR. -->
     <!-- ¿Para qué?: Integrar el botón con efecto glassmorphism y Amarillo Carreras sin modificar tu styles.css global. -->
     <style>
-        .lang-switcher-item {
-            display: flex;
-            align-items: center;
-        }
+        <!-- ¿Por qué?: Reutilizamos el parcial maestro del selector de idiomas. -->
+<!-- ¿Para qué?: Evitar código duplicado entre base.html y las vistas independientes. -->
+<li class="lang-switcher-item" style="display: flex; align-items: center;">
+    {% include 'partials/_selector_idioma.html' %}
+</li>
         .lang-switcher {
             display: inline-flex;
             align-items: center;

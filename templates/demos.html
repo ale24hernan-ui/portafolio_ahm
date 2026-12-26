@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <!-- Declaramos el tipo de documento HTML5 para garantizar renderizado moderno en todos los navegadores -->
-<html lang="es">
+<!-- ¿Por qué?: Incluimos el selector global en el Hub de Machine Learning. -->
+<!-- ¿Para qué?: Mantener el cambio de idioma accesible en /demos. -->
+{% include 'partials/_selector_idioma.html' %}
 <head>
   <!-- Codificación UTF-8 para soportar acentos, eñes y símbolos matemáticos (ᵀ, ⁻¹, ², ≥) sin errores -->
   <meta charset="UTF-8" />

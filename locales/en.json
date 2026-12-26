@@ -1,0 +1,24 @@
+{
+  "base": {
+    "title_default": "Alejandro Monroy | Comprehensive Profile",
+    "nav_inicio": "Home",
+    "nav_tecnologia": "Technology",
+    "nav_logistica": "Logistics",
+    "nav_arte": "Art",
+    "nav_softskills": "Soft Skills",
+    "nav_contacto": "Contact",
+    "footer_tagline": "Software Engineering, Data Science, B2B Logistics Operations & Visual Synthesis.",
+    "footer_ecosistema": "Ecosystem",
+    "footer_hub": "Main Hub (100%)",
+    "footer_tec": "Tech & Data (40%)",
+    "footer_log": "Logistics & Ops (30%)",
+    "footer_arte": "Visual Synthesis (20%)",
+    "footer_soft": "Soft Skills & Culture (10%)",
+    "footer_conecta": "Connect With Me",
+    "footer_derechos": "© 2026 Alejandro Monroy. All rights reserved.",
+    "elogios": ["Great choice!", "Excellent move!", "Let's connect!"]
+  },
+  "common": {
+    "aria_selector_idioma": "Language selector"
+  }
+}

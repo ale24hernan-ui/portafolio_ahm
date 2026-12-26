@@ -1,58 +1,54 @@
-# ¿Por qué?: Importamos 'os' para leer la clave secreta desde el entorno de Render o .env.
-# ¿Para qué?: Firmar de forma segura la cookie de sesión de Flask que guarda el idioma elegido.
 import os
 import re
-
-# ¿Por qué?: Agregamos 'session' a tus imports existentes de Flask.
-# ¿Para qué?: Recordar si el visitante eligió 'es', 'en' o 'fr' mientras navega entre tus distintas páginas.
 from flask import Flask, render_template, request, jsonify, abort, redirect, url_for, session
 
 from plantillas_catalogo import CATALOGO_PLANTILLAS, obtener_nichos_activos
 from db_leads import registrar_lead, registrar_cotizacion
 
-# ¿Por qué?: Importamos nuestro diccionario multiidioma recién creado.
-# ¿Para qué?: Entregar los textos correspondientes al idioma activo en cada plantilla HTML.
-from traducciones import TRADUCCIONES
+# ¿Por qué?: Importamos nuestro nuevo servicio i18n desde services/i18n.py (reemplaza a traducciones.py).
+# ¿Para qué?: Leer los archivos locales/*.json con respaldo automático en cascada (ES -> EN -> FR).
+from services.i18n import IDIOMAS_VALIDOS, obtener_textos
 
 app = Flask(__name__)
 
-# ¿Por qué?: Configuramos app.secret_key leyendo SECRET_KEY del entorno con un respaldo seguro.
-# ¿Para qué?: Es un requisito obligatorio de Flask para poder usar session['lang'] sin lanzar RuntimeError.
+# ¿Por qué?: Clave secreta para firmar cookies de sesión (en Render puedes definir SECRET_KEY en Environment Variables).
+# ¿Para qué?: Mantener persistente session['lang'] entre todas las rutas de soymonroy.com.
 app.secret_key = os.getenv("SECRET_KEY", "soymonroy-i18n-clave-segura-2026")
 
 
 # =========================================================
-# MOTOR GLOBAL DE INTERNACIONALIZACIÓN (ES / EN / FR)
+# MOTOR GLOBAL DE INTERNACIONALIZACIÓN (FASE 0)
 # =========================================================
 
-# ¿Por qué?: Usamos el decorador @app.context_processor de Flask.
-# ¿Para qué?: Inyectar automáticamente las variables 'lang' y 't' en TODAS las plantillas HTML sin repetir código en cada ruta.
+# ¿Por qué?: Decorador @app.before_request que se ejecuta automáticamente ANTES de cualquier ruta.
+# ¿Para qué?: Si compartes 'soymonroy.com/tecnologia?lang=fr' en tu CV de Canadá, fija francés al primer clic y lo recuerda en todo el sitio.
+@app.before_request
+def capturar_idioma_url():
+    lang_url = request.args.get("lang", "").strip().lower()
+    if lang_url in IDIOMAS_VALIDOS:
+        session["lang"] = lang_url
+
+
+# ¿Por qué?: Decorador @app.context_processor que inyecta variables globales a todas las plantillas Jinja2.
+# ¿Para qué?: Que tanto base.html como apex_resultados.html, demos.html y creatupaginaweb reciban 'lang' y 't' automáticamente.
 @app.context_processor
 def inyectar_idioma():
-    # ¿Por qué?: Leemos el idioma guardado en sesión; si es la primera visita, usamos 'es' por defecto.
-    # ¿Para qué?: Garantizar que siempre exista un idioma válido aunque el usuario entre por primera vez.
-    lang = session.get("lang", "es")
-    if lang not in TRADUCCIONES:
-        lang = "es"
-    # ¿Por qué?: Devolvemos un diccionario con el código actual ('lang') y sus textos ('t').
-    # ¿Para qué?: Que en cualquier HTML puedas escribir {{ t['nav_tecnologia'] }} o verificar {% if lang == 'fr' %}.
+    lang_actual, textos = obtener_textos(session.get("lang", "es"))
     return {
-        "lang": lang,
-        "t": TRADUCCIONES[lang]
+        "lang": lang_actual,
+        "t": textos
     }
 
 
-# ¿Por qué?: Creamos una ruta dedicada para cambiar el idioma al hacer clic en ES, EN o FR.
-# ¿Para qué?: Guardar la preferencia en sesión y regresar al usuario exactamente a la página donde estaba.
+# ¿Por qué?: Ruta dedicada para los botones ES | EN | FR de _selector_idioma.html.
+# ¿Para qué?: Actualizar el idioma en sesión y devolver al visitante exactamente a la ruta donde hizo clic.
 @app.route('/idioma/<lang>')
 def cambiar_idioma(lang):
-    # ¿Por qué?: Validamos que el parámetro exista dentro de nuestro diccionario oficial.
-    # ¿Para qué?: Proteger el servidor si alguien intenta escribir una URL inventada como /idioma/xyz.
-    if lang in TRADUCCIONES:
+    if lang in IDIOMAS_VALIDOS:
         session["lang"] = lang
 
-    # ¿Por qué?: Leemos el parámetro ?next= enviado por el botón y validamos que sea una ruta interna (empieza con '/').
-    # ¿Para qué?: Devolver al visitante a la misma sección (ej. /tecnologia) evitando vulnerabilidades de redirección externa.
+    # ¿Por qué?: Validamos que 'next' sea una ruta relativa interna (empieza con '/' y no con '//').
+    # ¿Para qué?: Proteger contra redirecciones abiertas (Open Redirect) manteniendo navegación fluida.
     next_url = request.args.get("next", "")
     if not next_url.startswith("/") or next_url.startswith("//"):
         next_url = url_for("home")

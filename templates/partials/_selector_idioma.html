@@ -1,0 +1,50 @@
+<!-- ========================================================================= -->
+<!-- PARCIAL REUTILIZABLE: templates/partials/_selector_idioma.html            -->
+<!-- ¿Por qué?: Escribimos la cápsula ES | EN | FR una sola vez en todo el proyecto. -->
+<!-- ¿Para qué?: Insertarla con una línea {% include %} en base.html, /apex-resultados, /demos y /creatupaginaweb. -->
+<!-- ========================================================================= -->
+
+<!-- ¿Por qué?: Estilos encapsulados con prefijo 'sm-lang-' para no chocar con ningún CSS existente. -->
+<!-- ¿Para qué?: Garantizar que la cápsula se vea igual en páginas con styles.css y en páginas independientes. -->
+<style>
+    .sm-lang-switcher {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 6px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.55);
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        backdrop-filter: blur(8px);
+        flex-shrink: 0;
+    }
+    .sm-lang-btn {
+        font-family: inherit;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        padding: 4px 9px;
+        border-radius: 999px;
+        text-decoration: none;
+        color: #cbd5e1;
+        line-height: 1.2;
+        transition: color 0.2s ease, background 0.2s ease;
+    }
+    .sm-lang-btn:hover {
+        color: #facc15;
+    }
+    /* ¿Por qué?: Relleno en Amarillo Carreras y texto oscuro para el idioma actualmente activo. */
+    /* ¿Para qué?: Dar claridad visual inmediata sobre qué idioma está seleccionado en cualquier ruta. */
+    .sm-lang-btn.sm-lang-active {
+        background: #facc15;
+        color: #0b0d12 !important;
+    }
+</style>
+
+<!-- ¿Por qué?: Pasamos next=request.path (y NO request.full_path) a la ruta cambiar_idioma. -->
+<!-- ¿Para qué?: Regresar exactamente a la misma vista limpia sin arrastrar un ?lang= anterior que sobrescriba el cambio. -->
+<div class="sm-lang-switcher" role="group" aria-label="{{ t['common']['aria_selector_idioma'] }}">
+    <a href="{{ url_for('cambiar_idioma', lang='es', next=request.path) }}" class="sm-lang-btn {{ 'sm-lang-active' if lang == 'es' else '' }}">ES</a>
+    <a href="{{ url_for('cambiar_idioma', lang='en', next=request.path) }}" class="sm-lang-btn {{ 'sm-lang-active' if lang == 'en' else '' }}">EN</a>
+    <a href="{{ url_for('cambiar_idioma', lang='fr', next=request.path) }}" class="sm-lang-btn {{ 'sm-lang-active' if lang == 'fr' else '' }}">FR</a>
+</div>
