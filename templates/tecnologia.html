@@ -7,6 +7,93 @@
 {% block title %}Alejandro Monroy | 40% Tecnología con Propósito, Software & Datos{% endblock %}
 
 {% block content %}
+<!-- ¿Por qué?: Declaramos estilos locales únicamente para los botones de acción dentro de las tarjetas de proyectos. -->
+<!-- ¿Para qué?: Alinear visualmente las tarjetas (botones siempre al fondo) y agregar interactividad sin alterar styles.css global. -->
+<style>
+    /* ¿Por qué?: Convertimos cada tarjeta de proyecto en contenedor flexbox vertical. */
+    /* ¿Para qué?: Empujar los botones de acción siempre al borde inferior y mantener todas las tarjetas simétricas. */
+    .project-card-flex {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    /* ¿Por qué?: Contenedor flexible para los botones de enlace de cada proyecto. */
+    /* ¿Para qué?: Separar visualmente los tags tecnológicos del botón principal de acción. */
+    .project-actions {
+        margin-top: 1.4rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    /* ¿Por qué?: Estilo base del botón principal en Amarillo Carreras. */
+    /* ¿Para qué?: Guiar la vista del reclutador o cliente hacia la prueba en vivo (conversión directa). */
+    .btn-project-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.65rem 1.15rem;
+        border-radius: 10px;
+        background: var(--accent-yellow);
+        color: #0b0d12;
+        font-weight: 700;
+        font-size: 0.88rem;
+        text-decoration: none;
+        transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    /* ¿Por qué?: Micro-animación de elevación y brillo amarillo al pasar el cursor. */
+    /* ¿Para qué?: Reforzar la sensación táctil e interactiva de tu marca personal. */
+    .btn-project-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(245, 197, 24, 0.28);
+    }
+
+    /* ¿Por qué?: Variante cristal/contorno para enlaces externos de proyectos clientes. */
+    /* ¿Para qué?: Diferenciar visualmente tus plataformas insignia propias de los despliegues de clientes. */
+    .btn-project-outline {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.65rem 1.15rem;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(245, 197, 24, 0.45);
+        color: var(--accent-yellow);
+        font-weight: 700;
+        font-size: 0.88rem;
+        text-decoration: none;
+        transition: transform 0.18s ease, background 0.2s ease;
+    }
+
+    .btn-project-outline:hover {
+        transform: translateY(-2px);
+        background: rgba(245, 197, 24, 0.12);
+    }
+
+    /* ¿Por qué?: Etiqueta sutil de estado en vivo junto al encabezado del proyecto. */
+    /* ¿Para qué?: Comunicar de inmediato que no son conceptos en papel, sino sistemas en producción. */
+    .live-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        padding: 0.2rem 0.65rem;
+        border-radius: 999px;
+        background: rgba(16, 185, 129, 0.14);
+        color: #34D399;
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        margin-bottom: 0.6rem;
+        width: fit-content;
+    }
+</style>
+
 <!-- ========================================= -->
 <!-- ENCABEZADO DE LA SECCIÓN TECNOLOGÍA (40%) -->
 <!-- ========================================= -->
@@ -20,7 +107,7 @@
         <h1>Ingeniería de Software & <span>Empatía Digital</span></h1>
         <h2>Reducir la Fricción Tecnológica para Facilitarle la Vida a las Personas</h2>
         <!-- ¿Por qué?: Incorporamos tu reflexión sobre el privilegio tecnológico directamente en el manifiesto de esta vista. -->
-        <!-- ¿Para qué?: Diferenciarte del 99% de los programadores: tú programas para derribar barreras humanas. -->
+        <!-- ¿Para qué?: Diferenciarte mostrando que construyes software para derribar barreras humanas. -->
         <p style="margin-bottom: 0;">
             Para quien creció entre código y pantallas, leer un correo, estructurar un archivo o usar un sistema es tan natural como respirar; pero comprendí que esa facilidad es un privilegio que no todos tuvieron. Aplico todo lo que aprendo en ingeniería de software y ciencia de datos para acortar la distancia entre el punto A y el punto B, haciendo que la tecnología trabaje a favor de las personas y no al revés.
         </p>
@@ -28,80 +115,151 @@
 </section>
 
 <!-- ========================================= -->
-<!-- BLOQUE 1: ARQUITECTURA CON PROPÓSITO      -->
+<!-- BLOQUE 1: SISTEMAS EN PRODUCCIÓN (4 CASOS) -->
 <!-- ========================================= -->
 <section class="skills-section bg-alt">
     <div class="section-container">
         <h2 class="section-title">Sistemas Creados para Ayudar a Personas Reales</h2>
 
-        <div class="detailed-cards-grid">
+        <!-- ¿Por qué?: Cuadrícula de 2 columnas en escritorio (auto-fit) para que los 4 proyectos luzcan balanceados 2x2. -->
+        <!-- ¿Para qué?: Evitar que una tarjeta quede "huérfana" al pasar de 3 a 4 casos de estudio. -->
+        <div class="detailed-cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));">
 
-            <!-- PROYECTO 1: PROYECTO GRAN BLANCO (APEX) REENFOCADO EN EMPATÍA HUMANA -->
-            <!-- ¿Por qué?: Eliminamos la mención a TSA Comercial y presentamos Gran Blanco como tu iniciativa personal para democratizar la tecnología en el trabajo. -->
-            <!-- ¿Para qué?: Destacar el valor humano de tu arquitectura (reducir movimientos del punto A al B para jefes y subordinados) manteniendo todo el peso técnico de tu stack. -->
-            <article class="skill-category glass-panel-alt">
-                <h3>Proyecto Gran Blanco (Asistente Operativo Híbrido APEX)</h3>
-                <p class="project-date">Iniciativa Personal de Automatización • Arquitectura ERP/CRM</p>
-                <p class="project-description">
-                    Proyecto personal nacido al observar la brecha digital en el entorno laboral: donde antes una persona sufría con múltiples pasos técnicos para redactar un correo, consultar información o generar un documento, diseñé a <strong>APEX</strong> para reducir al mínimo los movimientos necesarios entre el punto A y el punto B, aliviando la carga operativa de mis compañeros y entregando certidumbre inmediata a mis líderes.
-                </p>
-                <ul class="project-impact">
-                    <li><strong>Puente Accesible por WhatsApp:</strong> Orquestación autohospedada en Docker y n8n conectada a WhatsApp Business Cloud API oficial, llevando funciones complejas a la aplicación que todos ya saben usar.</li>
-                    <li><strong>Inteligencia Invisible:</strong> Clasificador de red silencioso con IA que interpreta la intención del usuario en JSON puro y automatiza la generación de documentos con Gotenberg (100% open-source) y PostgreSQL.</li>
-                </ul>
-                <div class="tech-stack-tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">n8n</span>
-                    <span class="tag">Docker</span>
-                    <span class="tag">PostgreSQL</span>
-                    <span class="tag">WhatsApp Cloud API</span>
-                    <span class="tag">ERP REST API</span>
-                    <span class="tag">Gotenberg</span>
+            <!-- PROYECTO 1: PROYECTO GRAN BLANCO (APEX) + REDIRECCIÓN A RESULTADOS AUDITADOS -->
+            <!-- ¿Por qué?: Presentamos Gran Blanco con sus métricas públicas reales y un botón directo al dashboard interactivo. -->
+            <!-- ¿Para qué?: Demostrar ROI auditado (+115.7% neto y 87.2% menos tiempo) sin exponer datos confidenciales de tu empleador. -->
+            <article class="skill-category glass-panel-alt project-card-flex">
+                <div>
+                    <span class="live-pill"><i class="ph ph-chart-line-up"></i> Caso Auditado en Producción</span>
+                    <h3>Proyecto Gran Blanco (Asistente Operativo Híbrido APEX)</h3>
+                    <p class="project-date">Iniciativa Personal de Automatización • Arquitectura ERP/CRM</p>
+                    <p class="project-description">
+                        Proyecto personal nacido al observar la brecha digital en la operación mayorista B2B: diseñé a <strong>APEX</strong> sobre infraestructura propia ($0 CAPEX) para reducir al mínimo los pasos entre el punto A y el punto B mediante WhatsApp y correo, logrando <strong>+115.7% de ROI neto auditado</strong> y <strong>87.2% de reducción real de tiempo</strong>.
+                    </p>
+                    <ul class="project-impact">
+                        <li><strong>Puente Accesible por WhatsApp:</strong> Orquestación autohospedada en Docker y n8n conectada a WhatsApp Business Cloud API oficial con entrada por notas de voz y listas.</li>
+                        <li><strong>Inteligencia Invisible y Auditada:</strong> Clasificador de IA en JSON puro, generación de documentos con Gotenberg y telemetría real en PostgreSQL (+41 horas liberadas al equipo).</li>
+                    </ul>
+                    <div class="tech-stack-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">n8n</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">WhatsApp Cloud API</span>
+                        <span class="tag">Gotenberg</span>
+                    </div>
+                </div>
+                <!-- ¿Por qué?: Usamos url_for('apex_resultados') de Jinja2 en lugar de escribir la URL a mano. -->
+                <!-- ¿Para qué?: Asegurar que el enlace jamás se rompa si en el futuro cambias la ruta en app.py. -->
+                <div class="project-actions">
+                    <a href="{{ url_for('apex_resultados') }}" class="btn-project-primary">
+                        <i class="ph ph-presentation-chart"></i>
+                        <span>Ver Resultados y ROI de APEX</span>
+                    </a>
                 </div>
             </article>
 
-            <!-- PROYECTO 2: ART-TOURS TRANSFER (ATT) -->
-            <!-- ¿Por qué?: Enfocamos también ATT en cómo simplifica la operación real de transporte. -->
-            <!-- ¿Para qué?: Mantener un hilo conductor coherente de tecnología al servicio de las personas. -->
-            <article class="skill-category glass-panel-alt">
-                <h3>Art-Tours Transfer (SaaS Logístico B2B)</h3>
-                <p class="project-date">2026 | Plataforma de Gestión y Transporte</p>
-                <p class="project-description">
-                    Plataforma web y sistema SaaS de reservas y logística de transporte turístico e interurbano, creado para simplificar el control de unidades en ruta y automatizar confirmaciones sin papeleo manual.
-                </p>
-                <ul class="project-impact">
-                    <li>Arquitectura backend construida con Python y Flask servida mediante Gunicorn en Render.</li>
-                    <li>Generación instantánea de comprobantes y disparo de eventos por webhooks hacia flujos automatizados en n8n.</li>
-                    <li>Base de datos relacional en PostgreSQL e interfaz ágil en Vanilla JavaScript.</li>
-                </ul>
-                <div class="tech-stack-tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">Flask</span>
-                    <span class="tag">PostgreSQL</span>
-                    <span class="tag">Gunicorn</span>
-                    <span class="tag">Render</span>
-                    <span class="tag">Vanilla JS</span>
+            <!-- PROYECTO 2: SOYMONROY.COM/CREATUPAGINAWEB (MOTOR INTERACTIVO) -->
+            <!-- ¿Por qué?: Integramos tu propio producto SaaS de generación de vistas previas web como caso de arquitectura full-stack. -->
+            <!-- ¿Para qué?: Demostrar diseño orientado a conversión, captura segura de leads en PostgreSQL y arquitectura escalable por catálogo. -->
+            <article class="skill-category glass-panel-alt project-card-flex">
+                <div>
+                    <span class="live-pill"><i class="ph ph-sparkle"></i> Demo Interactiva en Vivo</span>
+                    <h3>SoyMonroy Web — Generador de Sitios en 30 Segundos</h3>
+                    <p class="project-date">2026 | Producto Digital Propio (/creatupaginaweb)</p>
+                    <p class="project-description">
+                        Motor escalable que permite a dueños de negocios visualizar al instante una muestra real y personalizada de su propia página web ingresando únicamente 4 datos, sin fricción técnica y con enfoque Mobile-First.
+                    </p>
+                    <ul class="project-impact">
+                        <li><strong>Arquitectura Basada en Catálogo:</strong> Rutas dinámicas en Flask (`/creatupaginaweb/<nicho>/<variante>`) listas para escalar nichos y pruebas A/B sin duplicar código.</li>
+                        <li><strong>Ingeniería de Datos y Seguridad:</strong> Persistencia en PostgreSQL (Neon) con protección anti-bots (honeypot), blindaje contra SQL Injection, extracción de LADA y analítica GA4 + Clarity.</li>
+                    </ul>
+                    <div class="tech-stack-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Flask</span>
+                        <span class="tag">PostgreSQL (Neon)</span>
+                        <span class="tag">Vanilla JS</span>
+                        <span class="tag">GA4 & Clarity</span>
+                    </div>
+                </div>
+                <!-- ¿Por qué?: Enlace interno dinámico hacia la ruta creatupaginaweb_index definida en app.py. -->
+                <!-- ¿Para qué?: Permitir que cualquier visitante pruebe el generador de inmediato. -->
+                <div class="project-actions">
+                    <a href="{{ url_for('creatupaginaweb_index') }}" class="btn-project-primary">
+                        <i class="ph ph-magic-wand"></i>
+                        <span>Probar Generador en Vivo</span>
+                    </a>
                 </div>
             </article>
 
-            <!-- PROYECTO 3: BRAVE POWER STUDIO & CONSULTORÍA -->
-            <article class="skill-category glass-panel-alt">
-                <h3>Brave Power Studio & Soluciones Digitales</h3>
-                <p class="project-date">2026 | Clientes Privados (Xalapa / Cancún)</p>
-                <p class="project-description">
-                    Desarrollo de plataforma web y sistema de administración de reservas para estudio de entrenamiento en Xalapa, Veracruz, además de soluciones digitales para marcas independientes, ahorrando horas de gestión manual a sus fundadores.
-                </p>
-                <ul class="project-impact">
-                    <li>Flujos de agendamiento intuitivos integrados con avisos automatizados por WhatsApp.</li>
-                    <li>Diseño responsivo pensado para que cualquier usuario reserve en segundos desde su teléfono.</li>
-                </ul>
-                <div class="tech-stack-tags">
-                    <span class="tag">HTML5</span>
-                    <span class="tag">CSS3</span>
-                    <span class="tag">JavaScript</span>
-                    <span class="tag">Flask</span>
-                    <span class="tag">WhatsApp Workflows</span>
+            <!-- PROYECTO 3: ART-TOURS TRANSFER (ATT) + ENLACE EN PRODUCCIÓN -->
+            <!-- ¿Por qué?: Vinculamos la tarjeta con la plataforma real desplegada en Render. -->
+            <!-- ¿Para qué?: Ofrecer evidencia tangible de tu trabajo en sistemas logísticos B2B con PostgreSQL. -->
+            <article class="skill-category glass-panel-alt project-card-flex">
+                <div>
+                    <span class="live-pill"><i class="ph ph-globe"></i> En Producción</span>
+                    <h3>Art-Tours Transfer (SaaS Logístico B2B)</h3>
+                    <p class="project-date">2026 | Plataforma de Gestión y Transporte Turístico</p>
+                    <p class="project-description">
+                        Plataforma web y sistema SaaS de reservas y logística de transporte turístico e interurbano en Cancún y la Riviera Maya, creado para simplificar el control de unidades en ruta y automatizar confirmaciones sin papeleo manual.
+                    </p>
+                    <ul class="project-impact">
+                        <li>Arquitectura backend construida con Python y Flask servida mediante Gunicorn en Render.</li>
+                        <li>Generación instantánea de comprobantes y disparo de eventos hacia flujos automatizados.</li>
+                        <li>Base de datos relacional migrada a PostgreSQL (Neon) e interfaz ágil en Vanilla JavaScript.</li>
+                    </ul>
+                    <div class="tech-stack-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Flask</span>
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">Gunicorn</span>
+                        <span class="tag">Render</span>
+                        <span class="tag">Vanilla JS</span>
+                    </div>
                 </div>
+                <!-- ¿Por qué?: target="_blank" y rel="noopener noreferrer" para abrir el sitio externo de forma segura. -->
+                <!-- ¿Para qué?: Que el visitante explore Art-Tours Transfer sin cerrar la pestaña de tu portafolio. -->
+                <div class="project-actions">
+                    <a href="https://art-tours-transfer.onrender.com" target="_blank" rel="noopener noreferrer" class="btn-project-outline">
+                        <i class="ph ph-arrow-square-out"></i>
+                        <span>Visitar Art-Tours Transfer</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- PROYECTO 4: BRAVE POWER STUDIO + ENLACE EN PRODUCCIÓN -->
+            <!-- ¿Por qué?: Destacamos el proyecto real de cliente en Xalapa con su propio acceso directo. -->
+            <!-- ¿Para qué?: Mostrar versatilidad entre software logístico B2B y plataformas de experiencia de usuario/reservas. -->
+            <article class="skill-category glass-panel-alt project-card-flex">
+                <div>
+                    <span class="live-pill"><i class="ph ph-globe"></i> Cliente Privado</span>
+                    <h3>Brave Power Studio & Soluciones Digitales</h3>
+                    <p class="project-date">2026 | Estudio de Indoor Cycling & Wellness (Xalapa)</p>
+                    <p class="project-description">
+                        Desarrollo de plataforma web y experiencia de reservas para estudio de entrenamiento y sound healing en Xalapa, Veracruz, ahorrando horas de gestión manual a su fundadora y mejorando la conversión desde dispositivos móviles.
+                    </p>
+                    <ul class="project-impact">
+                        <li>Flujos de agendamiento intuitivos integrados con avisos y seguimiento por WhatsApp.</li>
+                        <li>Diseño responsivo enfocado en velocidad de carga para reservar en segundos desde el teléfono.</li>
+                    </ul>
+                    <div class="tech-stack-tags">
+                        <span class="tag">HTML5</span>
+                        <span class="tag">CSS3</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Flask</span>
+                        <span class="tag">WhatsApp Workflows</span>
+                    </div>
+                </div>
+                <!-- ¿Por qué?: Reemplaza el href="#" con la URL exacta en vivo de Brave Power Studio antes de subir a GitHub. -->
+                <!-- ¿Para qué?: Llevar al visitante directamente al sitio publicado del cliente en una nueva pestaña. -->
+                <!-- ¿Por qué?: Conectamos el botón con la URL oficial en producción de Brave Power Studio en Render. -->
+<!-- ¿Para qué?: Permitir que cualquier visitante valide tu trabajo en vivo en una pestaña nueva sin salir de soymonroy.com. -->
+<div class="project-actions">
+    <a href="https://bravepowerstudio.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn-project-outline">
+        <i class="ph ph-arrow-square-out"></i>
+        <span>Visitar Brave Power Studio</span>
+    </a>
+</div>
             </article>
 
         </div>
@@ -114,6 +272,15 @@
 <section class="skills-section">
     <div class="section-container">
         <h2 class="section-title">Ciencia de Datos & Machine Learning</h2>
+
+        <!-- ¿Por qué?: Agregamos una barra de acceso directo hacia tu Hub interactivo /demos. -->
+        <!-- ¿Para qué?: Permitir que reclutadores prueben tus modelos en vivo (ofuscación matricial y k-NN) sin salir de soymonroy.com. -->
+        <div style="text-align: center; margin-bottom: 2.2rem;">
+            <a href="{{ url_for('ml_demos_hub') }}" class="btn-project-primary">
+                <i class="ph ph-flask"></i>
+                <span>Abrir Laboratorio Interactivo de ML (/demos)</span>
+            </a>
+        </div>
 
         <div class="detailed-cards-grid">
 

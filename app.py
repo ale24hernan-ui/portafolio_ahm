@@ -1,20 +1,63 @@
-# ¿Por qué?: Importamos re para validar los 10 dígitos del teléfono en el backend.
-# ¿Para qué?: No confiar únicamente en la validación del navegador y proteger la calidad de datos en PostgreSQL.
+# ¿Por qué?: Importamos 'os' para leer la clave secreta desde el entorno de Render o .env.
+# ¿Para qué?: Firmar de forma segura la cookie de sesión de Flask que guarda el idioma elegido.
+import os
 import re
 
-# ¿Por qué?: Ampliamos los imports de Flask con request, jsonify, abort y redirect/url_for.
-# ¿Para qué?: Recibir JSON desde el formulario, responder códigos HTTP limpios y enrutar variantes dinámicamente.
-from flask import Flask, render_template, request, jsonify, abort, redirect, url_for
+# ¿Por qué?: Agregamos 'session' a tus imports existentes de Flask.
+# ¿Para qué?: Recordar si el visitante eligió 'es', 'en' o 'fr' mientras navega entre tus distintas páginas.
+from flask import Flask, render_template, request, jsonify, abort, redirect, url_for, session
 
-# ¿Por qué?: Importamos nuestro catálogo central y la capa de base de datos.
-# ¿Para qué?: Mantener la lógica de negocio y el acceso SQL desacoplados del controlador de rutas.
 from plantillas_catalogo import CATALOGO_PLANTILLAS, obtener_nichos_activos
 from db_leads import registrar_lead, registrar_cotizacion
 
-# ¿Por qué?: Instanciamos la aplicación pasando __name__ como argumento.
-# ¿Para qué?: Para que Flask identifique la raíz del proyecto y localice automáticamente las carpetas 'templates' y 'static'.
+# ¿Por qué?: Importamos nuestro diccionario multiidioma recién creado.
+# ¿Para qué?: Entregar los textos correspondientes al idioma activo en cada plantilla HTML.
+from traducciones import TRADUCCIONES
+
 app = Flask(__name__)
 
+# ¿Por qué?: Configuramos app.secret_key leyendo SECRET_KEY del entorno con un respaldo seguro.
+# ¿Para qué?: Es un requisito obligatorio de Flask para poder usar session['lang'] sin lanzar RuntimeError.
+app.secret_key = os.getenv("SECRET_KEY", "soymonroy-i18n-clave-segura-2026")
+
+
+# =========================================================
+# MOTOR GLOBAL DE INTERNACIONALIZACIÓN (ES / EN / FR)
+# =========================================================
+
+# ¿Por qué?: Usamos el decorador @app.context_processor de Flask.
+# ¿Para qué?: Inyectar automáticamente las variables 'lang' y 't' en TODAS las plantillas HTML sin repetir código en cada ruta.
+@app.context_processor
+def inyectar_idioma():
+    # ¿Por qué?: Leemos el idioma guardado en sesión; si es la primera visita, usamos 'es' por defecto.
+    # ¿Para qué?: Garantizar que siempre exista un idioma válido aunque el usuario entre por primera vez.
+    lang = session.get("lang", "es")
+    if lang not in TRADUCCIONES:
+        lang = "es"
+    # ¿Por qué?: Devolvemos un diccionario con el código actual ('lang') y sus textos ('t').
+    # ¿Para qué?: Que en cualquier HTML puedas escribir {{ t['nav_tecnologia'] }} o verificar {% if lang == 'fr' %}.
+    return {
+        "lang": lang,
+        "t": TRADUCCIONES[lang]
+    }
+
+
+# ¿Por qué?: Creamos una ruta dedicada para cambiar el idioma al hacer clic en ES, EN o FR.
+# ¿Para qué?: Guardar la preferencia en sesión y regresar al usuario exactamente a la página donde estaba.
+@app.route('/idioma/<lang>')
+def cambiar_idioma(lang):
+    # ¿Por qué?: Validamos que el parámetro exista dentro de nuestro diccionario oficial.
+    # ¿Para qué?: Proteger el servidor si alguien intenta escribir una URL inventada como /idioma/xyz.
+    if lang in TRADUCCIONES:
+        session["lang"] = lang
+
+    # ¿Por qué?: Leemos el parámetro ?next= enviado por el botón y validamos que sea una ruta interna (empieza con '/').
+    # ¿Para qué?: Devolver al visitante a la misma sección (ej. /tecnologia) evitando vulnerabilidades de redirección externa.
+    next_url = request.args.get("next", "")
+    if not next_url.startswith("/") or next_url.startswith("//"):
+        next_url = url_for("home")
+
+    return redirect(next_url)
 
 # =========================================================
 # RUTAS DEL ECOSISTEMA INTEGRAL (5 VISTAS ORIGINALES)
