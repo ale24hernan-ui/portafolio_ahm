@@ -1,8 +1,9 @@
 import os
 import re
 from flask import Flask, render_template, request, jsonify, abort, redirect, url_for, session
-# ¿Por qué?: Importamos la función lectora del catálogo de certificados.
-# ¿Para qué?: Ponerla a disposición de todas las vistas sin modificar cada ruta por separado.
+# ¿Por qué?: Importamos el lector de proyectos desde nuestro catálogo central.
+# ¿Para qué?: Dibujar los proyectos y sprints ordenados por prioridad y en el idioma activo.
+from data.proyectos_catalogo import obtener_proyectos
 from data.certificados_catalogo import obtener_certificados
 from plantillas_catalogo import CATALOGO_PLANTILLAS, obtener_nichos_activos
 from db_leads import registrar_lead, registrar_cotizacion
@@ -39,9 +40,10 @@ def inyectar_idioma():
     return {
         "lang": lang_actual,
         "t": textos,
-        # ¿Por qué?: Exponemos un helper que ya conoce el idioma activo (lang_actual).
-        # ¿Para qué?: Que cualquier plantilla pueda pedir sus certificados en ES, EN o FR con una sola línea.
-        "obtener_certificados": lambda rama: obtener_certificados(rama, lang_actual)
+        "obtener_certificados": lambda rama: obtener_certificados(rama, lang_actual),
+        # ¿Por qué?: Exponemos obtener_proyectos ya ligado al idioma activo de la sesión.
+        # ¿Para qué?: Que tecnologia.html solo pida obtener_proyectos('sistemas') u obtener_proyectos('ml').
+        "obtener_proyectos": lambda cat: obtener_proyectos(cat, lang_actual)
     }
 
 # ¿Por qué?: Ruta dedicada para los botones ES | EN | FR de _selector_idioma.html.

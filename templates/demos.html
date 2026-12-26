@@ -961,9 +961,17 @@
       btn.addEventListener("click", () => activarPestana(btn.dataset.tab));
     });
 
-    // Al cargar la página, revisamos si la URL trae un hash válido (ej. #sprint15)
+    // ¿Por qué?: Leemos el hash de la URL (ej. /demos#sprint15) enviado desde las tarjetas de /tecnologia.
+    // ¿Para qué?: Activar automáticamente la demo elegida y colocar su botón en la posición #1 de la barra de pestañas.
     const initialHash = window.location.hash.replace("#", "");
     if (initialHash && document.getElementById(`tab-${initialHash}`)) {
+      const tabsNav = document.querySelector(".tabs-nav");
+      const activeBtn = document.querySelector(`.tab-btn[data-tab="${initialHash}"]`);
+      // ¿Por qué?: Usamos prepend() sobre el contenedor padre .tabs-nav.
+      // ¿Para qué?: Poner visualmente primero el proyecto seleccionado desde /tecnologia sin alterar el orden base de /demos.
+      if (tabsNav && activeBtn) {
+        tabsNav.prepend(activeBtn);
+      }
       activarPestana(initialHash);
     }
 
