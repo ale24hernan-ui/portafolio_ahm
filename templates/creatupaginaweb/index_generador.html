@@ -1,10 +1,7 @@
 <!DOCTYPE html>
-<!-- ¿Por qué?: Agrupamos el enlace de paquetes y el selector de idioma en un contenedor flex. -->
-<!-- ¿Para qué?: Mantener alineada la barra superior de /creatupaginaweb en móvil y escritorio. -->
-<div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-    <a href="#paquetes" class="cw-nav-cta">Ver Paquetes MXN</a>
-    {% include 'partials/_selector_idioma.html' %}
-</div>
+<!-- ¿Por qué?: Restauramos la etiqueta raíz <html> con idioma dinámico inyectado desde Flask. -->
+<!-- ¿Para qué?: Mantener HTML5 válido en /creatupaginaweb y habilitar la traducción nativa de navegadores. -->
+<html lang="{{ lang }}">
 <head>
     <!-- ¿Por qué?: Definimos codificación UTF-8 y viewport responsivo Mobile-First. -->
     <!-- ¿Para qué?: Garantizar acentos correctos y visualización impecable en celulares (360px-430px), donde llegará +80% del tráfico. -->
@@ -335,12 +332,17 @@
 
     <!-- ¿Por qué?: Encabezado minimalista sin enlaces a Logística, Arte o Soft Skills. -->
     <!-- ¿Para qué?: Mantener el enfoque comercial al 100% en generar la vista previa y revisar precios. -->
-    <header class="cw-topbar">
-        <a href="{{ url_for('creatupaginaweb_index') }}" class="cw-brand">
-            Soy<span>Monroy</span> Web
-        </a>
+    <!-- ¿Por qué?: Encabezado comercial minimalista con enlace a paquetes y selector global de idioma. -->
+<!-- ¿Para qué?: Mostrar la cápsula ES | EN | FR alineada a la derecha dentro de la barra superior. -->
+<header class="cw-topbar">
+    <a href="{{ url_for('creatupaginaweb_index') }}" class="cw-brand">
+        Soy<span>Monroy</span> Web
+    </a>
+    <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
         <a href="#paquetes" class="cw-nav-cta">Ver Paquetes MXN</a>
-    </header>
+        {% include 'partials/_selector_idioma.html' %}
+    </div>
+</header>
 
     <main class="cw-container">
         <!-- ========================================================= -->
