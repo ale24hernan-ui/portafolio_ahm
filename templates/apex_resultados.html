@@ -1,9 +1,7 @@
 <!doctype html>
-<!-- ¿Por qué?: Definimos el idioma español y arrancamos por defecto en data-theme="dark". -->
-<!-- ¿Para qué?: Mantener coherencia visual inmediata con el modo oscuro de soymonroy.com. -->
-<!-- ¿Por qué?: Incluimos el selector global en la barra superior de APEX. -->
-<!-- ¿Para qué?: Permitir cambiar de idioma directamente desde el dashboard de resultados. -->
-{% include 'partials/_selector_idioma.html' %}
+<!-- ¿Por qué?: Restauramos la etiqueta <html> con idioma dinámico y tema oscuro por defecto. -->
+<!-- ¿Para qué?: Activar correctamente las variables CSS de Dark Mode y mantener HTML5 válido. -->
+<html lang="{{ lang }}" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -262,12 +260,13 @@ footer a{color:var(--accent-yellow);text-decoration:none;font-weight:700}
       </div>
     </div>
     <div class="nav-controls">
-      <!-- ¿Por qué?: Enlace Jinja2 que regresa al pilar de Tecnología. -->
-      <!-- ¿Para qué?: Evitar que el visitante quede atrapado en una ruta sin salida. -->
-      <a href="{{ url_for('tecnologia') }}" class="btn">← Volver a Tecnología</a>
-      <a href="{{ url_for('creatupaginaweb_index') }}" class="btn btn-yellow">Ver Servicios Web</a>
-      <button type="button" class="btn" id="btnTheme">Cambiar Tema</button>
-    </div>
+  <a href="{{ url_for('tecnologia') }}" class="btn">← Volver a Tecnología</a>
+  <a href="{{ url_for('creatupaginaweb_index') }}" class="btn btn-yellow">Ver Servicios Web</a>
+  <button type="button" class="btn" id="btnTheme">Cambiar Tema</button>
+  <!-- ¿Por qué?: Colocamos el selector aquí dentro de la barra de controles superior. -->
+  <!-- ¿Para qué?: Integrarlo visualmente junto a los demás botones de navegación. -->
+  {% include 'partials/_selector_idioma.html' %}
+</div>
   </div>
 </header>
 

@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<!-- Declaramos el tipo de documento HTML5 para garantizar renderizado moderno en todos los navegadores -->
-<!-- ¿Por qué?: Incluimos el selector global en el Hub de Machine Learning. -->
-<!-- ¿Para qué?: Mantener el cambio de idioma accesible en /demos. -->
-{% include 'partials/_selector_idioma.html' %}
+<!-- ¿Por qué?: Restauramos la etiqueta raíz <html> con el idioma dinámico de Flask. -->
+<!-- ¿Para qué?: Garantizar HTML válido y compatibilidad con el traductor nativo del navegador. -->
+<html lang="{{ lang }}">
 <head>
   <!-- Codificación UTF-8 para soportar acentos, eñes y símbolos matemáticos (ᵀ, ⁻¹, ², ≥) sin errores -->
   <meta charset="UTF-8" />
@@ -606,14 +605,16 @@
         soymonroy.com · ML &amp; Data Labs
       </a>
       <div class="topbar-actions">
-        <!-- Botón que se actualiza dinámicamente con tu constante GITHUB_REPO_URL -->
-        <a id="githubTopLink" class="btn btn-ghost" href="https://github.com/" target="_blank" rel="noopener">
-          💻 Ver Código en GitHub
-        </a>
-        <a class="btn btn-primary" href="https://soymonroy.com" target="_blank" rel="noopener">
-          🌐 Portafolio Completo
-        </a>
-      </div>
+  <a id="githubTopLink" class="btn btn-ghost" href="https://github.com/" target="_blank" rel="noopener">
+    💻 Ver Código en GitHub
+  </a>
+  <a class="btn btn-primary" href="https://soymonroy.com" target="_blank" rel="noopener">
+    🌐 Portafolio Completo
+  </a>
+  <!-- ¿Por qué?: Colocamos el selector dentro de la barra superior de acciones. -->
+  <!-- ¿Para qué?: Mantener el botón ES | EN | FR alineado con los botones de GitHub y Portafolio. -->
+  {% include 'partials/_selector_idioma.html' %}
+</div>
     </header>
 
     <!-- =======================================================================

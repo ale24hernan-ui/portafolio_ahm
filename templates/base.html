@@ -1,60 +1,21 @@
 <!DOCTYPE html>
-<!-- ¿Por qué?: Reemplazamos el 'es' fijo por {{ lang }} inyectado desde Flask. -->
-<!-- ¿Para qué?: Indicar al navegador y a Google en qué idioma real (es, en o fr) se está sirviendo la página. -->
+<!-- ¿Por qué?: Usamos {{ lang }} inyectado por services/i18n.py a través de app.py. -->
+<!-- ¿Para qué?: Indicar a los navegadores y buscadores el idioma real activo (es, en o fr). -->
 <html lang="{{ lang }}">
 <head>
-    <!-- ¿Por qué?: Cargamos la librería de iconos vectoriales Phosphor Icons en el head maestro. -->
-    <!-- ¿Para qué?: Para que cualquier página hija pueda utilizar íconos técnicos sin volver a importar el script. -->
+    <!-- ¿Por qué?: Cargamos Phosphor Icons en el encabezado maestro. -->
+    <!-- ¿Para qué?: Permitir que todas las vistas hijas usen íconos vectoriales sin volver a importar el script. -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <!-- ¿Por qué?: Usamos {{ t['title_default'] }} como título base dinámico. -->
-    <!-- ¿Para qué?: Que el título por defecto también cambie de idioma si una vista hija no lo sobrescribe. -->
-    <title>{% block title %}{{ t['title_default'] }}{% endblock %}</title>
+    <!-- ¿Por qué?: Accedemos a t['base']['title_default'] (con el subnivel 'base' que define locales/*.json). -->
+    <!-- ¿Para qué?: Evitar errores Undefined y mostrar el título por defecto en el idioma elegido. -->
+    <title>{% block title %}{{ t['base']['title_default'] }}{% endblock %}</title>
     
-    <!-- ¿Por qué?: Usamos url_for de Flask apuntando a 'static/css/styles.css'. -->
-    <!-- ¿Para qué?: Garantizar que la hoja de estilos cargue sin importar en qué ruta esté el usuario. -->
+    <!-- ¿Por qué?: Cargamos tu hoja global de estilos usando url_for(). -->
+    <!-- ¿Para qué?: Mantener el diseño consistente sin importar la profundidad de la ruta visitada. -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
-
-    <!-- ¿Por qué?: Agregamos estilos encapsulados únicamente para el selector de idioma ES | EN | FR. -->
-    <!-- ¿Para qué?: Integrar el botón con efecto glassmorphism y Amarillo Carreras sin modificar tu styles.css global. -->
-    <style>
-        <!-- ¿Por qué?: Reutilizamos el parcial maestro del selector de idiomas. -->
-<!-- ¿Para qué?: Evitar código duplicado entre base.html y las vistas independientes. -->
-<li class="lang-switcher-item" style="display: flex; align-items: center;">
-    {% include 'partials/_selector_idioma.html' %}
-</li>
-        .lang-switcher {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 4px 6px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            backdrop-filter: blur(8px);
-        }
-        .lang-btn {
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            padding: 4px 9px;
-            border-radius: 999px;
-            text-decoration: none;
-            color: #cbd5e1;
-            transition: all 0.2s ease;
-        }
-        .lang-btn:hover {
-            color: var(--accent-yellow, #facc15);
-        }
-        /* ¿Por qué?: Resaltamos el idioma activo con relleno Amarillo Carreras y texto oscuro de alto contraste. */
-        /* ¿Para qué?: Dar retroalimentación visual instantánea de qué idioma está seleccionado. */
-        .lang-btn.lang-active {
-            background: var(--accent-yellow, #facc15);
-            color: #0b0d12 !important;
-        }
-    </style>
 
     <!-- ========================================================= -->
     <!-- TELEMETRÍA 1: GOOGLE ANALYTICS 4 (TRÁFICO Y RUTAS)        -->
@@ -93,36 +54,32 @@
                 <span class="bar"></span>
             </div>
 
-            <!-- ¿Por qué?: Reemplazamos los textos fijos del menú por claves del diccionario 't'. -->
-            <!-- ¿Para qué?: Traducir automáticamente toda la barra superior en las 5 vistas hijas desde un solo archivo. -->
+            <!-- ¿Por qué?: Todas las etiquetas leen ahora desde t['base'][...] coincidiendo 100% con locales/*.json. -->
+            <!-- ¿Para qué?: Traducir la barra superior automáticamente en ES, EN y FR desde los archivos JSON. -->
             <ul class="nav-links">
                 <li>
-                    <a href="{{ url_for('home') }}" class="{{ 'active-nav' if active_page == 'home' else '' }}">{{ t['nav_inicio'] }}</a>
+                    <a href="{{ url_for('home') }}" class="{{ 'active-nav' if active_page == 'home' else '' }}">{{ t['base']['nav_inicio'] }}</a>
                 </li>
                 <li>
-                    <a href="{{ url_for('tecnologia') }}" class="{{ 'active-nav' if active_page == 'tecnologia' else '' }}">{{ t['nav_tecnologia'] }}</a>
+                    <a href="{{ url_for('tecnologia') }}" class="{{ 'active-nav' if active_page == 'tecnologia' else '' }}">{{ t['base']['nav_tecnologia'] }}</a>
                 </li>
                 <li>
-                    <a href="{{ url_for('logistica') }}" class="{{ 'active-nav' if active_page == 'logistica' else '' }}">{{ t['nav_logistica'] }}</a>
+                    <a href="{{ url_for('logistica') }}" class="{{ 'active-nav' if active_page == 'logistica' else '' }}">{{ t['base']['nav_logistica'] }}</a>
                 </li>
                 <li>
-                    <a href="{{ url_for('arte') }}" class="{{ 'active-nav' if active_page == 'arte' else '' }}">{{ t['nav_arte'] }}</a>
+                    <a href="{{ url_for('arte') }}" class="{{ 'active-nav' if active_page == 'arte' else '' }}">{{ t['base']['nav_arte'] }}</a>
                 </li>
                 <li>
-                    <a href="{{ url_for('softskills') }}" class="{{ 'active-nav' if active_page == 'softskills' else '' }}">{{ t['nav_softskills'] }}</a>
+                    <a href="{{ url_for('softskills') }}" class="{{ 'active-nav' if active_page == 'softskills' else '' }}">{{ t['base']['nav_softskills'] }}</a>
                 </li>
                 <li>
-                    <a href="#contacto">{{ t['nav_contacto'] }}</a>
+                    <a href="#contacto">{{ t['base']['nav_contacto'] }}</a>
                 </li>
 
-                <!-- ¿Por qué?: Insertamos el selector ES | EN | FR dentro de nav-links pasando next=request.path. -->
-                <!-- ¿Para qué?: Que funcione en escritorio y dentro del menú móvil, y regrese al usuario exactamente a la vista actual. -->
-                <li class="lang-switcher-item">
-                    <div class="lang-switcher" role="group" aria-label="Selector de idioma">
-                        <a href="{{ url_for('cambiar_idioma', lang='es', next=request.path) }}" class="lang-btn {{ 'lang-active' if lang == 'es' else '' }}">ES</a>
-                        <a href="{{ url_for('cambiar_idioma', lang='en', next=request.path) }}" class="lang-btn {{ 'lang-active' if lang == 'en' else '' }}">EN</a>
-                        <a href="{{ url_for('cambiar_idioma', lang='fr', next=request.path) }}" class="lang-btn {{ 'lang-active' if lang == 'fr' else '' }}">FR</a>
-                    </div>
+                <!-- ¿Por qué?: Incluimos el parcial reutilizable DENTRO del <ul> (y nunca dentro de <style>). -->
+                <!-- ¿Para qué?: Renderizar la cápsula ES | EN | FR alineada con el menú en escritorio y en móvil. -->
+                <li class="lang-switcher-item" style="display: flex; align-items: center;">
+                    {% include 'partials/_selector_idioma.html' %}
                 </li>
             </ul>
         </nav>
@@ -142,20 +99,20 @@
         <div class="footer-container">
             <div class="footer-brand">
                 <h3>Alejandro Monroy</h3>
-                <p>{{ t['footer_tagline'] }}</p>
+                <p>{{ t['base']['footer_tagline'] }}</p>
             </div>
 
             <div class="footer-links">
-                <h4>{{ t['footer_ecosistema'] }}</h4>
-                <a href="{{ url_for('home') }}">{{ t['footer_hub'] }}</a>
-                <a href="{{ url_for('tecnologia') }}">{{ t['footer_tec'] }}</a>
-                <a href="{{ url_for('logistica') }}">{{ t['footer_log'] }}</a>
-                <a href="{{ url_for('arte') }}">{{ t['footer_arte'] }}</a>
-                <a href="{{ url_for('softskills') }}">{{ t['footer_soft'] }}</a>
+                <h4>{{ t['base']['footer_ecosistema'] }}</h4>
+                <a href="{{ url_for('home') }}">{{ t['base']['footer_hub'] }}</a>
+                <a href="{{ url_for('tecnologia') }}">{{ t['base']['footer_tec'] }}</a>
+                <a href="{{ url_for('logistica') }}">{{ t['base']['footer_log'] }}</a>
+                <a href="{{ url_for('arte') }}">{{ t['base']['footer_arte'] }}</a>
+                <a href="{{ url_for('softskills') }}">{{ t['base']['footer_soft'] }}</a>
             </div>
 
             <div class="footer-social">
-                <h4>{{ t['footer_conecta'] }}</h4>
+                <h4>{{ t['base']['footer_conecta'] }}</h4>
                 <div class="card">
                     <a class="socialContainer containerLinkedin" href="https://www.linkedin.com/in/alejandro-hernandez-monroy/" target="_blank" rel="noopener noreferrer" title="LinkedIn">
                         <svg viewBox="0 0 448 512" class="socialSvg">
@@ -184,20 +141,19 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>{{ t['footer_derechos'] }}</p>
+            <p>{{ t['base']['footer_derechos'] }}</p>
         </div>
     </footer>
 
-    <!-- ¿Por qué?: Inyectamos los textos de las chispas como JSON seguro (mismo patrón limpio que usaste en index_generador.html). -->
-    <!-- ¿Para qué?: Evitar mezclar sintaxis Jinja2 dentro de código JavaScript y mantener el editor VS Code sin advertencias. -->
-    <script id="datos-elogios" type="application/json">{{ t['elogios'] | tojson }}</script>
+    <!-- ¿Por qué?: Corregimos a t['base']['elogios'] para que tojson reciba una lista real y NO Undefined. -->
+    <!-- ¿Para qué?: Eliminar la causa exacta del Error 500 al renderizar cualquier página que extienda base.html. -->
+    <script id="datos-elogios" type="application/json">{{ t['base']['elogios'] | tojson }}</script>
 
     <!-- ========================================= -->
     <!-- SCRIPTS GLOBALES (MENÚ MÓVIL Y CHISPAS)   -->
     <!-- ========================================= -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            
             // --- 1. LÓGICA DEL MENÚ HAMBURGUESA ---
             const mobileMenu = document.getElementById('mobile-menu');
             const navLinks = document.querySelector('.nav-links');
@@ -216,8 +172,6 @@
 
             // --- 2. LÓGICA DE BOTONES DE CONTACTO CON EXPLOSIÓN DE CHISPAS Y TELEMETRÍA ---
             const botonesContacto = document.querySelectorAll('.btn-contacto-animado');
-            // ¿Por qué?: Leemos el arreglo de elogios traducidos desde el tag JSON de arriba.
-            // ¿Para qué?: Que al hacer clic en WhatsApp la animación salude en español, inglés o francés según el idioma activo.
             const elogios = JSON.parse(document.getElementById('datos-elogios').textContent);
 
             botonesContacto.forEach(boton => {
