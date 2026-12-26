@@ -1,10 +1,8 @@
-<!-- ¿Por qué?: Declaramos extends 'base.html' en la primera línea. -->
-<!-- ¿Para qué?: Indicarle a Jinja2 que esta vista debe montarse dentro del marco maestro (header y footer) de base.html. -->
+<!-- ¿Por qué?: Heredamos la estructura maestra de base.html (header, footer y selector de idioma). -->
+<!-- ¿Para qué?: Mantener una sola plantilla para los 3 idiomas sin duplicar archivos HTML. -->
 {% extends 'base.html' %}
 
-<!-- ¿Por qué?: Sobrescribimos el bloque title. -->
-<!-- ¿Para qué?: Mostrar tu posicionamiento integral en la pestaña principal del navegador. -->
-{% block title %}Alejandro Monroy | Ecosistema Profesional Íntegro{% endblock %}
+{% block title %}{{ t['index']['title'] }}{% endblock %}
 
 {% block content %}
 <!-- ========================================= -->
@@ -12,53 +10,47 @@
 <!-- ========================================= -->
 <section id="hero" class="hero-section">
     <div class="glass-panel hero-glass">
-        
         <!-- COLUMNA IZQUIERDA: COMPOSICIÓN DEL PERFIL (40 / 30 / 20 / 10) -->
         <div class="hero-metrics">
-            <h3 class="metrics-title">Composición del Perfil</h3>
+            <h3 class="metrics-title">{{ t['index']['metrics_title'] }}</h3>
             <div class="composition-container">
-                
-                <!-- ¿Por qué?: Contenedor del anillo gobernado por conic-gradient en CSS y clases dinámicas JS. -->
-                <!-- ¿Para qué?: Iluminar individualmente el segmento activo mientras el resto se atenúa al pasar el cursor. -->
                 <div class="composition-chart" id="profile-ring">
                     <div class="composition-inner">
                         <span class="composition-total" id="ring-percent">100%</span>
-                        <span class="composition-label" id="ring-label">Íntegro</span>
+                        <span class="composition-label" id="ring-label">{{ t['index']['ring_default_label'] }}</span>
                     </div>
                 </div>
 
-                <!-- ¿Por qué?: Cada elemento de la leyenda ahora apunta con url_for() a su propia ruta de Flask. -->
-                <!-- ¿Para qué?: Convertir la leyenda del gráfico en un menú interactivo hacia las 4 dimensiones de tu perfil. -->
                 <div class="composition-legend">
                     <a href="{{ url_for('tecnologia') }}" class="legend-item" id="legend-tech">
                         <span class="legend-color tech-color"></span>
                         <div class="legend-text">
-                            <span class="legend-title">40% Software & Datos</span>
-                            <span class="legend-desc">Python, SQL, Docker, n8n, ML</span>
+                            <span class="legend-title">{{ t['index']['legend_tech_title'] }}</span>
+                            <span class="legend-desc">{{ t['index']['legend_tech_desc'] }}</span>
                         </div>
                     </a>
 
                     <a href="{{ url_for('logistica') }}" class="legend-item" id="legend-log">
                         <span class="legend-color log-color"></span>
                         <div class="legend-text">
-                            <span class="legend-title">30% Logística B2B</span>
-                            <span class="legend-desc">Almacén Mayorista, Supply Chain, KPIs</span>
+                            <span class="legend-title">{{ t['index']['legend_log_title'] }}</span>
+                            <span class="legend-desc">{{ t['index']['legend_log_desc'] }}</span>
                         </div>
                     </a>
 
                     <a href="{{ url_for('arte') }}" class="legend-item" id="legend-art">
                         <span class="legend-color art-color"></span>
                         <div class="legend-text">
-                            <span class="legend-title">20% Síntesis Visual</span>
-                            <span class="legend-desc">Pintura Acrílica, Composición, UI</span>
+                            <span class="legend-title">{{ t['index']['legend_art_title'] }}</span>
+                            <span class="legend-desc">{{ t['index']['legend_art_desc'] }}</span>
                         </div>
                     </a>
 
                     <a href="{{ url_for('softskills') }}" class="legend-item" id="legend-soft">
                         <span class="legend-color soft-color"></span>
                         <div class="legend-text">
-                            <span class="legend-title">10% Soft Skills & Cultura</span>
-                            <span class="legend-desc">Liderazgo, Filosofía, Ejecución</span>
+                            <span class="legend-title">{{ t['index']['legend_soft_title'] }}</span>
+                            <span class="legend-desc">{{ t['index']['legend_soft_desc'] }}</span>
                         </div>
                     </a>
                 </div>
@@ -67,21 +59,20 @@
 
         <!-- COLUMNA DERECHA: MANIFIESTO PERSONAL E INTEGRAL -->
         <div class="hero-content">
-            <h1>Hola, soy <span>Alejandro Monroy</span></h1>
-            <h2>Ingeniería de Software, Ciencia de Datos & Operaciones B2B</h2>
-            <p>
-                Soy un profesional íntegro que conecta el mundo físico con el lógico. Lidero operaciones de almacén mayorista B2B, construyo arquitecturas de automatización y modelos de datos para resolver cuellos de botella reales, y aplico la síntesis del arte y el liderazgo humano en cada sistema que diseño.
-            </p>
+            <h1>{{ t['index']['hero_saludo'] }} <span>Alejandro Monroy</span></h1>
+            <h2>{{ t['index']['hero_subtitulo'] }}</h2>
+            <p>{{ t['index']['hero_bio'] }}</p>
             
             <div class="cta-container">
-                <a href="#pilares" class="btn btn-primary">Explorar Ecosistema</a>
-                <a href="https://wa.me/5219987671050?text=Hola%20Alejandro,%20he%20visto%20tu%20portafolio%20integral%20y%20me%20gustaría%20contactarte." 
+                <a href="#pilares" class="btn btn-primary">{{ t['index']['cta_explorar'] }}</a>
+                <!-- ¿Por qué?: Usamos t['index']['wa_text'] para el mensaje prellenado de WhatsApp. -->
+                <!-- ¿Para qué?: Que un reclutador en Canadá que te escriba desde /?lang=fr ya lleve el saludo en francés. -->
+                <a href="https://wa.me/5219987671050?text={{ t['index']['wa_text'] }}"
                    class="btn btn-secondary btn-contacto-animado">
-                   Contactar
+                    {{ t['index']['cta_contactar'] }}
                 </a>
             </div>
         </div>
-        
     </div>
 </section>
 
@@ -90,104 +81,79 @@
 <!-- ========================================= -->
 <section id="pilares" class="portfolio-section bg-alt">
     <div class="section-container">
-        <h2 class="section-title">Un Perfil, Cuatro Dimensiones</h2>
+        <h2 class="section-title">{{ t['index']['pilares_titulo'] }}</h2>
         
-        <!-- ¿Por qué?: Cuadrícula de tarjetas ejecutivas con clase 'hub-card' (independiente del efecto cortina de la galería). -->
-        <!-- ¿Para qué?: Presentar el resumen de cada área y ofrecer un acceso claro a cada página interna. -->
         <div class="detailed-cards-grid">
-            
             <!-- PILAR 1: TECNOLOGÍA (40%) -->
             <article class="skill-category glass-panel-alt">
-                <h3><i class="ph ph-terminal-window" style="color: var(--accent-yellow); margin-right: 8px;"></i> 40% Tecnología & Datos</h3>
-                <p class="project-description">
-                    Desarrollo de ecosistemas híbridos de automatización (Proyecto Gran Blanco / APEX), plataformas SaaS en Flask/PostgreSQL y modelos predictivos de Machine Learning.
-                </p>
-                <a href="{{ url_for('tecnologia') }}" class="btn btn-secondary" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;">Ver Arquitectura y Código →</a>
+                <h3><i class="ph ph-terminal-window" style="color: var(--accent-yellow); margin-right: 8px;"></i> {{ t['index']['p1_titulo'] }}</h3>
+                <p class="project-description">{{ t['index']['p1_desc'] }}</p>
+                <a href="{{ url_for('tecnologia') }}" class="btn btn-secondary" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;">{{ t['index']['p1_btn'] }}</a>
             </article>
 
             <!-- PILAR 2: LOGÍSTICA (30%) -->
-            <!-- ¿Por qué?: Eliminamos la preposición "en" sobrante de "Jefe de Almacén en Mayorista B2B". -->
-            <!-- ¿Para qué?: Mantener una redacción ejecutiva natural, limpia y confidencial. -->
             <article class="skill-category glass-panel-alt">
-                <h3><i class="ph ph-package" style="color: #00E5FF; margin-right: 8px;"></i> 30% Logística Mayorista</h3>
-                <p class="project-description">
-                    Jefe de Almacén Mayorista B2B. Gestión de distribución bajo pedido, planeación de la demanda, auditorías corporativas de inventario y control de KPIs operativos.
-                </p>
-                <a href="{{ url_for('logistica') }}" class="btn btn-secondary" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;">Ver Trayectoria Operativa →</a>
+                <h3><i class="ph ph-package" style="color: #00E5FF; margin-right: 8px;"></i> {{ t['index']['p2_titulo'] }}</h3>
+                <p class="project-description">{{ t['index']['p2_desc'] }}</p>
+                <a href="{{ url_for('logistica') }}" class="btn btn-secondary" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;">{{ t['index']['p2_btn'] }}</a>
             </article>
 
             <!-- PILAR 3: ARTE (20%) -->
             <article class="skill-category glass-panel-alt">
-                <h3><i class="ph ph-palette" style="color: #8282FF; margin-right: 8px;"></i> 20% Síntesis Visual</h3>
-                <p class="project-description">
-                    Pintura acrílica sobre lienzo. La observación de la naturaleza, la teoría del color y el contraste visual entrenan mi mente para diseñar interfaces limpias y estructuradas.
-                </p>
-                <a href="{{ url_for('arte') }}" class="btn btn-secondary" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;">Explorar Galería de Obra →</a>
+                <h3><i class="ph ph-palette" style="color: #8282FF; margin-right: 8px;"></i> {{ t['index']['p3_titulo'] }}</h3>
+                <p class="project-description">{{ t['index']['p3_desc'] }}</p>
+                <a href="{{ url_for('arte') }}" class="btn btn-secondary" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;">{{ t['index']['p3_btn'] }}</a>
             </article>
 
             <!-- PILAR 4: SOFT SKILLS (10%) -->
-            <!-- ¿Por qué?: Sustituimos "resiliencia estoica" por tu enfoque real de aprendizaje orientado a objetivos. -->
-            <!-- ¿Para qué?: Garantizar coherencia total entre la portada y tu manifiesto en softskills.html. -->
             <article class="skill-category glass-panel-alt">
-                <h3><i class="ph ph-compass" style="color: #10B981; margin-right: 8px;"></i> 10% Cultura & Liderazgo</h3>
-                <p class="project-description">
-                    Mi sistema operativo humano: relaciones constructivas (Dale Carnegie), enfoque a resultados (Seminario Fénix) y aprendizaje orientado a objetivos aplicado a la dirección de equipos.
-                </p>
-                <a href="{{ url_for('softskills') }}" class="btn btn-secondary" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;">Conocer Filosofía de Trabajo →</a>
+                <h3><i class="ph ph-compass" style="color: #10B981; margin-right: 8px;"></i> {{ t['index']['p4_titulo'] }}</h3>
+                <p class="project-description">{{ t['index']['p4_desc'] }}</p>
+                <a href="{{ url_for('softskills') }}" class="btn btn-secondary" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;">{{ t['index']['p4_btn'] }}</a>
             </article>
-
         </div>
     </div>
 </section>
 {% endblock %}
 
 {% block scripts %}
+<!-- ¿Por qué?: Inyectamos las etiquetas del anillo como JSON seguro fuera del bloque script principal. -->
+<!-- ¿Para qué?: Traducir dinámicamente el texto central del gráfico circular sin mezclar Jinja2 en JS. -->
+<script id="datos-anillo" type="application/json">{{ {'defaultLabel': t['index']['ring_default_label'], 'labels': t['index']['ring_labels']} | tojson }}</script>
+
 <script>
-    // ¿Por qué?: Esperamos a que el DOM termine de construirse antes de buscar los nodos.
-    // ¿Para qué?: Asegurar que el anillo y los 4 textos de la leyenda existan en memoria.
     document.addEventListener('DOMContentLoaded', () => {
+        const ringData = JSON.parse(document.getElementById('datos-anillo').textContent);
         const chart = document.getElementById('profile-ring');
         const ringPercent = document.getElementById('ring-percent');
         const ringLabel = document.getElementById('ring-label');
         const legendContainer = document.querySelector('.composition-legend');
 
-        // ¿Por qué?: Agregamos las propiedades 'min' y 'max' (de 0 a 100) a cada objeto de configuración.
-        // ¿Para qué?: Definir las fronteras matemáticas exactas donde empieza y termina cada color dentro del círculo.
         const segments = [
-            { id: 'legend-tech', focusClass: 'focus-tech', percent: '40%', label: 'Tecnología',  min: 0,  max: 40 },
-            { id: 'legend-log',  focusClass: 'focus-log',  percent: '30%', label: 'Logística',   min: 40, max: 70 },
-            { id: 'legend-art',  focusClass: 'focus-art',  percent: '20%', label: 'Arte',        min: 70, max: 90 },
-            { id: 'legend-soft', focusClass: 'focus-soft', percent: '10%', label: 'Soft Skills', min: 90, max: 100 }
+            { id: 'legend-tech', focusClass: 'focus-tech', percent: '40%', label: ringData.labels.tech, min: 0, max: 40 },
+            { id: 'legend-log', focusClass: 'focus-log', percent: '30%', label: ringData.labels.log, min: 40, max: 70 },
+            { id: 'legend-art', focusClass: 'focus-art', percent: '20%', label: ringData.labels.art, min: 70, max: 90 },
+            { id: 'legend-soft', focusClass: 'focus-soft', percent: '10%', label: ringData.labels.soft, min: 90, max: 100 }
         ];
 
-        // ¿Por qué?: Función centralizada para activar cualquier segmento (ya sea desde el texto o desde la gráfica).
-        // ¿Para qué?: Iluminar el color en el anillo, cambiar el porcentaje central y remarcar su texto en la leyenda inferior.
         const activateSegment = (seg) => {
-            // 1. Iluminamos el segmento en el anillo y opacamos los otros 3 colores
             chart.className = `composition-chart ${seg.focusClass}`;
-            
-            // 2. Actualizamos el texto grande en el centro del círculo
             ringPercent.innerText = seg.percent;
             ringLabel.innerText = seg.label;
 
-            // 3. Sincronizamos la leyenda inferior para que destaque el texto del color actual
             if (legendContainer) {
                 legendContainer.classList.add('ring-hover-active');
                 segments.forEach(s => {
                     const el = document.getElementById(s.id);
-                    if (el) {
-                        el.classList.toggle('active-slice', s.id === seg.id);
-                    }
+                    if (el) el.classList.toggle('active-slice', s.id === seg.id);
                 });
             }
         };
 
-        // ¿Por qué?: Función de limpieza para restaurar el estado "100% Íntegro".
-        // ¿Para qué?: Regresar tanto el anillo como la leyenda a sus colores originales cuando el ratón sale del área.
         const resetChart = () => {
             chart.className = 'composition-chart';
             ringPercent.innerText = '100%';
-            ringLabel.innerText = 'Íntegro';
+            ringLabel.innerText = ringData.defaultLabel;
 
             if (legendContainer) {
                 legendContainer.classList.remove('ring-hover-active');
@@ -198,39 +164,20 @@
             }
         };
 
-        // ¿Por qué?: Función matemática que traduce las coordenadas (X, Y) del mouse a un segmento de color.
-        // ¿Para qué?: Saber con precisión milimétrica si el cursor está sobre el amarillo, cian, morado o verde.
         const getSegmentFromMouse = (e) => {
-            // Obtenemos la posición y tamaño actual del círculo en la pantalla
             const rect = chart.getBoundingClientRect();
-            
-            // Calculamos las coordenadas exactas del centro del círculo
             const centerX = rect.left + (rect.width / 2);
             const centerY = rect.top + (rect.height / 2);
-
-            // Calculamos la distancia horizontal (dx) y vertical (dy) desde el centro hasta el puntero
             const dx = e.clientX - centerX;
             const dy = e.clientY - centerY;
 
-            // ¿Por qué?: Usamos Math.atan2(dx, -dy) convertido de radianes a grados.
-            // ¿Para qué?: Medir el ángulo empezando desde las 12 en punto (0°) y avanzando en sentido horario igual que CSS conic-gradient.
             let angleDeg = Math.atan2(dx, -dy) * (180 / Math.PI);
-            
-            // Si el ángulo es negativo (mitad izquierda del círculo), sumamos 360° para tener una escala continua de 0° a 360°
-            if (angleDeg < 0) {
-                angleDeg += 360;
-            }
+            if (angleDeg < 0) angleDeg += 360;
 
-            // Convertimos los grados (0° - 360°) a porcentaje del perfil (0% - 100%)
             const hoverPercent = (angleDeg / 360) * 100;
-
-            // Buscamos y retornamos el segmento cuyo rango (min - max) contiene ese porcentaje
             return segments.find(seg => hoverPercent >= seg.min && hoverPercent <= seg.max);
         };
 
-        // =========================================================
-        // 1. EVENTOS AL PASAR EL MOUSE POR LOS TEXTOS DE LA LEYENDA
-        // =========================================================
         segments.forEach(seg => {
             const element = document.getElementById(seg.id);
             if (element && chart) {
@@ -239,24 +186,12 @@
             }
         });
 
-        // =========================================================
-        // 2. EVENTOS AL MOVER EL MOUSE DIRECTAMENTE SOBRE EL ANILLO
-        // =========================================================
         if (chart) {
-            // ¿Por qué?: Escuchamos 'mousemove' en lugar de 'mouseenter'.
-            // ¿Para qué?: Detectar en tiempo real cuando el cursor viaja de un color a otro sin salir del círculo.
             chart.addEventListener('mousemove', (e) => {
                 const activeSeg = getSegmentFromMouse(e);
-                if (activeSeg) {
-                    activateSegment(activeSeg);
-                }
+                if (activeSeg) activateSegment(activeSeg);
             });
-
-            // Cuando el cursor sale por completo del círculo, restauramos el 100%
             chart.addEventListener('mouseleave', resetChart);
-
-            // ¿Por qué?: Agregamos un evento 'click' sobre el anillo.
-            // ¿Para qué?: Para que si el usuario hace clic directamente sobre el color amarillo, cian, morado o verde, navegue a esa página.
             chart.addEventListener('click', (e) => {
                 const clickedSeg = getSegmentFromMouse(e);
                 if (clickedSeg) {

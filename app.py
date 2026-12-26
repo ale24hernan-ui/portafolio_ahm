@@ -1,7 +1,9 @@
 import os
 import re
 from flask import Flask, render_template, request, jsonify, abort, redirect, url_for, session
-
+# ¿Por qué?: Importamos la función lectora del catálogo de certificados.
+# ¿Para qué?: Ponerla a disposición de todas las vistas sin modificar cada ruta por separado.
+from data.certificados_catalogo import obtener_certificados
 from plantillas_catalogo import CATALOGO_PLANTILLAS, obtener_nichos_activos
 from db_leads import registrar_lead, registrar_cotizacion
 
@@ -36,9 +38,11 @@ def inyectar_idioma():
     lang_actual, textos = obtener_textos(session.get("lang", "es"))
     return {
         "lang": lang_actual,
-        "t": textos
+        "t": textos,
+        # ¿Por qué?: Exponemos un helper que ya conoce el idioma activo (lang_actual).
+        # ¿Para qué?: Que cualquier plantilla pueda pedir sus certificados en ES, EN o FR con una sola línea.
+        "obtener_certificados": lambda rama: obtener_certificados(rama, lang_actual)
     }
-
 
 # ¿Por qué?: Ruta dedicada para los botones ES | EN | FR de _selector_idioma.html.
 # ¿Para qué?: Actualizar el idioma en sesión y devolver al visitante exactamente a la ruta donde hizo clic.

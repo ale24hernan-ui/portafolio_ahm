@@ -20,5 +20,52 @@
   },
   "common": {
     "aria_selector_idioma": "Selector de idioma"
+  },
+  "certs": {
+    "kicker": "Acreditaciones Oficiales",
+    "titulo": "Certificaciones & Diplomas Verificados",
+    "subtitulo": "Credenciales formales y formación técnica que respaldan mi desempeño en esta especialidad.",
+    "badge_verificado": "Certificado Oficial",
+    "lbl_emisor": "Institución",
+    "lbl_fecha": "Emisión",
+    "lbl_tipo": "Acreditación"
+  },
+  "index": {
+    "title": "Alejandro Monroy | Ecosistema Profesional Íntegro",
+    "metrics_title": "Composición del Perfil",
+    "ring_default_label": "Íntegro",
+    "ring_labels": {
+      "tech": "Tecnología",
+      "log": "Logística",
+      "art": "Arte",
+      "soft": "Soft Skills"
+    },
+    "legend_tech_title": "40% Software & Datos",
+    "legend_tech_desc": "Python, SQL, Docker, n8n, ML",
+    "legend_log_title": "30% Logística B2B",
+    "legend_log_desc": "Almacén Mayorista, Supply Chain, KPIs",
+    "legend_art_title": "20% Síntesis Visual",
+    "legend_art_desc": "Pintura Acrílica, Composición, UI",
+    "legend_soft_title": "10% Soft Skills & Cultura",
+    "legend_soft_desc": "Liderazgo, Filosofía, Ejecución",
+    "hero_saludo": "Hola, soy",
+    "hero_subtitulo": "Ingeniería de Software, Ciencia de Datos & Operaciones B2B",
+    "hero_bio": "Soy un profesional íntegro que conecta el mundo físico con el lógico. Lidero operaciones de almacén mayorista B2B, construyo arquitecturas de automatización y modelos de datos para resolver cuellos de botella reales, y aplico la síntesis del arte y el liderazgo humano en cada sistema que diseño.",
+    "cta_explorar": "Explorar Ecosistema",
+    "cta_contactar": "Contactar",
+    "wa_text": "Hola%20Alejandro,%20he%20visto%20tu%20portafolio%20integral%20y%20me%20gustar%C3%ADa%20contactarte.",
+    "pilares_titulo": "Un Perfil, Cuatro Dimensiones",
+    "p1_titulo": "40% Tecnología & Datos",
+    "p1_desc": "Desarrollo de ecosistemas híbridos de automatización (Proyecto Gran Blanco / APEX), plataformas SaaS en Flask/PostgreSQL y modelos predictivos de Machine Learning.",
+    "p1_btn": "Ver Arquitectura y Código →",
+    "p2_titulo": "30% Logística Mayorista",
+    "p2_desc": "Jefe de Almacén Mayorista B2B. Gestión de distribución bajo pedido, planeación de la demanda, auditorías corporativas de inventario y control de KPIs operativos.",
+    "p2_btn": "Ver Trayectoria Operativa →",
+    "p3_titulo": "20% Síntesis Visual",
+    "p3_desc": "Pintura acrílica sobre lienzo. La observación de la naturaleza, la teoría del color y el contraste visual entrenan mi mente para diseñar interfaces limpias y estructuradas.",
+    "p3_btn": "Explorar Galería de Obra →",
+    "p4_titulo": "10% Cultura & Liderazgo",
+    "p4_desc": "Mi sistema operativo humano: relaciones constructivas (Dale Carnegie), enfoque a resultados (Seminario Fénix) y aprendizaje orientado a objetivos aplicado a la dirección de equipos.",
+    "p4_btn": "Conocer Filosofía de Trabajo →"
   }
 }

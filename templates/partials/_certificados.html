@@ -1,0 +1,169 @@
+<!-- ========================================================================= -->
+<!-- PARCIAL REUTILIZABLE: templates/partials/_certificados.html               -->
+<!-- ¿Por qué?: Un solo componente visual de credenciales oficiales para todas las ramas. -->
+<!-- ¿Para qué?: Dejar inequívocamente claro que son certificaciones y diplomas reales (sin descarga de PDF). -->
+<!-- ========================================================================= -->
+
+<style>
+    .cert-section {
+        padding: 4.5rem 1.5rem;
+    }
+    .cert-header {
+        text-align: center;
+        max-width: 760px;
+        margin: 0 auto 2.5rem;
+    }
+    .cert-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.78rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: #10B981;
+        background: rgba(16, 185, 129, 0.12);
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        padding: 0.3rem 0.9rem;
+        border-radius: 999px;
+        margin-bottom: 0.85rem;
+    }
+    .cert-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+        gap: 1.25rem;
+        max-width: 1150px;
+        margin: 0 auto;
+    }
+    /* ¿Por qué?: Borde izquierdo grueso estilo diploma y fondo sutil diferenciado del resto de tarjetas. */
+    /* ¿Para qué?: Que el reclutador identifique en 1 segundo que esta sección son credenciales formales. */
+    .cert-card {
+        background: rgba(15, 23, 42, 0.78);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-left: 4px solid var(--accent-yellow, #facc15);
+        border-radius: 14px;
+        padding: 1.35rem 1.4rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1rem;
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cert-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(250, 204, 21, 0.55);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+    .cert-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    .cert-seal {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: rgba(250, 204, 21, 0.12);
+        border: 1px solid rgba(250, 204, 21, 0.35);
+        color: var(--accent-yellow, #facc15);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        flex-shrink: 0;
+    }
+    .cert-verified-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: #34D399;
+        background: rgba(16, 185, 129, 0.14);
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        padding: 0.22rem 0.65rem;
+        border-radius: 999px;
+    }
+    .cert-title {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #F8FAFC;
+        line-height: 1.35;
+        margin: 0;
+    }
+    .cert-meta {
+        border-top: 1px solid rgba(148, 163, 184, 0.14);
+        padding-top: 0.85rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.38rem;
+        font-size: 0.84rem;
+        color: #94A3B8;
+    }
+    .cert-meta-row {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .cert-meta-row i {
+        color: var(--accent-yellow, #facc15);
+        font-size: 1rem;
+        flex-shrink: 0;
+    }
+    .cert-meta-row strong {
+        color: #E2E8F0;
+        font-weight: 600;
+    }
+</style>
+
+{% set lista_certs = obtener_certificados(rama_certificados) %}
+{% if lista_certs %}
+<section class="cert-section" aria-label="{{ t['certs']['titulo'] }}">
+    <div class="section-container">
+        <div class="cert-header">
+            <span class="cert-kicker">
+                <i class="ph ph-seal-check"></i>
+                {{ t['certs']['kicker'] }}
+            </span>
+            <h2 class="section-title" style="margin-bottom: 0.6rem;">{{ t['certs']['titulo'] }}</h2>
+            <p style="color: #94A3B8; margin: 0;">{{ t['certs']['subtitulo'] }}</p>
+        </div>
+
+        <div class="cert-grid">
+            {% for cert in lista_certs %}
+            <article class="cert-card">
+                <div class="cert-top">
+                    <span class="cert-seal" aria-hidden="true">
+                        <i class="ph ph-certificate"></i>
+                    </span>
+                    <span class="cert-verified-pill">
+                        <i class="ph ph-check-circle"></i>
+                        {{ t['certs']['badge_verificado'] }}
+                    </span>
+                </div>
+
+                <h3 class="cert-title">{{ cert['titulo'] }}</h3>
+
+                <div class="cert-meta">
+                    <div class="cert-meta-row">
+                        <i class="ph ph-buildings"></i>
+                        <span>{{ t['certs']['lbl_emisor'] }}: <strong>{{ cert['emisor'] }}</strong></span>
+                    </div>
+                    <div class="cert-meta-row">
+                        <i class="ph ph-calendar-blank"></i>
+                        <span>{{ t['certs']['lbl_fecha'] }}: <strong>{{ cert['fecha'] }}</strong></span>
+                    </div>
+                    <div class="cert-meta-row">
+                        <i class="ph ph-medal"></i>
+                        <span>{{ t['certs']['lbl_tipo'] }}: <strong>{{ cert['tipo'] }}</strong></span>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}

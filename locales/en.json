@@ -20,5 +20,52 @@
   },
   "common": {
     "aria_selector_idioma": "Language selector"
+  },
+  "certs": {
+    "kicker": "Official Accreditations",
+    "titulo": "Verified Certifications & Diplomas",
+    "subtitulo": "Formal credentials and technical training backing my hands-on execution in this field.",
+    "badge_verificado": "Verified Credential",
+    "lbl_emisor": "Issuer",
+    "lbl_fecha": "Issued",
+    "lbl_tipo": "Credential Type"
+  },
+  "index": {
+    "title": "Alejandro Monroy | Integral Professional Ecosystem",
+    "metrics_title": "Profile Composition",
+    "ring_default_label": "Integral",
+    "ring_labels": {
+      "tech": "Tech",
+      "log": "Logistics",
+      "art": "Art",
+      "soft": "Soft Skills"
+    },
+    "legend_tech_title": "40% Software & Data",
+    "legend_tech_desc": "Python, SQL, Docker, n8n, ML",
+    "legend_log_title": "30% B2B Logistics",
+    "legend_log_desc": "Wholesale Warehouse, Supply Chain, KPIs",
+    "legend_art_title": "20% Visual Synthesis",
+    "legend_art_desc": "Acrylic Painting, Composition, UI",
+    "legend_soft_title": "10% Soft Skills & Culture",
+    "legend_soft_desc": "Leadership, Philosophy, Execution",
+    "hero_saludo": "Hi, I'm",
+    "hero_subtitulo": "Software Engineering, Data Science & B2B Operations",
+    "hero_bio": "I am a well-rounded solutions architect bridging the physical and logical worlds. I lead wholesale B2B warehouse operations, design automation architectures and data models to eliminate real bottlenecks, and apply visual synthesis and human-centered leadership to every system I build.",
+    "cta_explorar": "Explore Ecosystem",
+    "cta_contactar": "Contact Me",
+    "wa_text": "Hi%20Alejandro,%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20connect.",
+    "pilares_titulo": "One Profile, Four Dimensions",
+    "p1_titulo": "40% Tech & Data",
+    "p1_desc": "Design of hybrid automation ecosystems (Project Gran Blanco / APEX), Flask/PostgreSQL SaaS platforms, and predictive Machine Learning models.",
+    "p1_btn": "View Architecture & Code →",
+    "p2_titulo": "30% Wholesale Logistics",
+    "p2_desc": "Wholesale B2B Warehouse Manager. Order-based distribution management, demand planning, corporate inventory audits, and operational KPI control.",
+    "p2_btn": "View Operational Track Record →",
+    "p3_titulo": "20% Visual Synthesis",
+    "p3_desc": "Acrylic painting on canvas. Studying nature, color theory, and visual contrast sharpens my ability to craft clean, structured user interfaces.",
+    "p3_btn": "Explore Artwork Gallery →",
+    "p4_titulo": "10% Culture & Leadership",
+    "p4_desc": "My human operating system: constructive relationships (Dale Carnegie), results-oriented accountability (Phoenix Seminar), and goal-driven learning applied to leading teams.",
+    "p4_btn": "Discover Work Philosophy →"
   }
 }

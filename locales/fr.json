@@ -20,5 +20,52 @@
   },
   "common": {
     "aria_selector_idioma": "Sélecteur de langue"
+  },
+  "certs": {
+    "kicker": "Accréditations Officielles",
+    "titulo": "Certifications & Diplômes Vérifiés",
+    "subtitulo": "Certifications officielles et formations techniques qui appuient mon expertise dans ce domaine.",
+    "badge_verificado": "Certificat Officiel",
+    "lbl_emisor": "Organisme",
+    "lbl_fecha": "Délivré",
+    "lbl_tipo": "Type"
+  },
+  "index": {
+    "title": "Alejandro Monroy | Écosystème Professionnel Intégral",
+    "metrics_title": "Composition du Profil",
+    "ring_default_label": "Intégral",
+    "ring_labels": {
+      "tech": "Technologie",
+      "log": "Logistique",
+      "art": "Art",
+      "soft": "Savoir-être"
+    },
+    "legend_tech_title": "40% Logiciel & Données",
+    "legend_tech_desc": "Python, SQL, Docker, n8n, ML",
+    "legend_log_title": "30% Logistique B2B",
+    "legend_log_desc": "Entrepôt de Gros, Supply Chain, KPIs",
+    "legend_art_title": "20% Synthèse Visuelle",
+    "legend_art_desc": "Peinture Acrylique, Composition, UI",
+    "legend_soft_title": "10% Savoir-être & Culture",
+    "legend_soft_desc": "Leadership, Philosophie, Exécution",
+    "hero_saludo": "Bonjour, je suis",
+    "hero_subtitulo": "Génie Logiciel, Science des Données & Opérations B2B",
+    "hero_bio": "Professionnel polyvalent qui relie le monde physique au monde logique. Je dirige des opérations d'entrepôt de gros B2B, conçois des architectures d'automatisation et des modèles de données pour lever de vrais goulots d'étranglement, et j'applique la synthèse visuelle et un leadership humain à chaque système que je bâtis.",
+    "cta_explorar": "Explorer l'Écosystème",
+    "cta_contactar": "Me Contacter",
+    "wa_text": "Bonjour%20Alejandro,%20j%27ai%20visit%C3%A9%20votre%20portfolio%20et%20je%20souhaiterais%20%C3%A9changer%20avec%20vous.",
+    "pilares_titulo": "Un Profil, Quatre Dimensions",
+    "p1_titulo": "40% Technologie & Données",
+    "p1_desc": "Conception d'écosystèmes hybrides d'automatisation (Projet Gran Blanco / APEX), plateformes SaaS en Flask/PostgreSQL et modèles prédictifs de Machine Learning.",
+    "p1_btn": "Voir l'Architecture et le Code →",
+    "p2_titulo": "30% Logistique de Gros",
+    "p2_desc": "Responsable d'entrepôt B2B. Gestion de la distribution sur commande, planification de la demande, audits d'inventaire et pilotage des KPIs opérationnels.",
+    "p2_btn": "Voir le Parcours Opérationnel →",
+    "p3_titulo": "20% Synthèse Visuelle",
+    "p3_desc": "Peinture acrylique sur toile. L'observation de la nature, la théorie des couleurs et le contraste visuel affinent ma capacité à concevoir des interfaces claires et structurées.",
+    "p3_btn": "Explorer la Galerie d'Œuvres →",
+    "p4_titulo": "10% Culture & Leadership",
+    "p4_desc": "Mon système d'exploitation humain : relations constructives (Dale Carnegie), orientation résultats (Séminaire Phénix) et apprentissage ciblé au service des équipes.",
+    "p4_btn": "Découvrir ma Philosophie →"
   }
 }
