@@ -1,10 +1,10 @@
-<!-- ¿Por qué?: Extendemos la plantilla maestra 'base.html'. -->
-<!-- ¿Para qué?: Conservar la barra de navegación con la pestaña 'Logística' activa y el pie de página global. -->
+<!-- ¿Por qué?: Heredamos la estructura maestra (header, footer y selector ES|EN|FR) desde base.html. -->
+<!-- ¿Para qué?: Mantener una sola plantilla HTML que sirve automáticamente los 3 idiomas. -->
 {% extends 'base.html' %}
 
-<!-- ¿Por qué?: Definimos el título de la pestaña enfocándolo en estrategia operativa y liderazgo. -->
-<!-- ¿Para qué?: Proyectar autoridad logística universal sin encasillarte en una sola empresa. -->
-{% block title %}Alejandro Monroy | 30% Logística, Estrategia & Panorama Amplio{% endblock %}
+<!-- ¿Por qué?: Leemos el título de la pestaña desde locales/*.json bajo el bloque 'logistica'. -->
+<!-- ¿Para qué?: Proyectar autoridad logística en ES, EN y FR desde la barra del navegador. -->
+{% block title %}{{ t['logistica']['title'] }}{% endblock %}
 
 {% block content %}
 <!-- ========================================= -->
@@ -12,17 +12,17 @@
 <!-- ========================================= -->
 <section class="hero-section" style="min-height: 60vh; padding-top: 130px;">
     <div class="glass-panel" style="max-width: 950px;">
-        <!-- ¿Por qué?: Mantenemos el color cian (#00E5FF) que corresponde al 30% de tu anillo en el inicio. -->
-        <!-- ¿Para qué?: Conservar la coherencia cromática entre el gráfico circular y esta vista. -->
+        <!-- ¿Por qué?: Conservamos el color cian (#00E5FF) ligado al 30% de tu anillo en el inicio. -->
+        <!-- ¿Para qué?: Mantener coherencia visual entre la portada y esta vista. -->
         <p style="color: #00E5FF; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.5rem;">
-            Pilar 02 • 30% del Perfil Integral
+            {{ t['logistica']['kicker'] }}
         </p>
-        <h1>Logística Operativa & <span>Panorama Amplio</span></h1>
-        <h2>De la Estructura Rígida a la Flexibilidad Inteligente y el Desarrollo de Equipos</h2>
-        <!-- ¿Por qué?: Redactamos el párrafo introductorio en primera persona sobre tu evolución real. -->
-        <!-- ¿Para qué?: Conectar con el lector mostrando cómo la logística forjó tu carácter resolutivo. -->
+        <!-- ¿Por qué?: Separamos h1 en parte normal y span resaltado. -->
+        <!-- ¿Para qué?: Preservar tu estilo de acento visual en los 3 idiomas. -->
+        <h1>{{ t['logistica']['h1_parte1'] }} <span>{{ t['logistica']['h1_span'] }}</span></h1>
+        <h2>{{ t['logistica']['h2'] }}</h2>
         <p style="margin-bottom: 0;">
-            Mi camino en la logística comenzó por la necesidad de un empleo, pero mi negativa a dar solo el mínimo me llevó a asumir la dirección operativa. En el piso de trabajo aprendí que liderar no es imponer estructuras inflexibles, sino desarrollar el panorama amplio para resolver imprevistos, controlar costos y enseñar a otros a crecer.
+            {{ t['logistica']['manifiesto'] }}
         </p>
     </div>
 </section>
@@ -32,47 +32,47 @@
 <!-- ========================================= -->
 <section class="skills-section bg-alt">
     <div class="section-container">
-        <h2 class="section-title">Lo que la Operación Real me Enseñó</h2>
+        <h2 class="section-title">{{ t['logistica']['sec_filosofia'] }}</h2>
 
         <div class="detailed-cards-grid">
 
-            <!-- TARJETA 1: DEL ESFUERZO INICIAL AL PANORAMA AMPLIO -->
-            <!-- ¿Por qué?: Presentamos tu historia de ascenso por mérito y visión global del almacén. -->
-            <!-- ¿Para qué?: Demostrar tu ética de trabajo y capacidad de gestión sin exponer datos confidenciales. -->
+            <!-- TARJETA 1: DEL PISO OPERATIVO AL PANORAMA AMPLIO -->
             <article class="skill-category glass-panel-alt">
-                <h3>Del Piso Operativo al Panorama Amplio</h3>
-                <p class="project-date">Crecimiento por Mérito • Gestión y Dirección</p>
+                <h3>{{ t['logistica']['c1_titulo'] }}</h3>
+                <p class="project-date">{{ t['logistica']['c1_sub'] }}</p>
                 <p class="project-description">
-                    Fui promovido a la jefatura de almacén gracias a una convicción personal: nunca conformarme con entregar el mínimo. Pasar de ejecutar tareas a dirigir la operación completa transformó mi visión del trabajo.
+                    {{ t['logistica']['c1_desc'] }}
                 </p>
                 <ul class="project-impact">
-                    <li><strong>Capacidad Resolutiva:</strong> Gestión integral de costos logísticos, tiempos de entrega y coordinación estratégica con paqueterías y transporte.</li>
-                    <li><strong>Saber Delegar y Dirigir:</strong> Transición de querer hacerlo todo personalmente a estructurar flujos donde cada integrante conoce su impacto en la cadena completa.</li>
+                    <li><strong>{{ t['logistica']['c1_li1_k'] }}</strong> {{ t['logistica']['c1_li1_v'] }}</li>
+                    <li><strong>{{ t['logistica']['c1_li2_k'] }}</strong> {{ t['logistica']['c1_li2_v'] }}</li>
                 </ul>
+                <!-- ¿Por qué?: Iteramos la lista JSON 'c1_tags' con un bucle Jinja2. -->
+                <!-- ¿Para qué?: Traducir y escalar etiquetas sin repetir spans fijos. -->
                 <div class="tech-stack-tags">
-                    <span class="tag">Panorama Amplio</span>
-                    <span class="tag">Costos Logísticos</span>
-                    <span class="tag">Coordinación de Transporte</span>
+                    {% for tag in t['logistica']['c1_tags'] %}
+                    <span class="tag">{{ tag }}</span>
+                    {% endfor %}
                 </div>
             </article>
 
-            <!-- TARJETA 2: FLEXIBILIDAD Y CULTURA DE APRENDER A APRENDER -->
-            <!-- ¿Por qué?: Explicamos tu transición de una planeación rígida a una flexibilidad controlada y enseñanza en equipo. -->
-            <!-- ¿Para qué?: Mostrar cómo lideras personas reales y multiplicas el conocimiento en piso. -->
+            <!-- TARJETA 2: FLEXIBILIDAD Y APRENDER A APRENDER -->
             <article class="skill-category glass-panel-alt">
-                <h3>Flexibilidad Operativa y "Aprender a Aprender"</h3>
-                <p class="project-date">Cultura de Mejora Continua en Equipo</p>
+                <h3>{{ t['logistica']['c2_titulo'] }}</h3>
+                <p class="project-date">{{ t['logistica']['c2_sub'] }}</p>
                 <p class="project-description">
-                    Inicié como líder con una idea de planeación estricta y rígida, pero la realidad operativa me enseñó el valor de la flexibilidad: saber adaptar el plan en tiempo real hasta el punto exacto en que la operación jamás falle.
+                    {{ t['logistica']['c2_desc'] }}
                 </p>
                 <ul class="project-impact">
-                    <li><strong>Aprendizaje desde la Incidencia:</strong> Transformo cada error operativo en una sesión de análisis constructivo para que el equipo comprenda la raíz del problema.</li>
-                    <li><strong>Cadena de Enseñanza:</strong> Formo a mis colaboradores bajo el espíritu de <em>aprender a aprender</em>, impulsándolos a que ellos mismos enseñen y guíen a sus compañeros.</li>
+                    <li><strong>{{ t['logistica']['c2_li1_k'] }}</strong> {{ t['logistica']['c2_li1_v'] }}</li>
+                    <!-- ¿Por qué?: Usamos el filtro safe únicamente sobre nuestro JSON propio confiable. -->
+                    <!-- ¿Para qué?: Renderizar las cursivas em dentro de la frase respetando la gramática de cada idioma. -->
+                    <li><strong>{{ t['logistica']['c2_li2_k'] }}</strong> {{ t['logistica']['c2_li2_v'] | safe }}</li>
                 </ul>
                 <div class="tech-stack-tags">
-                    <span class="tag">Adaptabilidad</span>
-                    <span class="tag">Mentoría en Piso</span>
-                    <span class="tag">Delegación Efectiva</span>
+                    {% for tag in t['logistica']['c2_tags'] %}
+                    <span class="tag">{{ tag }}</span>
+                    {% endfor %}
                 </div>
             </article>
 
@@ -85,58 +85,55 @@
 <!-- ========================================= -->
 <section class="skills-section">
     <div class="section-container">
-        <h2 class="section-title">Resultados Medibles, Seguridad & Estrategia</h2>
+        <h2 class="section-title">{{ t['logistica']['sec_resultados'] }}</h2>
 
         <div class="detailed-cards-grid">
 
-            <!-- LOGRO ACTUALIZADO: 99% DE CONFIABILIDAD EN AUDITORÍA Y BONO POR RESULTADOS -->
-            <!-- ¿Por qué?: Eliminamos la palabra exagerada "Excelencia" y la cambiamos por tu métrica real del 99% y la obtención del bono por auditoría aprobada. -->
-            <!-- ¿Para qué?: Hablar con honestidad y precisión numérica; un 99% de confiabilidad y un bono ganado por resultados demuestran control real sin sonar arrogante. -->
+            <!-- TARJETA 3: 99% DE CONFIABILIDAD EN AUDITORÍA -->
             <article class="skill-category glass-panel-alt">
-                <h3>99% de Confiabilidad en Auditoría</h3>
-                <p class="project-date">Control de Inventario • Resultados Comprobables</p>
+                <h3>{{ t['logistica']['c3_titulo'] }}</h3>
+                <p class="project-date">{{ t['logistica']['c3_sub'] }}</p>
                 <p class="project-description">
-                    Más allá de palabras o reconocimientos subjetivos, mido mi trabajo con resultados tangibles: he alcanzado un <strong>99% de confiabilidad en el inventario</strong>, aprobando las auditorías operativas y obteniendo los bonos por desempeño ligados a mantener el almacén cuadrado y en orden.
+                    {{ t['logistica']['c3_desc'] | safe }}
                 </p>
                 <ul class="project-impact">
-                    <li>Conciliación constante entre las existencias físicas en piso y los registros del sistema para evitar desviaciones.</li>
-                    <li>Orden estructural y conteos preventivos que aseguran pasar cada revisión con certeza numérica.</li>
+                    <li>{{ t['logistica']['c3_li1'] }}</li>
+                    <li>{{ t['logistica']['c3_li2'] }}</li>
                 </ul>
             </article>
 
-            <!-- CERTIFICACIÓN INDUSTRIAL DC-3 -->
-            <!-- ¿Por qué?: Enfocamos la certificación DC-3 en tu compromiso con la seguridad del equipo. -->
-            <!-- ¿Para qué?: Reforzar que lideras con el ejemplo y priorizas la integridad física en maniobras pesadas. -->
+            <!-- TARJETA 4: CERTIFICACIÓN INDUSTRIAL DC-3 -->
             <article class="skill-category glass-panel-alt">
-                <h3>Cultura de Seguridad y Operación (DC-3)</h3>
-                <p class="project-date">Seguridad Industrial del Sureste</p>
+                <h3>{{ t['logistica']['c4_titulo'] }}</h3>
+                <p class="project-date">{{ t['logistica']['c4_sub'] }}</p>
                 <p class="project-description">
-                    Certificación oficial de competencias laborales (Formato DC-3) en operación segura de montacargas. Para exigir normas de seguridad, primero domino la técnica y el riesgo en piso.
+                    {{ t['logistica']['c4_desc'] }}
                 </p>
                 <ul class="project-impact">
-                    <li>Priorización absoluta de la integridad física, el respeto a las normas preventivas y el orden en maniobras pesadas.</li>
-                    <li>Supervisión con criterio práctico que respalda y protege al personal operativo.</li>
+                    <li>{{ t['logistica']['c4_li1'] }}</li>
+                    <li>{{ t['logistica']['c4_li2'] }}</li>
                 </ul>
             </article>
 
-            <!-- FORMACIÓN EN SUPPLY CHAIN -->
-            <!-- ¿Por qué?: Mantenemos tus cursos de planeación y KPIs vinculados a tu habilidad de resolver problemas. -->
-            <!-- ¿Para qué?: Sustentar con capacitación formal lo que ejecutas en la operación diaria. -->
+            <!-- TARJETA 5: PLANEACIÓN DE LA DEMANDA & VIABILIDAD -->
             <article class="skill-category glass-panel-alt">
-                <h3>Planeación de la Demanda & Viabilidad</h3>
-                <p class="project-date">Formación Continua Especializada</p>
+                <h3>{{ t['logistica']['c5_titulo'] }}</h3>
+                <p class="project-date">{{ t['logistica']['c5_sub'] }}</p>
                 <p class="project-description">
-                    Capacitación enfocada en conectar el orden diario del almacén con la planeación de inventario y la eficiencia de costos.
+                    {{ t['logistica']['c5_desc'] }}
                 </p>
                 <ul class="project-impact">
-                    <li>Acreditaciones en <strong>Gestión de Almacenes e Inventarios</strong> y <strong>Planeación de la Demanda</strong>.</li>
-                    <li>Especialización en <strong>KPIs y Viabilidad en Cadena de Suministro</strong> para decisiones basadas en datos.</li>
+                    <li>{{ t['logistica']['c5_li1'] | safe }}</li>
+                    <li>{{ t['logistica']['c5_li2'] | safe }}</li>
                 </ul>
             </article>
 
         </div>
     </div>
 </section>
+
+<!-- ¿Por qué?: Definimos la rama y reutilizamos el componente oficial de certificaciones. -->
+<!-- ¿Para qué?: Mostrar tus 3 credenciales logísticas traducidas automáticamente al pie de la vista. -->
 {% set rama_certificados = 'logistica' %}
 {% include 'partials/_certificados.html' %}
 {% endblock %}

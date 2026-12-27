@@ -1,28 +1,24 @@
-<!-- ¿Por qué?: Extendemos 'base.html'. -->
-<!-- ¿Para qué?: Integrar la cuarta dimensión de tu perfil manteniendo la navegación unificada. -->
+<!-- ¿Por qué?: Heredamos la plantilla maestra base.html. -->
+<!-- ¿Para qué?: Servir la cuarta dimensión del perfil con navegación, footer y chispas en ES, EN y FR. -->
 {% extends 'base.html' %}
 
-<!-- ¿Por qué?: Ajustamos el título para destacar tu filosofía humana, de procesos y aprendizaje continuo. -->
-<!-- ¿Para qué?: Dejar claro desde la pestaña del navegador que aquí se muestra tu mentalidad como líder y persona. -->
-{% block title %}Alejandro Monroy | 10% Liderazgo Humano, Procesos & Aprendizaje{% endblock %}
+{% block title %}{{ t['softskills']['title'] }}{% endblock %}
 
 {% block content %}
 <!-- ========================================= -->
-<!-- ENCABEZADO DE LA SECCIÓN SOFT SKILLS (10%)-->
+<!-- ENCABEZADO DE LA SECCIÓN SOFT SKILLS (10%) -->
 <!-- ========================================= -->
 <section class="hero-section" style="min-height: 60vh; padding-top: 130px;">
     <div class="glass-panel" style="max-width: 950px;">
-        <!-- ¿Por qué?: Usamos el color verde esmeralda (#10B981) asignado al 10% final del anillo. -->
+        <!-- ¿Por qué?: Conservamos el verde esmeralda (#10B981) del 10% del anillo de inicio. -->
         <!-- ¿Para qué?: Representar evolución personal, empatía y liderazgo ético. -->
         <p style="color: #10B981; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.5rem;">
-            Pilar 04 • 10% del Perfil Integral
+            {{ t['softskills']['kicker'] }}
         </p>
-        <h1>Liderazgo Humano & <span>Mentalidad de Crecimiento</span></h1>
-        <h2>Cuidar a las Personas, Perfeccionar los Procesos y Aprender con Propósito</h2>
-        <!-- ¿Por qué?: Resumimos en el encabezado tus tres pilares reales: seguridad humana, diseño de procesos y aprendizaje orientado a metas. -->
-        <!-- ¿Para qué?: Presentar un manifiesto 100% genuino con el que te sientas cómodo y representado en cualquier conversación. -->
+        <h1>{{ t['softskills']['h1_parte1'] }} <span>{{ t['softskills']['h1_span'] }}</span></h1>
+        <h2>{{ t['softskills']['h2'] }}</h2>
         <p style="margin-bottom: 0;">
-            Trabajar con equipos reales me ha enseñado que la salud, la seguridad y el respeto siempre van en primer lugar; que cuando ocurre un error, fallan los procesos y no las personas; y que ante cualquier objetivo en la vida, el primer paso siempre es identificar qué nuevo conocimiento necesito aprender para lograrlo.
+            {{ t['softskills']['manifiesto'] }}
         </p>
     </div>
 </section>
@@ -32,52 +28,46 @@
 <!-- ========================================= -->
 <section class="skills-section bg-alt">
     <div class="section-container">
-        <h2 class="section-title">Mi Sistema Operativo Humano</h2>
+        <h2 class="section-title">{{ t['softskills']['sec_sistema'] }}</h2>
 
         <div class="detailed-cards-grid">
 
-            <!-- PILAR 1: PROCESOS SOBRE CULPAS + DALE CARNEGIE -->
-            <!-- ¿Por qué?: Fusionamos tu máxima "el que falla en planear, planea fallar" con el trato humano de Dale Carnegie. -->
-            <!-- ¿Para qué?: Mostrar que lideras corrigiendo la estructura del trabajo en lugar de culpar a las personas. -->
+            <!-- PILAR 1: FALLAN LOS PROCESOS, NO LAS PERSONAS -->
             <article class="skill-category glass-panel-alt">
-                <h3>Fallan los Procesos, No las Personas</h3>
-                <p class="project-date">Planeación Preventiva & Empatía (Dale Carnegie)</p>
+                <h3>{{ t['softskills']['c1_titulo'] }}</h3>
+                <p class="project-date">{{ t['softskills']['c1_sub'] }}</p>
                 <p class="project-description">
-                    Estoy convencido de que <strong>el que falla en planear, planea fallar</strong>. Cuando surge una incidencia, en lugar de buscar culpables analizo en qué punto falló el proceso y cómo podemos estructurarlo mejor en equipo.
+                    {{ t['softskills']['c1_desc'] | safe }}
                 </p>
                 <ul class="project-impact">
-                    <li><strong>Trato Constructivo:</strong> Aplico los principios de <em>Cómo ganar amigos e influir sobre las personas</em> para escuchar, guiar y corregir preservando siempre el respeto del colaborador.</li>
-                    <li><strong>Comunicación Clara:</strong> Conecto las necesidades del equipo operativo con los objetivos de mis líderes para que todos avancemos en la misma dirección.</li>
+                    <li><strong>{{ t['softskills']['c1_li1_k'] }}</strong> {{ t['softskills']['c1_li1_v'] | safe }}</li>
+                    <li><strong>{{ t['softskills']['c1_li2_k'] }}</strong> {{ t['softskills']['c1_li2_v'] }}</li>
                 </ul>
             </article>
 
-            <!-- PILAR 2: SALUD, SEGURIDAD Y RESPETO PRIMERO -->
-            <!-- ¿Por qué?: Dedicamos el segundo pilar a tu regla innegociable de bienestar laboral y responsabilidad personal. -->
-            <!-- ¿Para qué?: Reflejar tus valores humanos y cómo cuidas el ambiente de trabajo todos los días. -->
+            <!-- PILAR 2: SALUD, SEGURIDAD Y AMBIENTE SANO PRIMERO -->
             <article class="skill-category glass-panel-alt">
-                <h3>Salud, Seguridad y Ambiente Sano Primero</h3>
-                <p class="project-date">Prioridades Claras & Responsabilidad (Brian Tracy)</p>
+                <h3>{{ t['softskills']['c2_titulo'] }}</h3>
+                <p class="project-date">{{ t['softskills']['c2_sub'] }}</p>
                 <p class="project-description">
-                    Para mí, la salud, la seguridad física y un ambiente laboral sano y respetuoso están por encima de todo. Un equipo seguro y tratado con respeto trabaja con tranquilidad y da su mejor versión.
+                    {{ t['softskills']['c2_desc'] }}
                 </p>
                 <ul class="project-impact">
-                    <li><strong>Responsabilidad Personal:</strong> Con el enfoque del <em>Seminario Fénix</em>, asumo el control de mis decisiones para mantener el orden, las normas de seguridad y el buen trato diario.</li>
-                    <li><strong>Liderazgo con el Ejemplo:</strong> Exijo respeto y cuidado mutuo porque son la base para que cualquier operación funcione sin fricciones.</li>
+                    <li><strong>{{ t['softskills']['c2_li1_k'] }}</strong> {{ t['softskills']['c2_li1_v'] | safe }}</li>
+                    <li><strong>{{ t['softskills']['c2_li2_k'] }}</strong> {{ t['softskills']['c2_li2_v'] }}</li>
                 </ul>
             </article>
 
-            <!-- PILAR 3 ACTUALIZADO: APRENDIZAJE ORIENTADO A OBJETIVOS (SIN FRANKL NI GÓMEZ BLANES) -->
-            <!-- ¿Por qué?: Eliminamos los libros con los que no te sientes identificado y colocamos tu método real de aprendizaje autodidacta. -->
-            <!-- ¿Para qué?: Explicar exactamente cómo piensas cuando enfrentas un reto: definir la meta, detectar qué te falta saber y aprender la herramienta que lo resuelve. -->
+            <!-- PILAR 3: APRENDER PARA RESOLVER -->
             <article class="skill-category glass-panel-alt">
-                <h3>Aprender para Resolver: Mentalidad por Objetivos</h3>
-                <p class="project-date">Autodidacta Estratégico • Mejora Continua</p>
+                <h3>{{ t['softskills']['c3_titulo'] }}</h3>
+                <p class="project-date">{{ t['softskills']['c3_sub'] }}</p>
                 <p class="project-description">
-                    Cuando tengo un objetivo claro o me topo con una problemática, mi primer paso es preguntarme: <strong>¿qué tema o herramienta me falta aprender para lograrlo?</strong> No colecciono teoría por compromiso; leo, investigo y tomo cursos con el propósito directo de adquirir la habilidad que resuelve el problema.
+                    {{ t['softskills']['c3_desc'] | safe }}
                 </p>
                 <ul class="project-impact">
-                    <li><strong>Diagnóstico de Brechas:</strong> Si un proceso me rebasa, identifico qué conocimiento técnico, logístico o humano necesito dominar y voy tras él.</li>
-                    <li><strong>Del Estudio a la Práctica:</strong> Así fue como pasé de tener una necesidad en el trabajo a estudiar programación, bases de datos y automatización para construir mis propias soluciones.</li>
+                    <li><strong>{{ t['softskills']['c3_li1_k'] }}</strong> {{ t['softskills']['c3_li1_v'] }}</li>
+                    <li><strong>{{ t['softskills']['c3_li2_k'] }}</strong> {{ t['softskills']['c3_li2_v'] }}</li>
                 </ul>
             </article>
 
@@ -90,51 +80,58 @@
 <!-- ========================================= -->
 <section class="skills-section">
     <div class="section-container">
-        <h2 class="section-title">Herramientas & Formación Adquirida en el Camino</h2>
+        <h2 class="section-title">{{ t['softskills']['sec_formacion'] }}</h2>
 
         <div class="detailed-cards-grid">
 
-            <!-- UVM INGENIERÍA Y TRIPLETEN -->
+            <!-- TARJETA 4: UVM INGENIERÍA Y TRIPLETEN -->
             <article class="skill-category glass-panel-alt">
-                <h3>Ingeniería de Software & Ciencia de Datos</h3>
-                <p class="project-date">Universidad del Valle de México (UVM) • TripleTen</p>
+                <h3>{{ t['softskills']['c4_titulo'] }}</h3>
+                <p class="project-date">{{ t['softskills']['c4_sub'] }}</p>
                 <p class="project-description">
-                    Resultado directo de buscar el conocimiento que necesitaba para crecer: curso la Licenciatura en Ingeniería en Diseño de Software y Redes en la UVM y el Bootcamp de Ciencia de Datos en TripleTen mientras dirijo operaciones a tiempo completo.
+                    {{ t['softskills']['c4_desc'] }}
                 </p>
+                <!-- ¿Por qué?: Renderizamos dinámicamente las 3 etiquetas desde el arreglo c4_tags. -->
+                <!-- ¿Para qué?: Mantener traducidas las disciplinas académicas sin duplicar código HTML. -->
                 <div class="tech-stack-tags">
-                    <span class="tag">Ingeniería de Software</span>
-                    <span class="tag">Redes</span>
-                    <span class="tag">Data Science</span>
+                    {% for tag in t['softskills']['c4_tags'] %}
+                    <span class="tag">{{ tag }}</span>
+                    {% endfor %}
                 </div>
             </article>
 
-            <!-- CERTIFICADOS DE SOFT SKILLS E IA -->
+            <!-- TARJETA 5: CURSOS Y CERTIFICACIONES -->
             <article class="skill-category glass-panel-alt">
-                <h3>Cursos y Certificaciones para Resolver Problemas</h3>
-                <p class="project-date">UVM • Santander / Iberotech • Salesforce</p>
+                <h3>{{ t['softskills']['c5_titulo'] }}</h3>
+                <p class="project-date">{{ t['softskills']['c5_sub'] }}</p>
                 <p class="project-description">
-                    Cada curso y certificación que he tomado responde a una necesidad real de liderazgo, comunicación o integración tecnológica.
+                    {{ t['softskills']['c5_desc'] }}
                 </p>
                 <ul class="project-impact">
-                    <li>Certificados de competencias UVM en <strong>Empatía</strong>, <strong>Transformación</strong> y <strong>Resolución de Problemas</strong>.</li>
-                    <li>Insignia <strong>Trailhead Agentblazer Champion</strong> en Salesforce Agentforce AI y curso de <strong>IA como Herramienta de Trabajo</strong>.</li>
+                    <li>{{ t['softskills']['c5_li1'] | safe }}</li>
+                    <li>{{ t['softskills']['c5_li2'] | safe }}</li>
                 </ul>
             </article>
 
         </div>
 
         <!-- LLAMADO A LA ACCIÓN FINAL CON CHISPAS -->
+        <!-- ¿Por qué?: Inyectamos cta_wa_text desde locales/*.json dentro del enlace wa.me. -->
+        <!-- ¿Para qué?: Que un visitante en inglés o francés te escriba directamente en su propio idioma. -->
         <div style="text-align: center; margin-top: 4rem;">
             <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 1.1rem;">
-                ¿Quieres conectar con alguien que entiende que detrás de cada proceso y cada línea de código siempre hay personas?
+                {{ t['softskills']['cta_pregunta'] }}
             </p>
-            <a href="https://wa.me/5219987671050?text=Hola%20Alejandro,%20me%20identifiqué%20mucho%20con%20tu%20filosofía%20de%20trabajo%20y%20me%20gustaría%20conversar%20contigo." 
+            <a href="https://wa.me/5219987671050?text={{ t['softskills']['cta_wa_text'] }}"
                class="btn btn-primary btn-contacto-animado">
-               Iniciar Conversación por WhatsApp
+                {{ t['softskills']['cta_btn'] }}
             </a>
         </div>
     </div>
 </section>
+
+<!-- ¿Por qué?: Reutilizamos el componente oficial de credenciales filtrado por la rama softskills. -->
+<!-- ¿Para qué?: Desplegar tus 5 certificaciones humanas y de idioma en el idioma activo. -->
 {% set rama_certificados = 'softskills' %}
 {% include 'partials/_certificados.html' %}
 {% endblock %}
