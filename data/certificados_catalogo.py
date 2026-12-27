@@ -51,7 +51,7 @@ CERTIFICADOS_POR_RAMA = {
             }
         },
         {
-            "emisor": "Formación Digital Especializada",
+            "emisor": "Universidad del Valle de México (UVM)",
             "fecha": {"es": "Marzo 2026", "en": "March 2026", "fr": "Mars 2026"},
             "tipo": {"es": "Diploma Digital", "en": "Digital Diploma", "fr": "Diplôme Numérique"},
             "titulo": {
@@ -61,7 +61,7 @@ CERTIFICADOS_POR_RAMA = {
             }
         },
         {
-            "emisor": "Formación Profesional en IA",
+            "emisor": "Universidad del Valle de México (UVM)",
             "fecha": {"es": "2026", "en": "2026", "fr": "2026"},
             "tipo": {"es": "Certificado Profesional", "en": "Professional Certificate", "fr": "Certificat Professionnel"},
             "titulo": {
@@ -77,7 +77,7 @@ CERTIFICADOS_POR_RAMA = {
     # ==========================================================================
     "logistica": [
         {
-            "emisor": "Formación Especializada en Supply Chain",
+            "emisor": "Universidad del Valle de México (UVM)",
             "fecha": {"es": "Julio 2026", "en": "July 2026", "fr": "Juillet 2026"},
             "tipo": {"es": "Diploma Especializado", "en": "Specialized Diploma", "fr": "Diplôme Spécialisé"},
             "titulo": {
@@ -97,7 +97,7 @@ CERTIFICADOS_POR_RAMA = {
             }
         },
         {
-            "emisor": "Formación Especializada en Logística",
+            "emisor": "Universidad del Valle de México (UVM)",
             "fecha": {"es": "Diciembre 2025", "en": "December 2025", "fr": "Décembre 2025"},
             "tipo": {"es": "Certificado Especializado", "en": "Specialized Certificate", "fr": "Certificat Spécialisé"},
             "titulo": {
@@ -143,7 +143,7 @@ CERTIFICADOS_POR_RAMA = {
             }
         },
         {
-            "emisor": "Formación en Liderazgo & Gestión",
+            "emisor": "Universidad Veracruzana (UV)",
             "fecha": {"es": "2026", "en": "2026", "fr": "2026"},
             "tipo": {"es": "Constancia Oficial", "en": "Official Record", "fr": "Attestation Officielle"},
             "titulo": {
@@ -153,7 +153,7 @@ CERTIFICADOS_POR_RAMA = {
             }
         },
         {
-            "emisor": "Acreditación de Idioma Extranjero",
+            "emisor": "Universidad Veracruzana (UV)",
             "fecha": {"es": "Mayo 2021", "en": "May 2021", "fr": "Mai 2021"},
             "tipo": {"es": "Certificación de Idioma", "en": "Language Certification", "fr": "Certification Linguistique"},
             "titulo": {
