@@ -53,8 +53,31 @@
     }
     .sal-logo i { font-size: 1.5rem; }
     .sal-nav-links { display: flex; gap: 1.25rem; align-items: center; }
-    .sal-nav-links a { text-decoration: none; color: var(--sal-muted); font-weight: 600; font-size: 0.92rem; }
-    .sal-nav-links a:hover { color: var(--sal-primary); }
+    /* ¿Por qué?: Aplicamos :not(.sal-btn-primary) a los enlaces normales del menú. */
+/* ¿Para qué?: Evitar que el color gris oscuro pise al botón verde petróleo 'Agendar Cita'. */
+.sal-nav-links a:not(.sal-btn-primary) {
+  text-decoration: none;
+  color: var(--sal-muted);
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: color 0.2s ease;
+}
+
+/* ¿Por qué?: El hover en color petróleo aplica únicamente a los enlaces de texto del menú. */
+/* ¿Para qué?: Evitar que las letras del botón se vuelvan del mismo color que su fondo al pasar el ratón. */
+.sal-nav-links a:not(.sal-btn-primary):hover {
+  color: var(--sal-primary);
+}
+
+/* ¿Por qué?: Declaramos regla explícita de mayor especificidad para el botón dentro del header. */
+/* ¿Para qué?: Garantizar texto e ícono de WhatsApp en blanco puro (#FFFFFF) con contraste máximo en reposo y hover. */
+.sal-nav-links a.sal-btn-primary {
+  color: #FFFFFF;
+}
+.sal-nav-links a.sal-btn-primary:hover {
+  background: var(--sal-primary-dark);
+  color: #FFFFFF;
+}
 
     .sal-hero {
       background: linear-gradient(135deg, var(--sal-mint) 0%, #FFFFFF 70%);
