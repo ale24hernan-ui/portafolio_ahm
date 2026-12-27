@@ -1,42 +1,60 @@
 # ==============================================================================
 # ARCHIVO: plantillas_catalogo.py
-# ¿Por qué?: Centralizamos todos los nichos y variantes visuales en una sola estructura (Registry Pattern).
-# ¿Para qué?: Escalar a nuevos nichos o versiones v2/v3 editando solo este archivo, sin tocar app.py ni SQL.
+# ¿Por qué?: Centralizamos todos los nichos y variantes visuales en un solo registro trilingüe (Registry Pattern).
+# ¿Para qué?: Escalar a nuevos nichos o versiones v2/v3 en ES/EN/FR editando únicamente este archivo.
 # ==============================================================================
 
 CATALOGO_PLANTILLAS = {
     # --------------------------------------------------------------------------
-    # FASE 1 — ACTIVOS EN DICIEMBRE 2026 (PRIORIDAD ALTA PARA OLA DE ENERO)
+    # FASE 1 — ACTIVOS (PRIORIDAD ALTA)
     # --------------------------------------------------------------------------
     "salud": {
-        "orden": 1,                                              # ¿Por qué?: Entero de ordenamiento. ¿Para qué?: Mostrar Salud siempre en posición 1.
-        "nombre": "Salud y Consultorios",                        # ¿Por qué?: Nombre legible comercial. ¿Para qué?: Mostrarlo en tarjetas y WhatsApp.
-        "subtitulo": "Psicólogos, dentistas, nutriólogos y clínicas",  # ¿Por qué?: Ejemplos concretos. ¿Para qué?: Que el prospecto se identifique al instante.
-        "icono": "ph-heartbeat",                                 # ¿Por qué?: Clase de Phosphor Icons ya cargado. ¿Para qué?: Estética uniforme sin emojis planos.
-        "activo": True,                                          # ¿Por qué?: Interruptor booleano. ¿Para qué?: Activar/ocultar sin borrar código.
+        "orden": 1,
+        "nombre": {
+            "es": "Salud y Consultorios",
+            "en": "Health & Private Clinics",
+            "fr": "Santé & Cliniques Privées"
+        },
+        "subtitulo": {
+            "es": "Psicólogos, dentistas, nutriólogos y clínicas",
+            "en": "Psychologists, dentists, nutritionists & clinics",
+            "fr": "Psychologues, dentistes, nutritionnistes et cliniques"
+        },
+        "icono": "ph-heartbeat",
+        "activo": True,
         "variantes": {
             "v1": {
-                "nombre": "Clínico Sereno",                      # ¿Por qué?: Etiqueta del estilo visual. ¿Para qué?: Identificar variantes en A/B testing.
-                "template": "creatupaginaweb/salud/v1.html",     # ¿Por qué?: Ruta relativa en /templates. ¿Para qué?: Que Jinja2 cargue el HTML exacto.
-                "activo": True                                   # ¿Por qué?: Control por variante. ¿Para qué?: Habilitar solo diseños terminados.
+                "nombre": {
+                    "es": "Clínico Sereno",
+                    "en": "Serene Clinic",
+                    "fr": "Clinique Sereine"
+                },
+                "template": "creatupaginaweb/salud/v1.html",
+                "activo": True
             }
-            # Mañana, al crear un segundo diseño para salud, solo descomentas este bloque:
-            # "v2": {
-            #     "nombre": "Consultorio Moderno Dark",
-            #     "template": "creatupaginaweb/salud/v2.html",
-            #     "activo": True
-            # }
         }
     },
     "fitness": {
         "orden": 2,
-        "nombre": "Fitness, Estudios y Deporte",
-        "subtitulo": "Yoga, indoor cycling, gimnasios y ligas",
+        "nombre": {
+            "es": "Fitness, Estudios y Deporte",
+            "en": "Fitness, Studios & Sports",
+            "fr": "Fitness, Studios & Sport"
+        },
+        "subtitulo": {
+            "es": "Yoga, indoor cycling, gimnasios y ligas",
+            "en": "Yoga, indoor cycling, gyms & sports clubs",
+            "fr": "Yoga, cycling indoor, gyms et clubs sportifs"
+        },
         "icono": "ph-barbell",
         "activo": True,
         "variantes": {
             "v1": {
-                "nombre": "Estudio Energía",
+                "nombre": {
+                    "es": "Estudio Energía",
+                    "en": "Energy Studio",
+                    "fr": "Studio Énergie"
+                },
                 "template": "creatupaginaweb/fitness/v1.html",
                 "activo": True
             }
@@ -44,17 +62,29 @@ CATALOGO_PLANTILLAS = {
     },
 
     # --------------------------------------------------------------------------
-    # FASE 2 — APAGADOS POR REGLA 2 -> 20 (SE ACTIVAN TRAS CONTACTAR 20 LEADS)
+    # FASE 2 — APAGADOS POR REGLA 2 -> 20 (LISTOS EN 3 IDIOMAS AL ENCENDERLOS)
     # --------------------------------------------------------------------------
     "moda": {
         "orden": 3,
-        "nombre": "Marca de Ropa y Catálogo",
-        "subtitulo": "Streetwear, boutiques, joyería y accesorios",
+        "nombre": {
+            "es": "Marca de Ropa y Catálogo",
+            "en": "Apparel Brand & Catalog",
+            "fr": "Marque de Vêtements & Catalogue"
+        },
+        "subtitulo": {
+            "es": "Streetwear, boutiques, joyería y accesorios",
+            "en": "Streetwear, boutiques, jewelry & accessories",
+            "fr": "Streetwear, boutiques, bijoux et accessoires"
+        },
         "icono": "ph-t-shirt",
-        "activo": False,                                         # ¿Por qué?: False en Fase 1. ¿Para qué?: Ocultarlo hasta validar Salud y Fitness.
+        "activo": False,
         "variantes": {
             "v1": {
-                "nombre": "Editorial Minimal",
+                "nombre": {
+                    "es": "Editorial Minimal",
+                    "en": "Minimal Editorial",
+                    "fr": "Éditorial Minimal"
+                },
                 "template": "creatupaginaweb/moda/v1.html",
                 "activo": False
             }
@@ -62,13 +92,25 @@ CATALOGO_PLANTILLAS = {
     },
     "profesionales": {
         "orden": 4,
-        "nombre": "Profesionales y Bienes Raíces",
-        "subtitulo": "Inmobiliarias, abogados, contadores y arquitectos",
+        "nombre": {
+            "es": "Profesionales y Bienes Raíces",
+            "en": "Professionals & Real Estate",
+            "fr": "Professionnels & Immobilier"
+        },
+        "subtitulo": {
+            "es": "Inmobiliarias, abogados, contadores y arquitectos",
+            "en": "Real estate, lawyers, accountants & architects",
+            "fr": "Immobilier, avocats, comptables et architectes"
+        },
         "icono": "ph-buildings",
         "activo": False,
         "variantes": {
             "v1": {
-                "nombre": "Ejecutivo Sobrio",
+                "nombre": {
+                    "es": "Ejecutivo Sobrio",
+                    "en": "Clean Executive",
+                    "fr": "Exécutif Sobre"
+                },
                 "template": "creatupaginaweb/profesionales/v1.html",
                 "activo": False
             }
@@ -76,13 +118,25 @@ CATALOGO_PLANTILLAS = {
     },
     "turismo": {
         "orden": 5,
-        "nombre": "Turismo y Experiencias",
-        "subtitulo": "Tours, traslados privados, yates y hospedaje",
+        "nombre": {
+            "es": "Turismo y Experiencias",
+            "en": "Tourism & Experiences",
+            "fr": "Tourisme & Expériences"
+        },
+        "subtitulo": {
+            "es": "Tours, traslados privados, yates y hospedaje",
+            "en": "Tours, private transfers, yachts & stays",
+            "fr": "Excursions, transferts privés, yachts et séjours"
+        },
         "icono": "ph-compass",
         "activo": False,
         "variantes": {
             "v1": {
-                "nombre": "Caribe Directo",
+                "nombre": {
+                    "es": "Caribe Directo",
+                    "en": "Direct Caribbean",
+                    "fr": "Caraïbes Direct"
+                },
                 "template": "creatupaginaweb/turismo/v1.html",
                 "activo": False
             }
@@ -90,13 +144,25 @@ CATALOGO_PLANTILLAS = {
     },
     "mascotas": {
         "orden": 6,
-        "nombre": "Mascotas y Veterinarias",
-        "subtitulo": "Estéticas caninas, clínicas y hoteles pet",
+        "nombre": {
+            "es": "Mascotas y Veterinarias",
+            "en": "Pets & Veterinary Clinics",
+            "fr": "Animaux & Cliniques Vétérinaires"
+        },
+        "subtitulo": {
+            "es": "Estéticas caninas, clínicas y hoteles pet",
+            "en": "Pet grooming, vet clinics & pet hotels",
+            "fr": "Toilettage, cliniques vétérinaires et pensions"
+        },
         "icono": "ph-paw-print",
         "activo": False,
         "variantes": {
             "v1": {
-                "nombre": "Cálido Amigable",
+                "nombre": {
+                    "es": "Cálido Amigable",
+                    "en": "Warm & Friendly",
+                    "fr": "Chaleureux & Convivial"
+                },
                 "template": "creatupaginaweb/mascotas/v1.html",
                 "activo": False
             }
@@ -105,36 +171,52 @@ CATALOGO_PLANTILLAS = {
 }
 
 
-def obtener_nichos_activos():
+def resolver_texto_nicho(campo, lang="es"):
     """
-    ¿Por qué?: Creamos una función auxiliar de lectura filtrada y ordenada.
-    ¿Para qué?: Entregar a la portada solo los nichos encendidos, ordenados por prioridad, junto con sus variantes activas.
+    ¿Por qué?: Helper que extrae el idioma pedido desde un diccionario {es, en, fr} o devuelve texto plano.
+    ¿Para qué?: Evitar errores si algún campo futuro se escribe como cadena simple y aplicar cascada FR -> EN -> ES.
     """
-    nichos_filtrados = []                                        # ¿Por qué?: Lista vacía inicial. ¿Para qué?: Acumular diccionarios listos para Jinja2.
+    if not isinstance(campo, dict):
+        return str(campo or "")
+    if lang == "fr":
+        return campo.get("fr") or campo.get("en") or campo.get("es", "")
+    if lang == "en":
+        return campo.get("en") or campo.get("es", "")
+    return campo.get("es", "")
 
-    for slug, datos in CATALOGO_PLANTILLAS.items():              # ¿Por qué?: Recorremos cada nicho del diccionario maestro. ¿Para qué?: Inspeccionar su bandera 'activo'.
-        if not datos.get("activo"):                              # ¿Por qué?: Validación rápida. ¿Para qué?: Saltar cualquier giro apagado en Fase 1.
+
+def obtener_nichos_activos(lang="es"):
+    """
+    ¿Por qué?: Filtra únicamente nichos y variantes con activo=True y resuelve sus textos al idioma activo.
+    ¿Para qué?: Entregar a index_generador.html una lista lista para renderizar sin lógica de idioma en el HTML.
+    """
+    nichos_filtrados = []
+
+    for slug, datos in CATALOGO_PLANTILLAS.items():
+        if not datos.get("activo"):
             continue
 
-        # ¿Por qué?: Comprensión de diccionario sobre 'variantes'.
-        # ¿Para qué?: Filtrar únicamente las versiones visuales encendidas (v1, v2...) de este nicho.
+        # ¿Por qué?: Resolvemos el nombre de cada variante activa a texto plano en el idioma actual.
+        # ¿Para qué?: Que mapa_variantes en app.py y generador_form.js reciban cadenas limpias.
         variantes_activas = {
-            v_slug: v_info
+            v_slug: {
+                "nombre": resolver_texto_nicho(v_info["nombre"], lang),
+                "template": v_info["template"],
+                "activo": v_info["activo"]
+            }
             for v_slug, v_info in datos.get("variantes", {}).items()
             if v_info.get("activo")
         }
 
-        if variantes_activas:                                    # ¿Por qué?: Verificamos que exista al menos una variante activa. ¿Para qué?: Evitar tarjetas que lleven a 404.
+        if variantes_activas:
             nichos_filtrados.append({
-                "slug": slug,                                    # Clave URL limpia (ej. 'salud')
-                "orden": datos.get("orden", 99),                 # Prioridad visual
-                "nombre": datos["nombre"],                       # Título de la tarjeta
-                "subtitulo": datos["subtitulo"],                 # Descripción corta
-                "icono": datos.get("icono", "ph-layout"),        # Ícono Phosphor
-                "variantes": variantes_activas                   # Variantes listas para el selector dinámico
+                "slug": slug,
+                "orden": datos.get("orden", 99),
+                "nombre": resolver_texto_nicho(datos["nombre"], lang),
+                "subtitulo": resolver_texto_nicho(datos["subtitulo"], lang),
+                "icono": datos.get("icono", "ph-layout"),
+                "variantes": variantes_activas
             })
 
-    # ¿Por qué?: Ordenamos la lista por la llave 'orden' ascendente.
-    # ¿Para qué?: Garantizar el orden estratégico (1. Salud, 2. Fitness...) independientemente del orden de inserción.
     nichos_filtrados.sort(key=lambda item: item["orden"])
     return nichos_filtrados

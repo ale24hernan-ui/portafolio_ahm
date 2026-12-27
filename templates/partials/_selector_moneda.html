@@ -1,0 +1,45 @@
+<!-- ========================================================================= -->
+<!-- PARCIAL REUTILIZABLE: templates/partials/_selector_moneda.html            -->
+<!-- ¿Por qué?: Aislamos la cápsula MXN | CAD | USD con prefijo CSS sm-cur-.   -->
+<!-- ¿Para qué?: Reutilizarla en /creatupaginaweb y en _barra_cotizar sin chocar con otros estilos. -->
+<!-- ========================================================================= -->
+<style>
+  .sm-cur-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 5px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(250, 204, 21, 0.3);
+    backdrop-filter: blur(8px);
+    flex-shrink: 0;
+  }
+  .sm-cur-btn {
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: #cbd5e1;
+    line-height: 1.2;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+  .sm-cur-btn:hover {
+    color: #facc15;
+  }
+  .sm-cur-btn.sm-cur-active {
+    background: #10b981;
+    color: #062117 !important;
+  }
+</style>
+
+<!-- ¿Por qué?: Enviamos next=request.path para regresar exactamente a la misma vista comercial o demo. -->
+<!-- ¿Para qué?: Cambiar precios entre MXN, CAD y USD en 1 clic sin perder el nicho ni el idioma elegido. -->
+<div class="sm-cur-switcher" role="group" aria-label="Currency selector">
+  <a href="{{ url_for('cambiar_moneda', moneda='MXN', next=request.path) }}" class="sm-cur-btn {{ 'sm-cur-active' if moneda == 'MXN' else '' }}">MXN</a>
+  <a href="{{ url_for('cambiar_moneda', moneda='CAD', next=request.path) }}" class="sm-cur-btn {{ 'sm-cur-active' if moneda == 'CAD' else '' }}">CAD</a>
+  <a href="{{ url_for('cambiar_moneda', moneda='USD', next=request.path) }}" class="sm-cur-btn {{ 'sm-cur-active' if moneda == 'USD' else '' }}">USD</a>
+</div>

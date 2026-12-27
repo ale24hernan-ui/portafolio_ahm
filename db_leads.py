@@ -1,54 +1,80 @@
 # ==============================================================================
 # ARCHIVO: db_leads.py
 # ¿Por qué?: Aislamos toda la lógica de conexión y escritura a PostgreSQL en su propio módulo.
-# ¿Para qué?: Mantener app.py limpio, seguro contra SQL Injection y fácil de mantener o depurar.
+# ¿Para qué?: Soportar leads de México, Canadá y Global con blindaje total contra SQL Injection.
 # ==============================================================================
 
-import os                                                        # ¿Por qué?: Módulo estándar del sistema. ¿Para qué?: Leer la variable de entorno DATABASE_URL.
-import re                                                        # ¿Por qué?: Expresiones regulares. ¿Para qué?: Limpiar el teléfono dejando solo dígitos puros.
-import psycopg2                                                  # ¿Por qué?: Driver oficial de PostgreSQL en Python. ¿Para qué?: Ejecutar INSERT y UPDATE hacia Neon/Supabase.
-from dotenv import load_dotenv                                   # ¿Por qué?: Utilidad de python-dotenv. ¿Para qué?: Cargar el archivo .env automáticamente en entorno local.
+import os
+import re
+import psycopg2
+from dotenv import load_dotenv
 
-# ¿Por qué?: Ejecutamos load_dotenv() al importar el módulo.
-# ¿Para qué?: En local lee .env; en Render no afecta porque Render inyecta DATABASE_URL directo al sistema.
+# ¿Por qué?: Cargamos variables desde .env en local sin interferir con las variables de entorno de Render.
+# ¿Para qué?: Leer DATABASE_URL de forma segura sin exponer credenciales en el código.
 load_dotenv()
 
 
 def obtener_conexion():
     """
-    ¿Por qué?: Función fábrica que abre una conexión fresca a PostgreSQL.
-    ¿Para qué?: Validar que DATABASE_URL exista y devolver la conexión lista para operar con SSL.
+    ¿Por qué?: Abre una conexión fresca contra Neon PostgreSQL usando DATABASE_URL.
+    ¿Para qué?: Garantizar sesiones limpias y error descriptivo si falta la variable de entorno.
     """
-    db_url = os.getenv("DATABASE_URL")                           # ¿Por qué?: Leemos la URL secreta del entorno. ¿Para qué?: Nunca escribir contraseñas en el código fuente.
-    if not db_url:                                               # ¿Por qué?: Validación defensiva. ¿Para qué?: Mostrar un error claro si olvidaste configurar .env o Render.
+    db_url = os.getenv("DATABASE_URL")
+    if not db_url:
         raise RuntimeError("Falta la variable de entorno DATABASE_URL.")
-    return psycopg2.connect(db_url)                              # ¿Por qué?: Abrimos la sesión TCP/SSL contra Neon/Supabase. ¿Para qué?: Ejecutar consultas SQL seguras.
+    return psycopg2.connect(db_url)
 
 
 def extraer_lada(telefono_limpio):
     """
-    ¿Por qué?: Regla telefónica oficial de México.
-    ¿Para qué?: Extraer 2 dígitos para CDMX (55), Guadalajara (33) y Monterrey (81), y 3 dígitos para el resto del país (ej. 998 Cancún, 984 Playa).
+    ¿Por qué?: Clasifica códigos de área tanto para México (10 o 12 dígitos con 52) como para Canadá/EE. UU. (+1) y Global.
+    ¿Para qué?: Mantener tus consultas geográficas en DBeaver limpias y compatibles con VARCHAR(5) sin truncamientos.
     """
-    if not telefono_limpio or len(telefono_limpio) < 3:          # ¿Por qué?: Protección contra cadenas vacías. ¿Para qué?: Evitar errores de índice.
+    if not telefono_limpio or len(telefono_limpio) < 3:
         return None
-    if telefono_limpio[:2] in ("55", "33", "81"):                # ¿Por qué?: Verificamos los 3 códigos metropolitanos de 2 dígitos. ¿Para qué?: Clasificar correctamente CDMX, GDL y MTY en DBeaver.
-        return telefono_limpio[:2]
-    return telefono_limpio[:3]                                   # ¿Por qué?: Para el resto de la república. ¿Para qué?: Obtener LADAs de 3 dígitos como 998, 999, 228, etc.
+
+    # ¿Por qué?: Si un cliente mexicano escribe +52 + 10 dígitos (12 dígitos en total), quitamos el prefijo 52.
+    # ¿Para qué?: Clasificar 529981234567 igual que 9981234567 bajo la LADA '998' (Cancún).
+    if len(telefono_limpio) == 12 and telefono_limpio.startswith("52"):
+        tel_mx = telefono_limpio[2:]
+        return tel_mx[:2] if tel_mx[:2] in ("55", "33", "81") else tel_mx[:3]
+
+    # ¿Por qué?: Regla estándar nacional de 10 dígitos (CDMX 55, GDL 33, MTY 81 y resto a 3 dígitos).
+    # ¿Para qué?: Preservar 100% compatibilidad con tus registros históricos de México.
+    if len(telefono_limpio) == 10:
+        if telefono_limpio[:2] in ("55", "33", "81"):
+            return telefono_limpio[:2]
+        return telefono_limpio[:3]
+
+    # ¿Por qué?: Si tiene 11 dígitos iniciando con '1' (Canadá / EE. UU., ej. 1514... Montreal o 1416... Toronto).
+    # ¿Para qué?: Guardar '1514' (4 caracteres) para distinguir inmediatamente el código de área norteamericano en DBeaver.
+    if len(telefono_limpio) == 11 and telefono_limpio.startswith("1"):
+        return telefono_limpio[:4]
+
+    # ¿Por qué?: Para cualquier otro prefijo internacional (11 a 15 dígitos).
+    # ¿Para qué?: Guardar los primeros 4 dígitos del código de país/área sin exceder el límite de columna.
+    return telefono_limpio[:4]
 
 
-def registrar_lead(nombre_negocio, giro, diseno_variante, eslogan, telefono_raw, utm_source="organico"):
+def registrar_lead(
+    nombre_negocio,
+    giro,
+    diseno_variante,
+    eslogan,
+    telefono_raw,
+    utm_source="organico",
+    idioma_lead="es",
+    moneda_cotizacion="MXN"
+):
     """
-    ¿Por qué?: Inserta un nuevo prospecto en leads_demo_web usando parámetros seguros (%s).
-    ¿Para qué?: Guardar la inteligencia comercial y retornar el ID autoincremental al navegador para rastrear conversiones.
+    ¿Por qué?: Inserta un nuevo prospecto en leads_demo_web con parámetros seguros (%s) incluyendo idioma y moneda.
+    ¿Para qué?: Alimentar tu analítica internacional (MXN/CAD/USD y ES/EN/FR) y retornar el lead_id al navegador.
     """
-    # ¿Por qué?: Eliminamos espacios, guiones o paréntesis del teléfono con regex.
-    # ¿Para qué?: Guardar únicamente los 10 dígitos limpios y evitar basura analítica en PostgreSQL.
     telefono_limpio = re.sub(r"\D", "", str(telefono_raw))
-    lada = extraer_lada(telefono_limpio)                         # ¿Por qué?: Calculamos la LADA en Python. ¿Para qué?: Acelerar tus consultas geográficas en DBeaver.
+    lada = extraer_lada(telefono_limpio)
 
-    # ¿Por qué?: Sentencia INSERT con cláusula RETURNING id.
-    # ¿Para qué?: Recuperar en un solo viaje a la base el ID único asignado por SERIAL PRIMARY KEY.
+    # ¿Por qué?: Incluimos idioma_lead y moneda_cotizacion en el INSERT con RETURNING id.
+    # ¿Para qué?: Capturar el contexto completo del prospecto en una sola operación atómica.
     sql = """
         INSERT INTO leads_demo_web (
             nombre_negocio,
@@ -57,14 +83,14 @@ def registrar_lead(nombre_negocio, giro, diseno_variante, eslogan, telefono_raw,
             eslogan,
             telefono,
             lada,
-            utm_source
+            utm_source,
+            idioma_lead,
+            moneda_cotizacion
         )
-        VALUES (%s, %s, %s, %s, %s, %s, %s)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
         RETURNING id;
     """
 
-    # ¿Por qué?: Tupla de valores recortados al límite exacto de cada VARCHAR de la tabla.
-    # ¿Para qué?: Evitar errores de truncamiento si un usuario pega un texto excesivamente largo.
     valores = (
         nombre_negocio.strip()[:150],
         giro.strip()[:50],
@@ -72,31 +98,34 @@ def registrar_lead(nombre_negocio, giro, diseno_variante, eslogan, telefono_raw,
         (eslogan or "").strip()[:200],
         telefono_limpio[:20],
         lada,
-        (utm_source or "organico").strip()[:60]
+        (utm_source or "organico").strip()[:60],
+        (idioma_lead or "es").strip().lower()[:5],
+        (moneda_cotizacion or "MXN").strip().upper()[:5]
     )
 
-    # ¿Por qué?: Usamos bloque 'with' doble (conexión y cursor).
-    # ¿Para qué?: Garantizar commit automático si todo sale bien, rollback si hay error, y cierre seguro de recursos.
     with obtener_conexion() as conn:
         with conn.cursor() as cur:
-            cur.execute(sql, valores)                            # ¿Por qué?: Pasamos valores aparte del SQL. ¿Para qué?: Blindaje total contra SQL Injection.
-            lead_id = cur.fetchone()[0]                          # ¿Por qué?: Leemos la primera columna de la fila devuelta. ¿Para qué?: Obtener el entero del nuevo lead_id.
+            cur.execute(sql, valores)
+            lead_id = cur.fetchone()[0]
     return lead_id
 
 
-# ¿Por qué?: Agregamos problematicas_negocio=None como parámetro opcional al final de la firma.
-# ¿Para qué?: Recibir el texto del cliente sin romper la función si alguna llamada anterior no envía ese campo.
-def registrar_cotizacion(lead_id, paquete_elegido, diseno_variante_cotizacion, problematicas_negocio=None):
+def registrar_cotizacion(
+    lead_id,
+    paquete_elegido,
+    diseno_variante_cotizacion,
+    problematicas_negocio=None,
+    moneda_cotizacion=None
+):
     """
-    ¿Por qué?: Actualiza la fila existente del prospecto cuando hace clic en 'Cotizar por WhatsApp'.
-    ¿Para qué?: Medir tasa de conversión real, paquete elegido, variante visual (v1 vs v2) y dolores del negocio.
+    ¿Por qué?: Actualiza la fila del prospecto al hacer clic en 'Cotizar por WhatsApp'.
+    ¿Para qué?: Registrar paquete, variante A/B, problemáticas Dale Carnegie y la moneda exacta con la que cotizó.
     """
-    # ¿Por qué?: Limpiamos espacios sobrantes, recortamos a 500 caracteres y convertimos cadenas vacías en None.
-    # ¿Para qué?: Evitar textos basura y guardar NULL limpio en PostgreSQL cuando el cliente deje el campo vacío.
     problematicas_limpias = (problematicas_negocio or "").strip()[:500] or None
+    moneda_limpia = (moneda_cotizacion or "").strip().upper()[:5] or None
 
-    # ¿Por qué?: Agregamos la columna problematicas_negocio = %s dentro de la sentencia UPDATE.
-    # ¿Para qué?: Persistir en la base de datos exactamente lo que el dueño escribió en el modal.
+    # ¿Por qué?: Usamos COALESCE(%s, moneda_cotizacion) en el UPDATE.
+    # ¿Para qué?: Actualizar la divisa si el cliente la cambió dentro de la demo, o conservar la inicial si viene vacía.
     sql = """
         UPDATE leads_demo_web
         SET
@@ -104,17 +133,17 @@ def registrar_cotizacion(lead_id, paquete_elegido, diseno_variante_cotizacion, p
             paquete_elegido = %s,
             diseno_variante_cotizacion = %s,
             problematicas_negocio = %s,
+            moneda_cotizacion = COALESCE(%s, moneda_cotizacion),
             fecha_clic_cotizar = CURRENT_TIMESTAMP
         WHERE id = %s;
     """
 
-    # ¿Por qué?: Usamos bloque 'with' doble para conexión y cursor pasando los valores en tupla separada.
-    # ¿Para qué?: Garantizar commit automático, cierre seguro de recursos y protección total contra SQL Injection.
     with obtener_conexion() as conn:
         with conn.cursor() as cur:
             cur.execute(sql, (
-                paquete_elegido.strip()[:40],                     # ¿Por qué?: Recorte al límite VARCHAR(40). ¿Para qué?: Guardar el código del paquete sin errores.
-                (diseno_variante_cotizacion or "v1").strip()[:30],# ¿Por qué?: Valor por defecto 'v1'. ¿Para qué?: Asegurar que el A/B testing nunca quede vacío.
-                problematicas_limpias,                            # ¿Por qué?: Pasamos el texto limpio o None. ¿Para qué?: Llenar la nueva columna problematicas_negocio.
-                int(lead_id)                                      # ¿Por qué?: Conversión explícita a entero. ¿Para qué?: Coincidir con el tipo SERIAL PRIMARY KEY del WHERE.
+                paquete_elegido.strip()[:40],
+                (diseno_variante_cotizacion or "v1").strip()[:30],
+                problematicas_limpias,
+                moneda_limpia,
+                int(lead_id)
             ))
