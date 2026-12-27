@@ -225,7 +225,7 @@ body {
     background-color: var(--bg-dark); /* Asegura la consistencia del modo oscuro */
 }
 
-.section-container {
+.section-rcontaine {
     max-width: 1200px; /* Limita el ancho en pantallas ultra anchas */
     margin: 0 auto;    /* Centra el contenedor horizontalmente */
 }
@@ -1302,6 +1302,32 @@ html {
     /* ¿Para qué?: Para mantener la consistencia con el verde corporativo de WhatsApp Business Cloud, alineándose con tu expertise en la API. */
     background-color: #128C7E;
     transition-duration: .3s;
+}
+/* Red 6: Correo Corporativo (alejandro@soymonroy.com) */
+.containerEmail:hover {
+  /* ¿Por qué?: Usamos azul cian ejecutivo (#0EA5E9) para distinguirlo del amarillo de GitHub y el verde de WhatsApp. */
+  /* ¿Para qué?: Armonizar con tu paleta Dark Mode (#0A192F) proyectando formalidad técnica. */
+  background-color: #0EA5E9;
+  transition-duration: .3s;
+}
+
+/* ¿Por qué?: Enlace textual visible debajo de los botones sociales del footer. */
+/* ¿Para qué?: Facilitar lectura/copiado directo del correo corporativo sin romper el espaciado del footer. */
+.footer-email-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.4rem;
+  font-size: 0.92rem;
+  color: var(--text-light) !important;
+  letter-spacing: 0.2px;
+}
+
+.footer-email-link i {
+  /* ¿Por qué?: Resaltamos el ícono del sobre con tu amarillo racing. */
+  /* ¿Para qué?: Dar un ancla visual rápida al canal oficial de correo. */
+  color: var(--accent-yellow);
+  font-size: 1.1rem;
 }
 .socialContainer:active {
     /* ¿Por qué?: Transformación de escala al 90% (0.9). */

@@ -117,72 +117,99 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // --------------------------------------------------------------------------
-  // 4. CONVERSIÓN: TRACKING SQL (/cotizar) + GA4 + WHATSAPP TRILINGÜE
+  // 4. CONVERSIÓN UNIFICADA: TRACKING SQL (/cotizar) + GA4 + WHATSAPP / EMAIL
   // --------------------------------------------------------------------------
-  if (btnEnviarWa) {
-    btnEnviarWa.addEventListener("click", async () => {
-      const radioSel = overlay.querySelector('input[name="cw_paquete"]:checked');
-      const paqueteCodigo = radioSel ? radioSel.value : "esencial_6500";
-      const paqueteLabel = radioSel ? radioSel.dataset.label : "1. Página Esencial";
+  // ¿Por qué?: Capturamos también el nuevo botón de cotización por correo corporativo.
+  // ¿Para qué?: Que tanto WhatsApp como Email registren paquete, moneda y problemáticas en Neon PostgreSQL.
+  const btnEnviarEmail = document.getElementById("cw-btn-enviar-email");
 
-      const inputProblematicas = document.getElementById("cw-problematicas");
-      const problematicasTexto = inputProblematicas
-        ? inputProblematicas.value.trim().slice(0, 500)
-        : "";
+  // ¿Por qué?: Extraemos una función auxiliar única (principio DRY: Don't Repeat Yourself).
+  // ¿Para qué?: Evitar duplicar la lectura del formulario, el fetch a PostgreSQL y el armado del mensaje.
+  const procesarCotizacion = (canal) => {
+    // 1. Leemos el paquete seleccionado y el texto consultivo Dale Carnegie
+    const radioSel = overlay.querySelector('input[name="cw_paquete"]:checked');
+    const paqueteCodigo = radioSel ? radioSel.value : "esencial_6500";
+    const paqueteLabel = radioSel ? radioSel.dataset.label : "1. Página Esencial";
 
-      const nichoNombre = barra.dataset.nichoNombre || "Web";
-      const varianteSlug = barra.dataset.varianteSlug || "v1";
-      const varianteNombre = barra.dataset.varianteNombre || "v1";
-      const monedaActual = barra.dataset.moneda || monedaConfig;
-      const waAlejandro = barra.dataset.waAlejandro || "5219987671050";
+    const inputProblematicas = document.getElementById("cw-problematicas");
+    const problematicasTexto = inputProblematicas
+      ? inputProblematicas.value.trim().slice(0, 500)
+      : "";
 
-      // 1. Evento personalizado en Google Analytics 4 con divisa e idioma
-      if (typeof gtag === "function") {
-        gtag("event", "clic_cotizar_whatsapp", {
-          event_category: "creatupaginaweb",
-          event_label: `${barra.dataset.nichoSlug}_${varianteSlug}_${paqueteCodigo}_${monedaActual}_${langActual}`
+    const nichoNombre = barra.dataset.nichoNombre || "Web";
+    const varianteSlug = barra.dataset.varianteSlug || "v1";
+    const varianteNombre = barra.dataset.varianteNombre || "v1";
+    const monedaActual = barra.dataset.moneda || monedaConfig;
+    const waAlejandro = barra.dataset.waAlejandro || "5219987671050";
+
+    // 2. Evento personalizado en GA4 diferenciando canal ('clic_cotizar_whatsapp' vs 'clic_cotizar_email')
+    if (typeof gtag === "function") {
+      gtag("event", canal === "email" ? "clic_cotizar_email" : "clic_cotizar_whatsapp", {
+        event_category: "creatupaginaweb",
+        event_label: `${barra.dataset.nichoSlug}_${varianteSlug}_${paqueteCodigo}_${monedaActual}_${langActual}`
+      });
+    }
+
+    // 3. Registro asíncrono en PostgreSQL (Neon) con keepalive: true para no perder el dato al abrir la app
+    if (leadId) {
+      try {
+        fetch("/api/creatupaginaweb/cotizar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          keepalive: true,
+          body: JSON.stringify({
+            lead_id: leadId,
+            paquete_elegido: paqueteCodigo,
+            diseno_variante_cotizacion: varianteSlug,
+            problematicas: problematicasTexto,
+            moneda_cotizacion: monedaActual
+          })
         });
+      } catch (err) {
+        // Nunca bloqueamos el contacto con el cliente por un fallo temporal de telemetría
       }
+    }
 
-      // 2. Registro en PostgreSQL (Neon) incluyendo moneda_cotizacion actualizada
-      if (leadId) {
-        try {
-          fetch("/api/creatupaginaweb/cotizar", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            keepalive: true,
-            body: JSON.stringify({
-              lead_id: leadId,
-              paquete_elegido: paqueteCodigo,
-              diseno_variante_cotizacion: varianteSlug,
-              problematicas: problematicasTexto,
-              moneda_cotizacion: monedaActual
-            })
-          });
-        } catch (err) {
-          // Nunca bloqueamos la apertura de WhatsApp por un fallo de telemetría
-        }
-      }
+    // 4. Armamos el resumen estructurado en el idioma y moneda activos
+    const negocioFinal = nombreNegocio || txt.wa_negocio_default;
+    const lineasMensaje = [
+      txt.wa_intro,
+      `${txt.wa_negocio_lbl} ${negocioFinal}`,
+      `${txt.wa_nicho_lbl} ${nichoNombre} — ${varianteNombre} (${varianteSlug})`,
+      `${txt.wa_eslogan_lbl} ${eslogan || txt.wa_eslogan_default}`,
+      `${txt.wa_paquete_lbl} ${paqueteLabel}`,
+      `${txt.wa_moneda_lbl} ${monedaActual}`
+    ];
 
-      // 3. Mensaje oficial prellenado en el idioma y divisa activos del cliente
-      const lineasMensaje = [
-        txt.wa_intro,
-        `${txt.wa_negocio_lbl} ${nombreNegocio || txt.wa_negocio_default}`,
-        `${txt.wa_nicho_lbl} ${nichoNombre} — ${varianteNombre} (${varianteSlug})`,
-        `${txt.wa_eslogan_lbl} ${eslogan || txt.wa_eslogan_default}`,
-        `${txt.wa_paquete_lbl} ${paqueteLabel}`,
-        `${txt.wa_moneda_lbl} ${monedaActual}`
-      ];
+    if (problematicasTexto) {
+      lineasMensaje.push(`${txt.wa_prob_lbl} ${problematicasTexto}`);
+    }
 
-      if (problematicasTexto) {
-        lineasMensaje.push(`${txt.wa_prob_lbl} ${problematicasTexto}`);
-      }
+    lineasMensaje.push(txt.wa_cierre);
+    const cuerpoTexto = lineasMensaje.join("\n");
 
-      lineasMensaje.push(txt.wa_cierre);
-
-      const urlWhatsApp = `https://wa.me/${waAlejandro}?text=${encodeURIComponent(lineasMensaje.join("\n"))}`;
+    // 5. Despachamos al canal elegido por el prospecto
+    if (canal === "email") {
+      const asuntoTpl = txt.email_subject_tpl || "Cotización Web SoyMonroy — {negocio} ({paquete})";
+      const asunto = asuntoTpl
+        .replace("{negocio}", negocioFinal)
+        .replace("{paquete}", paqueteLabel);
+      const urlMailto = `mailto:alejandro@soymonroy.com?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpoTexto)}`;
+      window.location.href = urlMailto;
+    } else {
+      const urlWhatsApp = `https://wa.me/${waAlejandro}?text=${encodeURIComponent(cuerpoTexto)}`;
       window.open(urlWhatsApp, "_blank", "noopener,noreferrer");
-      cerrarModal();
-    });
+    }
+
+    cerrarModal();
+  };
+
+  // ¿Por qué?: Conectamos ambos botones a la misma función cambiando únicamente el parámetro de canal.
+  // ¿Para qué?: Mantener el código limpio, fácil de auditar y listo para futuros canales.
+  if (btnEnviarWa) {
+    btnEnviarWa.addEventListener("click", () => procesarCotizacion("whatsapp"));
+  }
+  if (btnEnviarEmail) {
+    btnEnviarEmail.addEventListener("click", () => procesarCotizacion("email"));
   }
 });

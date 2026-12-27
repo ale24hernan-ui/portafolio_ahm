@@ -332,6 +332,204 @@
       gap: 0.9rem;
     }
     .cw-conditions strong { color: var(--cw-text); }
+    /* =========================================================
+       BLOQUE 3: PÁGINAS DE CLIENTES (ESCALA REAL DE 3 NIVELES)
+       ========================================================= */
+    .cw-clients-section {
+      /* ¿Por qué?: Margen superior amplio respecto a las condiciones de precios. */
+      /* ¿Para qué?: Dar respiro visual y separar precios de evidencia real en producción. */
+      margin-top: 4rem;
+    }
+
+    .cw-clients-grid {
+      /* ¿Por qué?: Cuadrícula responsiva de 3 columnas en escritorio y 1 en móvil. */
+      /* ¿Para qué?: Alinear visualmente cada caso real con los 3 paquetes de precios de arriba. */
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cw-client-card {
+      background: var(--cw-card);
+      border: 1px solid var(--cw-border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cw-client-card:hover {
+      /* ¿Por qué?: Elevación sutil y borde amarillo al pasar el cursor. */
+      /* ¿Para qué?: Indicar interactividad manteniendo tu estética Dark Mode + Amarillo Racing. */
+      transform: translateY(-4px);
+      border-color: rgba(245, 197, 24, 0.55);
+    }
+
+    .cw-client-card.tier-featured {
+      border-color: rgba(245, 197, 24, 0.45);
+      background: linear-gradient(180deg, rgba(245, 197, 24, 0.06), rgba(255, 255, 255, 0.02));
+    }
+
+    .cw-client-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--cw-yellow);
+      background: rgba(245, 197, 24, 0.12);
+      border: 1px solid rgba(245, 197, 24, 0.35);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 0.85rem;
+    }
+
+    .cw-client-card h3 {
+      margin: 0 0 0.55rem;
+      font-size: 1.22rem;
+      color: var(--cw-text);
+    }
+
+    .cw-client-card p {
+      margin: 0 0 1.1rem;
+      font-size: 0.88rem;
+      color: var(--cw-muted);
+      line-height: 1.55;
+    }
+
+    .cw-client-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .cw-client-tag {
+      font-size: 0.74rem;
+      color: #D1D5DB;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .cw-client-btn {
+      /* ¿Por qué?: Botón de ancho completo al pie de cada tarjeta. */
+      /* ¿Para qué?: Garantizar que los 3 botones queden alineados horizontalmente sin importar el largo del texto. */
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.45rem;
+      width: 100%;
+      box-sizing: border-box;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.78rem 1rem;
+      border-radius: 10px;
+      border: 1.5px solid rgba(245, 197, 24, 0.5);
+      color: var(--cw-yellow);
+      background: rgba(245, 197, 24, 0.08);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .cw-client-btn:hover {
+      background: var(--cw-yellow);
+      color: #111318;
+    }
+
+    /* ¿Por qué?: Caja informativa discreta para gestionar la expectativa del Cold Start en Render Free. */
+    /* ¿Para qué?: Que el prospecto nunca confunda un servidor demo en reposo con lentitud en tu servicio pagado. */
+    .cw-coldstart-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      background: rgba(14, 165, 233, 0.08);
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.83rem;
+      color: #CBD5E1;
+      line-height: 1.5;
+    }
+
+    .cw-coldstart-note i {
+      color: #38BDF8;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* =========================================================
+       FOOTER COMERCIAL (CONTACTO DIRECTO + CORREO CORPORATIVO)
+       ========================================================= */
+    .cw-footer {
+      border-top: 1px solid var(--cw-border);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+    }
+
+    .cw-footer-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .cw-footer h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.2rem;
+      color: var(--cw-text);
+    }
+
+    .cw-footer p {
+      margin: 0 0 1.35rem;
+      font-size: 0.88rem;
+      color: var(--cw-muted);
+    }
+
+    .cw-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cw-footer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 1px solid var(--cw-border);
+      color: var(--cw-text);
+      background: rgba(255, 255, 255, 0.04);
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .cw-footer-pill:hover {
+      border-color: var(--cw-yellow);
+      color: var(--cw-yellow);
+      transform: translateY(-2px);
+    }
+
+    .cw-footer-pill.wa i { color: #25D366; font-size: 1.1rem; }
+    .cw-footer-pill.mail i { color: var(--cw-yellow); font-size: 1.1rem; }
+
+    .cw-footer-copy {
+      font-size: 0.78rem;
+      color: var(--cw-muted);
+      margin: 0 !important;
+    }
   </style>
 </head>
 <body class="cw-body">
@@ -561,6 +759,154 @@
         </div>
       </div>
     </section>
+    <!-- ========================================================= -->
+    <!-- BLOQUE 3: PÁGINAS DE CLIENTES (ESCALA REAL DE 3 NIVELES)  -->
+    <!-- ========================================================= -->
+    <section id="clientes-reales" class="cw-clients-section" aria-label="{{ t['cw']['clientes']['aria'] }}">
+      <div class="cw-section-head">
+        <span class="cw-badge">{{ t['cw']['clientes']['kicker'] }}</span>
+        <h2>{{ t['cw']['clientes']['title'] }}</h2>
+        <p>{{ t['cw']['clientes']['sub'] }}</p>
+      </div>
+
+      <div class="cw-clients-grid">
+        <!-- NIVEL 1: DEMOS INTERACTIVAS DE /CREATUPAGINAWEB -->
+        <article class="cw-client-card">
+          <div>
+            <span class="cw-client-badge">
+              <i class="ph ph-sparkle"></i> {{ t['cw']['clientes']['n1_badge'] }}
+            </span>
+            <h3>{{ t['cw']['clientes']['n1_title'] }}</h3>
+            <p>{{ t['cw']['clientes']['n1_desc'] }}</p>
+            <div class="cw-client-tags">
+              {% for tag in t['cw']['clientes']['n1_tags'] %}
+                <span class="cw-client-tag">{{ tag }}</span>
+              {% endfor %}
+            </div>
+          </div>
+          <!-- ¿Por qué?: Enlazamos al ancla del formulario superior. -->
+          <!-- ¿Para qué?: Que el prospecto pruebe su propio negocio en 30 segundos sin salir de la sala de ventas. -->
+          <a href="#form-generador-web" class="cw-client-btn">
+            {{ t['cw']['clientes']['n1_btn'] }}
+          </a>
+        </article>
+
+        <!-- NIVEL 2: BRAVE POWER STUDIO (SITIO COMPLETO REAL) -->
+        <article class="cw-client-card tier-featured">
+          <div>
+            <span class="cw-client-badge">
+              <i class="ph ph-lightning"></i> {{ t['cw']['clientes']['n2_badge'] }}
+            </span>
+            <h3>{{ t['cw']['clientes']['n2_title'] }}</h3>
+            <p>{{ t['cw']['clientes']['n2_desc'] }}</p>
+            <div class="cw-client-tags">
+              {% for tag in t['cw']['clientes']['n2_tags'] %}
+                <span class="cw-client-tag">{{ tag }}</span>
+              {% endfor %}
+            </div>
+          </div>
+          <!-- ¿Por qué?: target="_blank" + rel="noopener noreferrer" + atributo data-cliente-demo para GA4. -->
+          <!-- ¿Para qué?: Abrir la web real en nueva pestaña sin perder la sesión en /creatupaginaweb y medir clics. -->
+          <a href="https://bravepowerstudio.onrender.com/"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="cw-client-btn"
+             data-cliente-demo="brave_power_studio">
+            {{ t['cw']['clientes']['n2_btn'] }}
+          </a>
+        </article>
+
+        <!-- NIVEL 3: ART-TOURS TRANSFER (SISTEMA A LA MEDIDA REAL) -->
+        <article class="cw-client-card">
+          <div>
+            <span class="cw-client-badge">
+              <i class="ph ph-database"></i> {{ t['cw']['clientes']['n3_badge'] }}
+            </span>
+            <h3>{{ t['cw']['clientes']['n3_title'] }}</h3>
+            <p>{{ t['cw']['clientes']['n3_desc'] }}</p>
+            <div class="cw-client-tags">
+              {% for tag in t['cw']['clientes']['n3_tags'] %}
+                <span class="cw-client-tag">{{ tag }}</span>
+              {% endfor %}
+            </div>
+          </div>
+          <a href="https://art-tours-transfer.onrender.com"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="cw-client-btn"
+             data-cliente-demo="art_tours_transfer">
+            {{ t['cw']['clientes']['n3_btn'] }}
+          </a>
+        </article>
+      </div>
+
+      <!-- AVISO TRANSPARENTE DE COLD START EN SERVIDORES DEMO -->
+      <div class="cw-coldstart-note">
+        <i class="ph ph-info"></i>
+        <span>{{ t['cw']['clientes']['coldstart_html'] | safe }}</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- FOOTER COMERCIAL CON WHATSAPP Y CORREO CORPORATIVO        -->
+  <!-- ========================================================= -->
+  <footer class="cw-footer">
+    <div class="cw-footer-inner">
+      <h3>{{ t['cw']['footer']['title'] }}</h3>
+      <p>{{ t['cw']['footer']['sub'] | safe }}</p>
+
+      <div class="cw-footer-actions">
+        <a href="https://wa.me/5219987671050"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="cw-footer-pill wa">
+          <i class="ph ph-whatsapp-logo"></i>
+          <span>{{ t['cw']['footer']['btn_wa'] }}</span>
+        </a>
+
+        <a href="mailto:alejandro@soymonroy.com?subject={{ t['cw']['footer']['email_subject'] }}"
+           class="cw-footer-pill mail">
+          <i class="ph ph-envelope-simple"></i>
+          <span>{{ t['cw']['footer']['btn_email'] }}</span>
+        </a>
+      </div>
+
+      <p class="cw-footer-copy">{{ t['cw']['footer']['rights'] }}</p>
+    </div>
+  </footer>
+
+  <!-- ¿Por qué?: Precalentamiento silencioso (wake-up ping) y telemetría de clics a casos reales. -->
+  <!-- ¿Para qué?: Despertar los contenedores gratuitos de Render en segundo plano mientras el usuario lee los precios,
+       reduciendo drásticamente el tiempo de espera si decide visitar Brave Power Studio o Art-Tours Transfer. -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Esperamos 2.5 segundos para no competir con la carga inicial de /creatupaginaweb
+      setTimeout(() => {
+        const demosRender = [
+          "https://bravepowerstudio.onrender.com/",
+          "https://art-tours-transfer.onrender.com"
+        ];
+        // ¿Por qué?: mode: "no-cors" envía la petición GET para despertar Render sin arrojar error CORS en consola.
+        // ¿Para qué?: Iniciar el arranque del contenedor en segundo plano de forma invisible para el visitante.
+        demosRender.forEach((url) => {
+          fetch(url, { mode: "no-cors", cache: "no-store" }).catch(() => {});
+        });
+      }, 2500);
+
+      // 2. Medimos en Google Analytics 4 qué nivel real atrae más clics
+      document.querySelectorAll("[data-cliente-demo]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (typeof gtag === "function") {
+            gtag("event", "clic_caso_cliente", {
+              event_category: "creatupaginaweb",
+              event_label: btn.dataset.clienteDemo
+            });
+          }
+        });
+      });
+    });
+  </script>
   </main>
 
   <!-- ¿Por qué?: Inyectamos variantes activas y textos/moneda del formulario en JSON puro no ejecutable. -->

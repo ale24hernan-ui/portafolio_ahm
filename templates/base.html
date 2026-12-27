@@ -138,6 +138,25 @@
                         </svg>
                     </a>
                 </div>
+                <!-- ¿Por qué?: Agregamos un 5.º botón circular SVG con el mismo patrón que LinkedIn, GitHub, IG y WhatsApp. -->
+          <!-- ¿Para qué?: Mantener simetría visual y ofrecer contacto corporativo en 1 clic desde cualquier vista del portafolio. -->
+          <a class="socialContainer containerEmail"
+             href="mailto:alejandro@soymonroy.com?subject={{ t['base']['email_subject'] }}"
+             title="{{ t['base']['footer_email_title'] }}"
+             aria-label="{{ t['base']['footer_email_title'] }}">
+            <svg viewBox="0 0 512 512" class="socialSvg">
+              <path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"></path>
+            </svg>
+          </a>
+        </div>
+
+        <!-- ¿Por qué?: Mostramos también la dirección escrita y clickeable debajo de los círculos. -->
+        <!-- ¿Para qué?: Que reclutadores o clientes en PC sin app de correo configurada puedan leer o copiar alejandro@soymonroy.com al instante. -->
+        <a class="footer-email-link"
+           href="mailto:alejandro@soymonroy.com?subject={{ t['base']['email_subject'] }}">
+          <i class="ph ph-envelope-simple"></i> alejandro@soymonroy.com
+        </a>
+      </div>
             </div>
         </div>
         <div class="footer-bottom">

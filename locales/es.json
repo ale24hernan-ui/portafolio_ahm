@@ -19,6 +19,8 @@
     "footer_soft": "Soft Skills & Cultura (10%)",
     "footer_conecta": "Conecta Conmigo",
     "footer_derechos": "© 2026 Alejandro Monroy. Todos los derechos reservados.",
+    "footer_email_title": "Enviar correo a alejandro@soymonroy.com",
+    "email_subject": "Contacto%20desde%20soymonroy.com",
     "elogios": [
       "¡Buena elección!",
       "¡Excelente paso!",
@@ -311,10 +313,22 @@
       "period_all": "Acumulado Real (14 Oct – 23 Dic 2026)",
       "period_closed": "Meses Cerrados (Oct + Nov 2026)",
       "months": {
-        "2026-10": { "label": "Oct 2026 (14-31)", "full": "Octubre 2026 (Parcial 18d)" },
-        "2026-11": { "label": "Nov 2026", "full": "Noviembre 2026 (1er Mes Completo)" },
-        "2026-12": { "label": "Dic 2026 (1-23)", "full": "Diciembre 2026 (Corte día 23)" },
-        "2026-12-PROJ": { "label": "Dic 2026 (Proy. 31d)", "full": "Proyección Cierre Diciembre (31d)" }
+        "2026-10": {
+          "label": "Oct 2026 (14-31)",
+          "full": "Octubre 2026 (Parcial 18d)"
+        },
+        "2026-11": {
+          "label": "Nov 2026",
+          "full": "Noviembre 2026 (1er Mes Completo)"
+        },
+        "2026-12": {
+          "label": "Dic 2026 (1-23)",
+          "full": "Diciembre 2026 (Corte día 23)"
+        },
+        "2026-12-PROJ": {
+          "label": "Dic 2026 (Proy. 31d)",
+          "full": "Proyección Cierre Diciembre (31d)"
+        }
       },
       "workflows": {
         "WF 2": "Cotizaciones (Correo)",
@@ -339,7 +353,15 @@
         "Operaciones y Logística",
         "Prospección / Externos"
       ],
-      "weekdays": ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"],
+      "weekdays": [
+        "Dom",
+        "Lun",
+        "Mar",
+        "Mié",
+        "Jue",
+        "Vie",
+        "Sáb"
+      ],
       "kpi": {
         "l1": "Capacidad Liberada (Bruta)",
         "d1_tpl": "{ejec} corridas · {unid} unidades",
@@ -552,6 +574,8 @@
       "carnegie_lbl": "Cuéntame con confianza (opcional): ¿Cuáles serían las 3 primeras problemáticas que tiene tu negocio hoy y te gustaría solucionar?",
       "carnegie_ph": "Escribe libremente... Ej. 1) Pierdo tiempo agendando citas por mensaje, 2) Mis clientes no encuentran mis precios, 3) Llevo mis cobros en libreta...",
       "btn_wa": "Cotizar por WhatsApp Ahora →",
+      "or_divider": "o si prefieres correo corporativo",
+      "btn_email": "Cotizar por Correo (alejandro@soymonroy.com)",
       "foot_v1": "El dominio .com (",
       "foot_v2": "/año aprox.) queda 100% a tu nombre."
     },
@@ -575,7 +599,50 @@
       "wa_paquete_lbl": "• Paquete elegido:",
       "wa_moneda_lbl": "• Moneda de cotización:",
       "wa_prob_lbl": "• Problemáticas a solucionar:",
-      "wa_cierre": "¿Cuáles son los siguientes pasos para arrancar?"
+      "wa_cierre": "¿Cuáles son los siguientes pasos para arrancar?",
+      "email_subject_tpl": "Cotización Web SoyMonroy — {negocio} ({paquete})"
+    },
+    "clientes": {
+      "aria": "Páginas de clientes y escala real de niveles",
+      "kicker": "Evidencia Real en Producción",
+      "title": "Conoce la Escala Real de Nuestros 3 Niveles",
+      "sub": "No vendemos promesas ni plantillas genéricas: explora proyectos reales en vivo para elegir el nivel exacto que tu negocio necesita hoy.",
+      "n1_badge": "Nivel 1 • Página Esencial",
+      "n1_title": "Demos Interactivas en Vivo",
+      "n1_desc": "Sitio de 1 pantalla Mobile-First listo para convertir visitas en mensajes de WhatsApp. Ideal para consultorios, estudios y negocios locales.",
+      "n1_tags": [
+        "1 Pantalla",
+        "Mobile-First",
+        "WhatsApp Directo"
+      ],
+      "n1_btn": "Crear mi Muestra Arriba ↑",
+      "n2_badge": "Nivel 2 • Sitio Completo",
+      "n2_title": "Brave Power Studio",
+      "n2_desc": "Experiencia multipágina con identidad de marca exclusiva, horarios claros y flujos de reserva optimizados para celular en un estudio de cycling y wellness.",
+      "n2_tags": [
+        "Diseño Exclusivo",
+        "Multipágina",
+        "Reservas WhatsApp"
+      ],
+      "n2_btn": "Visitar Brave Power Studio ↗",
+      "n3_badge": "Nivel 3 • Sistema a la Medida",
+      "n3_title": "Art-Tours Transfer",
+      "n3_desc": "Plataforma web con lógica de negocio, base de datos PostgreSQL, cálculo dinámico de unidades/tarifas y automatización operativa en la nube.",
+      "n3_tags": [
+        "Python + Flask",
+        "Base de Datos SQL",
+        "Automatización"
+      ],
+      "n3_btn": "Visitar Art-Tours Transfer ↗",
+      "coldstart_html": "<strong>Nota de velocidad:</strong> Los ejemplos de Nivel 2 y 3 corren en servidor demostrativo gratuito (puede tardar ~20–35 seg en despertar si estaba en reposo). Tu página contratada se despliega optimizada para carga rápida (&lt;2 seg)."
+    },
+    "footer": {
+      "title": "¿Prefieres platicar directo antes de cotizar?",
+      "sub": "Atención directa con Alejandro Monroy. También puedo configurar tu <strong>correo corporativo con dominio propio</strong> (ej. contacto@tunegocio.com) como valor agregado.",
+      "btn_wa": "WhatsApp: 998 767 1050",
+      "btn_email": "alejandro@soymonroy.com",
+      "email_subject": "Consulta%20de%20P%C3%A1gina%20Web%20-%20SoyMonroy",
+      "rights": "© 2026 SoyMonroy Web • Cancún, México & Atención Internacional"
     }
   },
   "cw_demos": {
@@ -659,7 +726,11 @@
       "sec2_sub": "Precios ilustrativos de muestra; los ajustamos al 100% a las tarifas reales de tu estudio, gimnasio o liga deportiva.",
       "p1_tag": "Primer Contacto",
       "p1_t": "Clase Muestra",
-      "p1_price": { "MXN": "$150", "CAD": "$25", "USD": "$20" },
+      "p1_price": {
+        "MXN": "$150",
+        "CAD": "$25",
+        "USD": "$20"
+      },
       "p1_unit": "/ sesión",
       "p1_li1": "Acceso a cualquier clase del horario",
       "p1_li2": "Préstamo de equipo incluido",
@@ -667,7 +738,11 @@
       "p1_btn": "Apartar Clase Muestra",
       "p2_tag": "Más Elegido",
       "p2_t": "Paquete 10 Clases",
-      "p2_price": { "MXN": "$1,250", "CAD": "$195", "USD": "$150" },
+      "p2_price": {
+        "MXN": "$1,250",
+        "CAD": "$195",
+        "USD": "$150"
+      },
       "p2_unit": "/ vigencia 45 días",
       "p2_li1": "Combina todas las disciplinas",
       "p2_li2": "Reserva directa por WhatsApp",
@@ -675,7 +750,11 @@
       "p2_btn": "Quiero este Paquete →",
       "p3_tag": "Sin Límites",
       "p3_t": "Mensualidad Ilimitada",
-      "p3_price": { "MXN": "$1,890", "CAD": "$260", "USD": "$199" },
+      "p3_price": {
+        "MXN": "$1,890",
+        "CAD": "$260",
+        "USD": "$199"
+      },
       "p3_unit": "/ mes",
       "p3_li1": "Clases ilimitadas lunes a sábado",
       "p3_li2": "Prioridad en horarios estelares",

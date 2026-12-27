@@ -19,6 +19,8 @@
     "footer_soft": "Soft Skills & Culture (10%)",
     "footer_conecta": "Connect With Me",
     "footer_derechos": "© 2026 Alejandro Monroy. All rights reserved.",
+    "footer_email_title": "Send email to alejandro@soymonroy.com",
+    "email_subject": "Inquiry%20from%20soymonroy.com",
     "elogios": [
       "Great choice!",
       "Excellent move!",
@@ -311,10 +313,22 @@
       "period_all": "Cumulative Actuals (Oct 14 – Dec 23, 2026)",
       "period_closed": "Closed Months (Oct + Nov 2026)",
       "months": {
-        "2026-10": { "label": "Oct 2026 (14-31)", "full": "October 2026 (Partial 18d)" },
-        "2026-11": { "label": "Nov 2026", "full": "November 2026 (1st Full Month)" },
-        "2026-12": { "label": "Dec 2026 (1-23)", "full": "December 2026 (Cutoff Day 23)" },
-        "2026-12-PROJ": { "label": "Dec 2026 (Proj. 31d)", "full": "December Month-End Projection (31d)" }
+        "2026-10": {
+          "label": "Oct 2026 (14-31)",
+          "full": "October 2026 (Partial 18d)"
+        },
+        "2026-11": {
+          "label": "Nov 2026",
+          "full": "November 2026 (1st Full Month)"
+        },
+        "2026-12": {
+          "label": "Dec 2026 (1-23)",
+          "full": "December 2026 (Cutoff Day 23)"
+        },
+        "2026-12-PROJ": {
+          "label": "Dec 2026 (Proj. 31d)",
+          "full": "December Month-End Projection (31d)"
+        }
       },
       "workflows": {
         "WF 2": "Sales Quotes (Email)",
@@ -339,7 +353,15 @@
         "Operations & Logistics",
         "Prospecting / External"
       ],
-      "weekdays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+      "weekdays": [
+        "Sun",
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
       "kpi": {
         "l1": "Freed Capacity (Gross)",
         "d1_tpl": "{ejec} runs · {unid} units",
@@ -552,6 +574,8 @@
       "carnegie_lbl": "Feel free to share (optional): What are the top 3 operational headaches your business faces today that you would like to solve?",
       "carnegie_ph": "Write freely... E.g., 1) I lose time booking appointments via DM, 2) Clients can't find my pricing, 3) I track payments on paper...",
       "btn_wa": "Request Quote via WhatsApp →",
+      "or_divider": "or if you prefer email",
+      "btn_email": "Request Quote via Email (alejandro@soymonroy.com)",
       "foot_v1": "Your .com domain (approx. ",
       "foot_v2": "/yr) stays 100% under your ownership."
     },
@@ -575,7 +599,50 @@
       "wa_paquete_lbl": "• Selected package:",
       "wa_moneda_lbl": "• Quote currency:",
       "wa_prob_lbl": "• Key challenges to solve:",
-      "wa_cierre": "What are the next steps to get started?"
+      "wa_cierre": "What are the next steps to get started?",
+      "email_subject_tpl": "SoyMonroy Web Quote — {negocio} ({paquete})"
+    },
+    "clientes": {
+      "aria": "Client websites and real service tiers",
+      "kicker": "Live Production Proof",
+      "title": "Explore the Real Scale of Our 3 Tiers",
+      "sub": "No empty promises or generic templates: explore live production builds so you can pick the exact tier your business needs today.",
+      "n1_badge": "Tier 1 • Essential Page",
+      "n1_title": "Live Interactive Previews",
+      "n1_desc": "A fast, single-page Mobile-First website engineered to turn visitors into direct WhatsApp inquiries. Ideal for clinics, studios, and local businesses.",
+      "n1_tags": [
+        "1-Page Layout",
+        "Mobile-First",
+        "Direct WhatsApp"
+      ],
+      "n1_btn": "Build My Preview Above ↑",
+      "n2_badge": "Tier 2 • Full Website",
+      "n2_title": "Brave Power Studio",
+      "n2_desc": "Multi-section custom brand website with clear class schedules and mobile-first booking workflows built for an indoor cycling & wellness studio.",
+      "n2_tags": [
+        "Custom Brand UI",
+        "Multi-Page",
+        "WhatsApp Flows"
+      ],
+      "n2_btn": "Visit Brave Power Studio ↗",
+      "n3_badge": "Tier 3 • Custom Web System",
+      "n3_title": "Art-Tours Transfer",
+      "n3_desc": "Full web platform backed by PostgreSQL, dynamic vehicle/fare calculation, and automated booking workflows running in the cloud.",
+      "n3_tags": [
+        "Python + Flask",
+        "PostgreSQL DB",
+        "Automation"
+      ],
+      "n3_btn": "Visit Art-Tours Transfer ↗",
+      "coldstart_html": "<strong>Speed note:</strong> Tier 2 &amp; 3 showcase links run on free demo cloud instances (first load may take ~20–35s to wake up). Your live client site is deployed for fast everyday performance (&lt;2s)."
+    },
+    "footer": {
+      "title": "Prefer to chat directly before requesting a quote?",
+      "sub": "Direct communication with Alejandro Monroy. I can also set up your <strong>custom domain business email</strong> (e.g. hello@yourbusiness.com) as an optional add-on.",
+      "btn_wa": "WhatsApp: +52 998 767 1050",
+      "btn_email": "alejandro@soymonroy.com",
+      "email_subject": "Website%20Inquiry%20-%20SoyMonroy%20Web",
+      "rights": "© 2026 SoyMonroy Web • Mexico, Canada & Global Clients"
     }
   },
   "cw_demos": {
@@ -659,7 +726,11 @@
       "sec2_sub": "Illustrative sample rates; we adapt them 100% to your studio, gym, or sports club pricing.",
       "p1_tag": "First Visit",
       "p1_t": "Drop-In Trial Class",
-      "p1_price": { "MXN": "$150", "CAD": "$25", "USD": "$20" },
+      "p1_price": {
+        "MXN": "$150",
+        "CAD": "$25",
+        "USD": "$20"
+      },
       "p1_unit": "/ session",
       "p1_li1": "Access to any class on the schedule",
       "p1_li2": "Equipment rental included",
@@ -667,7 +738,11 @@
       "p1_btn": "Reserve Trial Class",
       "p2_tag": "Most Popular",
       "p2_t": "10-Class Pack",
-      "p2_price": { "MXN": "$1,250", "CAD": "$195", "USD": "$150" },
+      "p2_price": {
+        "MXN": "$1,250",
+        "CAD": "$195",
+        "USD": "$150"
+      },
       "p2_unit": "/ valid 45 days",
       "p2_li1": "Mix and match all disciplines",
       "p2_li2": "Direct WhatsApp booking",
@@ -675,7 +750,11 @@
       "p2_btn": "Get This Pack →",
       "p3_tag": "No Limits",
       "p3_t": "Unlimited Monthly",
-      "p3_price": { "MXN": "$1,890", "CAD": "$260", "USD": "$199" },
+      "p3_price": {
+        "MXN": "$1,890",
+        "CAD": "$260",
+        "USD": "$199"
+      },
       "p3_unit": "/ month",
       "p3_li1": "Unlimited classes Monday to Saturday",
       "p3_li2": "Priority peak-hour booking",

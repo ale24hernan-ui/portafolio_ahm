@@ -19,6 +19,8 @@
     "footer_soft": "Savoir-être & Culture (10%)",
     "footer_conecta": "Restons en Contact",
     "footer_derechos": "© 2026 Alejandro Monroy. Tous droits réservés.",
+    "footer_email_title": "Envoyer un courriel à alejandro@soymonroy.com",
+    "email_subject": "Contact%20depuis%20soymonroy.com",
     "elogios": [
       "Excellent choix !",
       "Belle initiative !",
@@ -196,7 +198,7 @@
     "kicker": "Pilier 04 • 10% du Profil Intégral",
     "h1_parte1": "Leadership Humain &",
     "h1_span": "Esprit de Croissance",
-    "h2": "Prendre Soin des Personnes, Perfektionner les Processus et Apprendre avec But",
+    "h2": "Prendre Soin des Personnes, Perfectionner les Processus et Apprendre avec But",
     "manifiesto": "Travailler avec de vraies équipes m'a appris que la santé, la sécurité et le respect passent toujours en premier ; que lorsqu'une erreur survient, ce sont les processus qui échouent et non les personnes ; et que devant chaque objectif, la première étape consiste à identifier quelle nouvelle compétence apprendre pour l'atteindre.",
     "sec_sistema": "Mon Système d'Exploitation Humain",
     "c1_titulo": "Les Processus Échouent, Pas les Personnes",
@@ -311,10 +313,22 @@
       "period_all": "Cumul Réel (14 oct. – 23 déc. 2026)",
       "period_closed": "Mois Clôturés (Oct. + Nov. 2026)",
       "months": {
-        "2026-10": { "label": "Oct. 2026 (14-31)", "full": "Octobre 2026 (Partiel 18j)" },
-        "2026-11": { "label": "Nov. 2026", "full": "Novembre 2026 (1er Mois Complet)" },
-        "2026-12": { "label": "Déc. 2026 (1-23)", "full": "Décembre 2026 (Arrêté au 23)" },
-        "2026-12-PROJ": { "label": "Déc. 2026 (Proj. 31j)", "full": "Projection Clôture Décembre (31j)" }
+        "2026-10": {
+          "label": "Oct. 2026 (14-31)",
+          "full": "Octobre 2026 (Partiel 18j)"
+        },
+        "2026-11": {
+          "label": "Nov. 2026",
+          "full": "Novembre 2026 (1er Mois Complet)"
+        },
+        "2026-12": {
+          "label": "Déc. 2026 (1-23)",
+          "full": "Décembre 2026 (Arrêté au 23)"
+        },
+        "2026-12-PROJ": {
+          "label": "Déc. 2026 (Proj. 31j)",
+          "full": "Projection Clôture Décembre (31j)"
+        }
       },
       "workflows": {
         "WF 2": "Soumissions (Courriel)",
@@ -339,7 +353,15 @@
         "Opérations et Logistique",
         "Prospection / Externes"
       ],
-      "weekdays": ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"],
+      "weekdays": [
+        "Dim",
+        "Lun",
+        "Mar",
+        "Mer",
+        "Jeu",
+        "Ven",
+        "Sam"
+      ],
       "kpi": {
         "l1": "Capacité Libérée (Brute)",
         "d1_tpl": "{ejec} exéc. · {unid} unités",
@@ -552,6 +574,8 @@
       "carnegie_lbl": "Dites-moi en toute confiance (optionnel) : Quels sont les 3 principaux défis actuels de votre entreprise que vous aimeriez résoudre ?",
       "carnegie_ph": "Écrivez librement... Ex. 1) Je perds du temps à planifier par message, 2) Mes clients ne trouvent pas mes tarifs, 3) Je suis mes paiements sur papier...",
       "btn_wa": "Demander un Devis sur WhatsApp →",
+      "or_divider": "ou par courriel professionnel",
+      "btn_email": "Demander un devis par courriel (alejandro@soymonroy.com)",
       "foot_v1": "Le domaine .com (env. ",
       "foot_v2": "/an) reste 100 % à votre nom."
     },
@@ -575,7 +599,50 @@
       "wa_paquete_lbl": "• Forfait choisi :",
       "wa_moneda_lbl": "• Devise du devis :",
       "wa_prob_lbl": "• Défis prioritaires à résoudre :",
-      "wa_cierre": "Quelles sont les prochaines étapes pour démarrer ?"
+      "wa_cierre": "Quelles sont les prochaines étapes pour démarrer ?",
+      "email_subject_tpl": "Devis Web SoyMonroy — {negocio} ({paquete})"
+    },
+    "clientes": {
+      "aria": "Sites clients et échelle réelle des 3 niveaux",
+      "kicker": "Preuves Réelles en Production",
+      "title": "Découvrez l'Échelle Réelle de nos 3 Niveaux",
+      "sub": "Sans promesses vides ni modèles génériques : explorez de vrais projets en ligne pour choisir le niveau exact adapté à votre entreprise.",
+      "n1_badge": "Niveau 1 • Page Essentielle",
+      "n1_title": "Démos Interactives en Direct",
+      "n1_desc": "Site d'une page Mobile-First conçu pour convertir vos visiteurs en messages WhatsApp. Idéal pour cliniques, studios et commerces locaux.",
+      "n1_tags": [
+        "1 Page",
+        "Mobile-First",
+        "WhatsApp Direct"
+      ],
+      "n1_btn": "Créer mon Aperçu Plus Haut ↑",
+      "n2_badge": "Niveau 2 • Site Complet",
+      "n2_title": "Brave Power Studio",
+      "n2_desc": "Site multi-pages sur mesure avec identité visuelle affirmée, horaires clairs et réservations fluides sur mobile pour un studio de cycling et bien-être.",
+      "n2_tags": [
+        "Design Sur Mesure",
+        "Multi-Pages",
+        "Flux WhatsApp"
+      ],
+      "n2_btn": "Visiter Brave Power Studio ↗",
+      "n3_badge": "Niveau 3 • Système Sur Mesure",
+      "n3_title": "Art-Tours Transfer",
+      "n3_desc": "Plateforme web complète avec base de données PostgreSQL, calcul dynamique des véhicules/tarifs et automatisation opérationnelle dans le cloud.",
+      "n3_tags": [
+        "Python + Flask",
+        "Base SQL",
+        "Automatisation"
+      ],
+      "n3_btn": "Visiter Art-Tours Transfer ↗",
+      "coldstart_html": "<strong>Note de chargement :</strong> Les vitrines de Niveau 2 et 3 tournent sur un serveur démo gratuit (réveil initial possible en ~20–35 s). Votre site client final est déployé pour un chargement rapide (&lt;2 s)."
+    },
+    "footer": {
+      "title": "Vous préférez échanger directement avant un devis ?",
+      "sub": "Contact direct avec Alejandro Monroy. Je peux aussi configurer votre <strong>courriel professionnel sur votre domaine</strong> (ex. info@votreentreprise.com) en option.",
+      "btn_wa": "WhatsApp : +52 998 767 1050",
+      "btn_email": "alejandro@soymonroy.com",
+      "email_subject": "Demande%20Site%20Web%20-%20SoyMonroy",
+      "rights": "© 2026 SoyMonroy Web • Mexique, Canada & Clients Internationaux"
     }
   },
   "cw_demos": {
@@ -659,7 +726,11 @@
       "sec2_sub": "Tarifs illustratifs d'exemple ; nous les adaptons à 100 % aux prix réels de votre studio, gym ou club sportif.",
       "p1_tag": "Premier Contact",
       "p1_t": "Cours d'Essai",
-      "p1_price": { "MXN": "$150", "CAD": "$25", "USD": "$20" },
+      "p1_price": {
+        "MXN": "$150",
+        "CAD": "$25",
+        "USD": "$20"
+      },
       "p1_unit": "/ séance",
       "p1_li1": "Accès à n'importe quel cours à l'horaire",
       "p1_li2": "Prêt d'équipement inclus",
@@ -667,7 +738,11 @@
       "p1_btn": "Réserver Mon Essai",
       "p2_tag": "Le Plus Populaire",
       "p2_t": "Carte 10 Cours",
-      "p2_price": { "MXN": "$1,250", "CAD": "$195", "USD": "$150" },
+      "p2_price": {
+        "MXN": "$1,250",
+        "CAD": "$195",
+        "USD": "$150"
+      },
       "p2_unit": "/ valide 45 jours",
       "p2_li1": "Combinez toutes les disciplines",
       "p2_li2": "Réservation directe sur WhatsApp",
@@ -675,7 +750,11 @@
       "p2_btn": "Choisir Cette Carte →",
       "p3_tag": "Sans Limite",
       "p3_t": "Mensuel Illimité",
-      "p3_price": { "MXN": "$1,890", "CAD": "$260", "USD": "$199" },
+      "p3_price": {
+        "MXN": "$1,890",
+        "CAD": "$260",
+        "USD": "$199"
+      },
       "p3_unit": "/ mois",
       "p3_li1": "Cours illimités du lundi au samedi",
       "p3_li2": "Priorité aux heures de pointe",

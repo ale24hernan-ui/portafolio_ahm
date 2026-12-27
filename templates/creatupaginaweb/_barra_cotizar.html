@@ -131,6 +131,15 @@
     <button type="button" id="cw-btn-enviar-wa" class="cw-wa-submit">
       {{ t['cw']['modal']['btn_wa'] }}
     </button>
+    <!-- ¿Por qué?: Ofrecemos correo corporativo como canal secundario dentro del mismo modal de 3 paquetes. -->
+      <!-- ¿Para qué?: Capturar prospectos corporativos o en Canadá que prefieren cotización por email sobre WhatsApp. -->
+      <div class="cw-modal-or">
+        <span>{{ t['cw']['modal']['or_divider'] }}</span>
+      </div>
+
+      <button type="button" id="cw-btn-enviar-email" class="cw-email-submit">
+        ✉ {{ t['cw']['modal']['btn_email'] }}
+      </button>
 
     <p class="cw-modal-foot">
       {{ t['cw']['modal']['foot_v1'] }}{{ precios['dominio_rango'] }}{{ t['cw']['modal']['foot_v2'] }}
@@ -291,6 +300,35 @@
     cursor: pointer;
   }
   .cw-wa-submit:hover { filter: brightness(1.06); }
+  /* ¿Por qué?: Separador visual discreto entre el botón principal de WhatsApp y la vía de correo. */
+  /* ¿Para qué?: Mantener a WhatsApp como acción primaria (verde) sin restarle jerarquía. */
+  .cw-modal-or {
+    text-align: center;
+    font-size: 0.76rem;
+    color: #9ca3af;
+    margin: 0.65rem 0 0.55rem;
+  }
+
+  /* ¿Por qué?: Botón secundario tipo outline con borde sutil y texto claro. */
+  /* ¿Para qué?: Dar salida inmediata al correo alejandro@soymonroy.com con el mismo estilo ejecutivo del modal. */
+  .cw-email-submit {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    color: #f3f4f6;
+    border: 1.5px solid rgba(245, 197, 24, 0.45);
+    border-radius: 12px;
+    padding: 0.78rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .cw-email-submit:hover {
+    background: rgba(245, 197, 24, 0.14);
+    border-color: #F5C518;
+    color: #F5C518;
+  }
   .cw-modal-foot {
     text-align: center;
     font-size: 0.75rem;
