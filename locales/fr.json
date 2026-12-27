@@ -1,4 +1,78 @@
-"tecnologia": {
+{
+  "common": {
+    "aria_selector_idioma": "Sélecteur de langue"
+  },
+  "base": {
+    "title_default": "Alejandro Monroy | Profil Intégral",
+    "nav_inicio": "Accueil",
+    "nav_tecnologia": "Technologie",
+    "nav_logistica": "Logistique",
+    "nav_arte": "Art",
+    "nav_softskills": "Soft Skills",
+    "nav_contacto": "Contact",
+    "footer_tagline": "Génie Logiciel, Science des Données, Opérations Logistiques B2B et Synthèse Visuelle.",
+    "footer_ecosistema": "Écosystème",
+    "footer_hub": "Hub Intégral (100%)",
+    "footer_tec": "Technologie & Données (40%)",
+    "footer_log": "Logistique & Ops (30%)",
+    "footer_arte": "Synthèse Visuelle (20%)",
+    "footer_soft": "Savoir-être & Culture (10%)",
+    "footer_conecta": "Restons en Contact",
+    "footer_derechos": "© 2026 Alejandro Monroy. Tous droits réservés.",
+    "elogios": [
+      "Excellent choix !",
+      "Belle initiative !",
+      "Connectons-nous !"
+    ]
+  },
+  "index": {
+    "title": "Alejandro Monroy | Profil Intégral (Tech, Logistique, Art & Leadership)",
+    "metrics_title": "Composition du Profil",
+    "ring_default_label": "Profil Intégral",
+    "ring_labels": {
+      "tech": "Technologie & Données",
+      "log": "Logistique B2B",
+      "art": "Synthèse Visuelle",
+      "soft": "Savoir-être"
+    },
+    "legend_tech_title": "40% Technologie & Données",
+    "legend_tech_desc": "Logiciel, Automatisation, IA et ML",
+    "legend_log_title": "30% Logistique & Ops",
+    "legend_log_desc": "Gestion d'Entrepôt, KPIs et 99% de Fiabilité",
+    "legend_art_title": "20% Synthèse Visuelle",
+    "legend_art_desc": "Peinture Acrylique, Aménagement et Esthétique",
+    "legend_soft_title": "10% Savoir-être",
+    "legend_soft_desc": "Leadership Empathique et Communication B2B",
+    "hero_saludo": "Bonjour, je suis",
+    "hero_subtitulo": "Architecte de Solutions, Science des Données & Opérations Logistiques B2B",
+    "hero_bio": "Je relie le monde physique des opérations au monde logique du code et des données. Je conçois des systèmes auto-hébergés, des modèles de Machine Learning et des automatisations qui réduisent la friction quotidienne.",
+    "cta_explorar": "Explorer mes 4 Piliers",
+    "cta_contactar": "Discuter sur WhatsApp",
+    "wa_text": "Bonjour%20Alejandro%2C%20j%27ai%20visit%C3%A9%20votre%20portfolio%20sur%20soymonroy.com%20et%20j%27aimerais%20%C3%A9changer%20avec%20vous.",
+    "pilares_titulo": "Les 4 Piliers de mon Écosystème",
+    "p1_titulo": "40% Technologie & Données",
+    "p1_desc": "Automatisation B2B avec Python, Flask, n8n, Docker, PostgreSQL et Science des Données appliquée.",
+    "p1_btn": "Explorer la Technologie",
+    "p2_titulo": "30% Logistique & Opérations",
+    "p2_desc": "Gestion d'entrepôt de gros, audits à 99% de fiabilité et optimisation des flux.",
+    "p2_btn": "Explorer la Logistique",
+    "p3_titulo": "20% Synthèse Visuelle & Art",
+    "p3_desc": "Pensée visuelle, peinture acrylique et design épuré orienté vers la clarté.",
+    "p3_btn": "Explorer l'Art",
+    "p4_titulo": "10% Savoir-être & Culture",
+    "p4_desc": "Empathie opérationnelle, leadership d'équipe, amélioration continue et communication efficace.",
+    "p4_btn": "Explorer le Savoir-être"
+  },
+  "certs": {
+    "kicker": "Accréditations Vérifiées",
+    "titulo": "Certifications et Formation Officielle",
+    "subtitulo": "Reconnaissances académiques et techniques validées dans ce domaine.",
+    "badge_verificado": "Vérifié",
+    "lbl_emisor": "Émetteur",
+    "lbl_fecha": "Date",
+    "lbl_tipo": "Type"
+  },
+  "tecnologia": {
     "title": "Alejandro Monroy | 40% Technologie Utile, Logiciel & Données",
     "kicker": "Pilier 01 • 40% du Profil Intégral",
     "h1_parte1": "Génie Logiciel &",
@@ -42,3 +116,4 @@
     "flip3_t": "Empathie & IA",
     "flip3_d": "Moins d'étapes entre le point A et le point B pour chaque utilisateur."
   }
+}

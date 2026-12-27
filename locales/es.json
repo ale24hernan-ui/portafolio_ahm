@@ -1,4 +1,78 @@
-"tecnologia": {
+{
+  "common": {
+    "aria_selector_idioma": "Selector de idioma"
+  },
+  "base": {
+    "title_default": "Alejandro Monroy | Perfil Integral",
+    "nav_inicio": "Inicio",
+    "nav_tecnologia": "Tecnología",
+    "nav_logistica": "Logística",
+    "nav_arte": "Arte",
+    "nav_softskills": "Soft Skills",
+    "nav_contacto": "Contacto",
+    "footer_tagline": "Ingeniería de Software, Ciencia de Datos, Operaciones Logísticas B2B y Síntesis Visual.",
+    "footer_ecosistema": "Ecosistema",
+    "footer_hub": "Hub Integral (100%)",
+    "footer_tec": "Tecnología & Datos (40%)",
+    "footer_log": "Logística & Ops (30%)",
+    "footer_arte": "Síntesis Visual (20%)",
+    "footer_soft": "Soft Skills & Cultura (10%)",
+    "footer_conecta": "Conecta Conmigo",
+    "footer_derechos": "© 2026 Alejandro Monroy. Todos los derechos reservados.",
+    "elogios": [
+      "¡Buena elección!",
+      "¡Excelente paso!",
+      "¡Conectemos!"
+    ]
+  },
+  "index": {
+    "title": "Alejandro Monroy | Perfil Integral (Tecnología, Logística, Arte & Liderazgo)",
+    "metrics_title": "Composición del Perfil",
+    "ring_default_label": "Perfil Integral",
+    "ring_labels": {
+      "tech": "Tecnología & Datos",
+      "log": "Logística B2B",
+      "art": "Síntesis Visual",
+      "soft": "Soft Skills"
+    },
+    "legend_tech_title": "40% Tecnología & Datos",
+    "legend_tech_desc": "Software, Automatización, IA y ML",
+    "legend_log_title": "30% Logística & Ops",
+    "legend_log_desc": "Jefatura de Almacén, KPIs y 99% Confiabilidad",
+    "legend_art_title": "20% Síntesis Visual",
+    "legend_art_desc": "Acrílico, Diseño de Espacios y Estética",
+    "legend_soft_title": "10% Soft Skills",
+    "legend_soft_desc": "Liderazgo Empático y Comunicación B2B",
+    "hero_saludo": "Hola, soy",
+    "hero_subtitulo": "Arquitecto de Soluciones, Ciencia de Datos & Operaciones Logísticas B2B",
+    "hero_bio": "Conecto el mundo físico de las operaciones con el mundo lógico del código y los datos. Diseño sistemas autohospedados, modelos de Machine Learning y automatizaciones que eliminan la fricción diaria y generan impacto medible.",
+    "cta_explorar": "Explorar mis 4 Pilares",
+    "cta_contactar": "Hablemos por WhatsApp",
+    "wa_text": "Hola%20Alejandro%2C%20vi%20tu%20portafolio%20en%20soymonroy.com%20y%20me%20gustar%C3%ADa%20conectar%20contigo.",
+    "pilares_titulo": "Los 4 Pilares de mi Ecosistema",
+    "p1_titulo": "40% Tecnología & Datos",
+    "p1_desc": "Automatización B2B con Python, Flask, n8n, Docker, PostgreSQL y Ciencia de Datos aplicada.",
+    "p1_btn": "Explorar Tecnología",
+    "p2_titulo": "30% Logística & Operaciones",
+    "p2_desc": "Gestión de almacén mayorista, auditorías con 99% de confiabilidad y optimización de flujos.",
+    "p2_btn": "Explorar Logística",
+    "p3_titulo": "20% Síntesis Visual & Arte",
+    "p3_desc": "Pensamiento visual, pintura en acrílico y diseño limpio orientado a la claridad.",
+    "p3_btn": "Explorar Arte",
+    "p4_titulo": "10% Soft Skills & Cultura",
+    "p4_desc": "Empatía operativa, liderazgo en equipo, mejora continua y comunicación efectiva.",
+    "p4_btn": "Explorar Soft Skills"
+  },
+  "certs": {
+    "kicker": "Credenciales Verificadas",
+    "titulo": "Certificaciones y Formación Oficial",
+    "subtitulo": "Respaldo académico y técnico validado en esta disciplina.",
+    "badge_verificado": "Verificado",
+    "lbl_emisor": "Emisor",
+    "lbl_fecha": "Fecha",
+    "lbl_tipo": "Tipo"
+  },
+  "tecnologia": {
     "title": "Alejandro Monroy | 40% Tecnología con Propósito, Software & Datos",
     "kicker": "Pilar 01 • 40% del Perfil Integral",
     "h1_parte1": "Ingeniería de Software &",
@@ -42,3 +116,4 @@
     "flip3_t": "Empatía & IA",
     "flip3_d": "Menos pasos entre el punto A y el punto B para cada usuario."
   }
+}

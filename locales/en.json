@@ -1,4 +1,78 @@
-"tecnologia": {
+{
+  "common": {
+    "aria_selector_idioma": "Language selector"
+  },
+  "base": {
+    "title_default": "Alejandro Monroy | Comprehensive Profile",
+    "nav_inicio": "Home",
+    "nav_tecnologia": "Technology",
+    "nav_logistica": "Logistics",
+    "nav_arte": "Art",
+    "nav_softskills": "Soft Skills",
+    "nav_contacto": "Contact",
+    "footer_tagline": "Software Engineering, Data Science, B2B Logistics Operations & Visual Synthesis.",
+    "footer_ecosistema": "Ecosystem",
+    "footer_hub": "Main Hub (100%)",
+    "footer_tec": "Tech & Data (40%)",
+    "footer_log": "Logistics & Ops (30%)",
+    "footer_arte": "Visual Synthesis (20%)",
+    "footer_soft": "Soft Skills & Culture (10%)",
+    "footer_conecta": "Connect With Me",
+    "footer_derechos": "© 2026 Alejandro Monroy. All rights reserved.",
+    "elogios": [
+      "Great choice!",
+      "Excellent move!",
+      "Let's connect!"
+    ]
+  },
+  "index": {
+    "title": "Alejandro Monroy | Integral Profile (Tech, Logistics, Art & Leadership)",
+    "metrics_title": "Profile Composition",
+    "ring_default_label": "Integral Profile",
+    "ring_labels": {
+      "tech": "Tech & Data",
+      "log": "B2B Logistics",
+      "art": "Visual Synthesis",
+      "soft": "Soft Skills"
+    },
+    "legend_tech_title": "40% Tech & Data",
+    "legend_tech_desc": "Software, Automation, AI & ML",
+    "legend_log_title": "30% Logistics & Ops",
+    "legend_log_desc": "Warehouse Management, KPIs & 99% Audit Reliability",
+    "legend_art_title": "20% Visual Synthesis",
+    "legend_art_desc": "Acrylic Art, Spatial Layout & Aesthetics",
+    "legend_soft_title": "10% Soft Skills",
+    "legend_soft_desc": "Empathetic Leadership & B2B Communication",
+    "hero_saludo": "Hi, I'm",
+    "hero_subtitulo": "Solutions Architect, Data Science & B2B Logistics Operations",
+    "hero_bio": "I bridge the physical world of operations with the logical world of code and data. I design self-hosted systems, Machine Learning models, and automations that remove daily friction and deliver measurable ROI.",
+    "cta_explorar": "Explore My 4 Pillars",
+    "cta_contactar": "Chat on WhatsApp",
+    "wa_text": "Hi%20Alejandro%2C%20I%20visited%20your%20portfolio%20at%20soymonroy.com%20and%20would%20love%20to%20connect.",
+    "pilares_titulo": "The 4 Pillars of My Ecosystem",
+    "p1_titulo": "40% Tech & Data",
+    "p1_desc": "B2B automation with Python, Flask, n8n, Docker, PostgreSQL, and applied Data Science.",
+    "p1_btn": "Explore Technology",
+    "p2_titulo": "30% Logistics & Operations",
+    "p2_desc": "Wholesale warehouse leadership, 99% inventory audit reliability, and workflow optimization.",
+    "p2_btn": "Explore Logistics",
+    "p3_titulo": "20% Visual Synthesis & Art",
+    "p3_desc": "Visual thinking, acrylic painting, and clean design focused on clarity.",
+    "p3_btn": "Explore Art",
+    "p4_titulo": "10% Soft Skills & Culture",
+    "p4_desc": "Operational empathy, team leadership, continuous improvement, and effective communication.",
+    "p4_btn": "Explore Soft Skills"
+  },
+  "certs": {
+    "kicker": "Verified Credentials",
+    "titulo": "Certifications & Official Training",
+    "subtitulo": "Validated academic and technical credentials in this field.",
+    "badge_verificado": "Verified",
+    "lbl_emisor": "Issuer",
+    "lbl_fecha": "Date",
+    "lbl_tipo": "Type"
+  },
+  "tecnologia": {
     "title": "Alejandro Monroy | 40% Purpose-Driven Tech, Software & Data",
     "kicker": "Pillar 01 • 40% of Integral Profile",
     "h1_parte1": "Software Engineering &",
@@ -42,3 +116,4 @@
     "flip3_t": "Empathy & AI",
     "flip3_d": "Fewer steps between point A and point B for every user."
   }
+}
